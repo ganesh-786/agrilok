@@ -60,6 +60,14 @@ in two groups where relevant:
     and a gate fails the run on any regression.
   - `node scripts/dev.mjs` starts the API and the web app with one command.
   - Container images for the API and the web app.
+- A next step when Ask does not answer: one link that opens a web search
+  limited to Nepal's government sites (`gov.np`) in the student's own browser.
+  agrilok fetches and reads none of it, the block says the search engine
+  receives the question, and it is never offered for a question refused for
+  personal details. It works without JavaScript.
+- `agrilok-ingest gaps` lists the questions the library could not answer, most
+  asked first, from the refusals already stored, to choose the next official
+  document to add. It records nothing new and is not served by the API.
 - Architecture decision records 0010 to 0013.
 - `.env.example` sections for Supabase (hosted Postgres) and Upstash Redis,
   with the setup steps. No code reads the Redis setting yet.

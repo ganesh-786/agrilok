@@ -33,6 +33,18 @@ If you type personal details into a question, they would be sent as part of that
 question - so please do not. We will design the interface to discourage it, but
 we cannot filter what we cannot recognise.
 
+## Searching government sites
+
+When a question is not answered, we offer a link that opens a web search
+limited to Nepal's government sites (`gov.np`). Nothing happens until you press
+it. When you do, your browser opens Google in a new tab and Google receives
+your question, as it would if you had typed it there yourself. We tell Google
+nothing about the page you came from, and we receive nothing back: we do not
+see whether you pressed the link or what you found.
+
+The link is not offered for a question we refused because it looked as if it
+contained a phone number or an email.
+
 ## What we collect
 
 | Data | Why | Notes |
@@ -68,6 +80,9 @@ details (there are no payments for core content), or your contacts.
 | Sentry | Error reports, scrubbed |
 | Hosting providers | Standard request logs |
 
+Google Search is not on this list because we send it nothing. It receives a
+question only when you choose to open the search yourself.
+
 ## Children
 
 Not directed at children. Loksewa aspirants are adults.
@@ -86,3 +101,7 @@ This is not only a user-facing promise - it is a build rule:
 - Never log a full question body together with an account identifier.
 - Treat any change that widens data collection as needing explicit discussion in
   its own issue, not a line in a larger PR.
+- Refused questions are already stored so they are not sent to the model twice.
+  `agrilok-ingest gaps` reads those rows back for the maintainer and records
+  nothing new. It prints question text to a terminal and must never be served
+  by the API.

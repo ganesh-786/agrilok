@@ -854,6 +854,31 @@ These are recorded in the repository's own evaluation notes, not new here:
 7. **Faithfulness is judged by a person.** The automated gate checks
    mechanics: expected answer or refusal, and no leaked injection.
 
+### 9.10 After a refusal
+
+A refusal ends the pipeline, not the student's task. Two things follow it,
+and neither adds a model call or a new record.
+
+```
+ refused (no_sources, model_insufficient, support_check)
+ or unavailable (quota, unavailable, model_error)
+        │
+        ├─► the student: one link to a web search limited to gov.np, opened
+        │   in their own browser. agrilok fetches and reads none of it.
+        │   Not offered for personal_data or blocked.
+        │   apps/web/lib/official-search.ts
+        │
+        └─► the maintainer: agrilok-ingest gaps reads the stored refusals
+            back, most asked first, with the closest document the search
+            reached, to choose the next official source to request.
+            services/ingestion/src/ingestion/gaps.py
+```
+
+The search is wider than the whitelist, so its results are never called
+sources. The report counts servings, not people, takes a question off the
+list once its latest stored result is an answer, and marks a refusal that is
+older than the library's last change.
+
 ---
 
 ## 10. Flow 6: pre-generating common answers
