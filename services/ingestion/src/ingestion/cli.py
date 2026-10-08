@@ -6,6 +6,7 @@
     agrilok-ingest review list | show | admit | verify | reject | issue
     agrilok-ingest embed                      embed admitted chunks that have no vector
     agrilok-ingest answers list | show | verify
+    agrilok-ingest gaps                       questions the library could not answer, most asked
     agrilok-ingest pregenerate --file F       answer common questions once, for everyone
 
 Every review decision names a person (--by @handle) and says whether it was
@@ -32,6 +33,7 @@ from agrilok_core.settings import get_settings
 from ingestion import review as rv
 from ingestion.add import AddError, add_document
 from ingestion.embedding import embed_missing, plan
+from ingestion.gaps import COVERAGE_STAGES, LEVELS, STAGES, GapReport, find_gaps
 from ingestion.manifest import ManifestError, load_entries, parse_entry
 from ingestion.phase0 import import_phase0
 from ingestion.pregenerate import load_questions, pregenerate
@@ -491,6 +493,114 @@ def cmd_answers_verify(args: argparse.Namespace) -> int:
     return _with_conn(run)
 
 
+# How a refusal stage is worded for the person choosing what to add next.
+_WHY = {
+    "no_sources": "nothing close in the library",
+    "model_insufficient": "found, but it does not say",
+    "support_check": "answer drafted, then withheld",
+    "blocked": "blocked by the provider",
+}
+
+
+def _short(text: str, width: int) -> str:
+    one_line = " ".join(text.split())
+    return one_line if len(one_line) <= width else one_line[: width - 1].rstrip() + "…"
+
+
+def gaps_text(report: GapReport, limit: int) -> str:
+    """The gap report as the maintainer reads it. Says so when there is nothing to show."""
+    if not report.gaps:
+        return (
+            "No stored refusal matches. Either the library answered what was asked, "
+            "or nothing has been asked through the API yet."
+        )
+    shown = report.gaps[:limit]
+    lines = [
+        f"{len(report.gaps)} question(s) the library could not answer, served "
+        f"{report.asked} time(s). Library revision {report.corpus_revision}.",
+        "Asked counts servings, not people. A question leaves this list once it is answered.",
+        "",
+        _table(
+            [
+                {
+                    "level": t.level,
+                    "group": t.service_group or "(any)",
+                    "why": _WHY[t.stage],
+                    "questions": t.questions,
+                    "asked": t.asked,
+                }
+                for t in report.totals()
+            ],
+            [
+                ("level", "level"),
+                ("group", "group"),
+                ("why", "why refused"),
+                ("questions", "questions"),
+                ("asked", "asked"),
+            ],
+        ),
+        "",
+        _table(
+            [
+                {
+                    "asked": g.asked,
+                    "level": g.level,
+                    "group": g.service_group or "(any)",
+                    "why": _WHY[g.stage],
+                    "nearest": (
+                        f"{g.nearest.document_id}"
+                        + (
+                            f" ({g.nearest.similarity:.2f})"
+                            if g.nearest.similarity is not None
+                            else ""
+                        )
+                        if g.nearest
+                        else "(none)"
+                    ),
+                    "stale": "ask again" if g.stale else "",
+                    "id": g.answer_id,
+                    "question": _short(g.question, 90),
+                }
+                for g in shown
+            ],
+            [
+                ("asked", "asked"),
+                ("level", "level"),
+                ("group", "group"),
+                ("why", "why refused"),
+                ("nearest", "nearest document"),
+                ("stale", "library changed"),
+                ("id", "id"),
+                ("question", "question"),
+            ],
+        ),
+    ]
+    if len(shown) < len(report.gaps):
+        lines += ["", f"{len(report.gaps) - len(shown)} more not shown. Raise --limit to see them."]
+    if report.stale:
+        lines += [
+            "",
+            f"Refused before the library last changed, and not asked since: {report.stale}. "
+            "Ask those again before adding a document for them.",
+        ]
+    lines += ["", "Read one in full with: agrilok-ingest answers show <id>"]
+    return "\n".join(lines)
+
+
+def cmd_gaps(args: argparse.Namespace) -> int:
+    async def run(conn: Conn) -> int:
+        report = await find_gaps(
+            conn,
+            stages=args.stage or COVERAGE_STAGES,
+            level=args.level,
+            min_asked=args.min_asked,
+        )
+        print(gaps_text(report, args.limit))
+        return 0
+
+    return _with_conn(run)
+
+
 def cmd_pregenerate(args: argparse.Namespace) -> int:
     questions = load_questions(Path(args.file))
     settings = get_settings()
@@ -623,6 +733,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("answer_id")
     _reviewer(p)
     p.set_defaults(func=cmd_answers_verify)
+
+    p = sub.add_parser("gaps", help="questions the library could not answer, most asked first")
+    p.add_argument("--level", choices=LEVELS, help="one exam only")
+    p.add_argument(
+        "--stage",
+        action="append",
+        choices=STAGES,
+        help="a reason for refusing; repeat for several. Default: the two a new document can fix",
+    )
+    p.add_argument("--min-asked", type=int, default=1, help="hide questions served fewer times")
+    p.add_argument("--limit", type=int, default=30, help="how many questions to list")
+    p.set_defaults(func=cmd_gaps)
 
     p = sub.add_parser("pregenerate", help="answer common questions once, for everyone")
     p.add_argument("--file", default=str(REPO / "data" / "pregenerate" / "common-questions.yaml"))

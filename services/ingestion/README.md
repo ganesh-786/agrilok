@@ -51,6 +51,26 @@ Devanagari as the spike's extractor on the real corpus. PyMuPDF was not used:
 it is fast but **AGPL-3.0**, with real implications for private forks. The
 extraction interface keeps the library swappable. See [NOTICE](../../NOTICE).
 
+## Choosing what to add next
+
+A refusal is the designed result when the library does not hold an answer, and
+the cure is a better library. `agrilok-ingest gaps` lists the questions whose
+latest stored result is a refusal, most asked first, with the closest document
+the search reached. Use it to decide which official document to request next
+([data-governance.md](../../docs/data-governance.md)).
+
+- It records nothing. The pipeline already stores a refused question so that
+  it is not sent to the model twice, and this reads those rows.
+- "Asked" counts servings, not people. Nothing knows who asked.
+- By default it lists what a new document can fix: nothing close was found, or
+  text was found that does not say. `--stage support_check` lists answers that
+  were drafted and withheld, which is a fault to investigate, not a document
+  to add.
+- Level 4 and Level 7 are never merged. `--level` narrows to one.
+- A refusal older than the library's last change is marked. Ask it again
+  before adding a document for it: it may already be answered.
+- It prints question text, so it is for the maintainer's terminal only.
+
 ## Changing anything here
 
 Extraction and chunking changes alter the corpus and therefore every answer.
@@ -71,6 +91,7 @@ uv run agrilok-ingest review admit <doc-id> --by @you --self-review
 uv run agrilok-ingest embed --yes            # vectors for admitted chunks
 uv run agrilok-ingest pregenerate --file data/pregenerate/common-questions.yaml
 uv run agrilok-ingest answers list           # review pre-generated answers
+uv run agrilok-ingest gaps                   # what the library could not answer
 ```
 
 `add --manifest F --id D --pdf P` brings in one new document. `review issue`
