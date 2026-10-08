@@ -91,3 +91,26 @@ test("renders study content and submits a sourced question without JavaScript", 
   await expect(source).toBeVisible();
   await expect(source).toHaveAttribute("href", /^https:\/\/ppsc\.lumbini\.gov\.np\//);
 });
+
+test("offers the search of government sites as a plain link without JavaScript", async ({
+  page,
+}) => {
+  await page
+    .context()
+    .addCookies([{ name: "agrilok_lang", value: "en", url: "http://127.0.0.1:3000" }]);
+  await page.goto("/level-4/lumbini/agri-extension/ask");
+  await page
+    .getByRole("textbox", { name: "Your question", exact: true })
+    .fill("What is the capital of France?");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+
+  await expect(page.getByText("Not in the library", { exact: true })).toBeVisible();
+  const search = page
+    .getByTestId("official-search")
+    .getByRole("link", { name: /^Search for this question/ });
+  await expect(search).toBeVisible();
+  await expect(search).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.google\.com\/search\?q=site%3Agov\.np%20/,
+  );
+});

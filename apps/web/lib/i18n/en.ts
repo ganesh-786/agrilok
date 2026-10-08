@@ -504,6 +504,12 @@ export const en: Dictionary = {
         "The question contains what looks like a phone number or email. Please remove it and ask again.",
     },
   },
+  officialSearch: {
+    title: "Government sites",
+    body: "You can search Nepal's government sites (.gov.np) for this question. The commissions, the agriculture ministry and the research council publish there.",
+    action: "Search for this question",
+    note: "Opens Google in a new tab and sends it your question. agrilok has not checked the results, so read the official page itself.",
+  },
   source: {
     officialDoc: "Open the official document",
     officialPage: "Official page",

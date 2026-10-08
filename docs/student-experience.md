@@ -186,7 +186,8 @@ labelled *not yet checked by a person* until someone checks them.
 Ask ─► a tool: Explain this topic · Explain this question · Find it in my syllabus
                · Practice questions on a topic · Make a study plan · Show the official source
     ─► or a written question ─► answer with numbered sources and review state
-                             ─► or "not in the library", with what to do next
+                             ─► or "not in the library", with what to do next:
+                                search the syllabus, or search government sites
 ```
 
 In this prototype nothing on these pages calls a model. A written question is
@@ -223,8 +224,18 @@ browser.
 | **Permission denied** | Storage blocked (private mode, full disk) | Saving and progress are off on this device | Keep studying without saving |
 | **Validation error** | Profile setup; exam date; Ask; issue report | The field, and what to fix, in words | Fix and resend |
 | **Source unavailable** | A citation whose address is not a verified official one, or whose page is down | The source is named, the link withheld, and why | Open the publisher's official site instead |
-| **AI unavailable** | Ask, when the daily limit is used or the service is down | Live answers paused, until when, and that the tools still work | Use the tools; come back later |
-| **Unsupported answer** | Ask, when the library cannot support an answer | Not answered, why, and what was searched | Search the syllabus; practise the topic; open the official source |
+| **AI unavailable** | Ask, when the daily limit is used or the service is down | Live answers paused, until when, and that the tools still work | Use the tools; search government sites; come back later |
+| **Unsupported answer** | Ask, when the library cannot support an answer | Not answered, why, and what was searched | Search the syllabus; practise the topic; open the official source; search government sites |
+
+**Searching government sites.** When Ask does not answer, the student is
+offered one link that opens a web search limited to `gov.np`, in a new tab.
+agrilok does not fetch, read or summarise the results: a gap in the library is
+pointed at, never filled from outside it (ADR-0003). The block says, before
+the student presses anything, that the search engine receives the question and
+that agrilok has not checked what it returns. It is not offered for a question
+refused for personal details, which must not leave, or for one the provider
+blocked. It is a plain link, so it works without JavaScript
+(`apps/web/lib/official-search.ts`).
 
 Scenarios tested by hand before each round: no syllabus found; no practice
 questions found; a notice expired; the network drops during study; the AI
@@ -342,7 +353,10 @@ does not wait for the backend and exposes what the backend will need.
   placeholder and links only to the publisher's official site.
 - Links open only when the address is a verified official domain (the source
   whitelist, and the commission and agency sites confirmed in research). Any
-  other address is shown, not linked, with the reason.
+  other address is shown, not linked, with the reason. The one exception is
+  the search of government sites offered when Ask does not answer: it goes to
+  a search engine, is labelled as a search and never as a source, and is built
+  in one place (section 6).
 - No lorem ipsum, and no content that could be mistaken for a real vacancy or
   a real deadline.
 

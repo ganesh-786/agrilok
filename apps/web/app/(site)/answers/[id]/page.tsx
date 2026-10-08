@@ -36,6 +36,7 @@ export default async function AnswerPage({ params }: { params: Promise<Params> }
           result={answer}
           labels={t.answer}
           sourceLabels={t}
+          searchLabels={t.officialSearch}
           lang={lang}
           siteUrl={SITE_URL}
           prefix="p"

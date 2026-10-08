@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 
 import { askAction, type AskState } from "@/app/actions";
 import { ArrowRight, Search } from "@/components/Icons";
+import { OfficialSearch } from "@/components/ask/OfficialSearch";
 import { SourceCitation } from "@/components/ui/SourceCitation";
 import { Callout } from "@/components/ui/Callout";
 import { DemoTag, ReviewLabel } from "@/components/ui/Tag";
@@ -28,7 +29,7 @@ export function AskForm({
   ctx: ExamContext;
   base: string;
   lang: Lang;
-  labels: Pick<Dictionary, "ask" | "source" | "common" | "reviewState" | "demo">;
+  labels: Pick<Dictionary, "ask" | "source" | "common" | "reviewState" | "demo" | "officialSearch">;
   topics: TopicOption[];
   initialTopic: Topic | null;
 }) {
@@ -193,7 +194,7 @@ function AskResultView({
   result: CompletedResult;
   base: string;
   lang: Lang;
-  labels: Pick<Dictionary, "ask" | "source" | "common" | "reviewState" | "demo">;
+  labels: Pick<Dictionary, "ask" | "source" | "common" | "reviewState" | "demo" | "officialSearch">;
   topics: TopicOption[];
 }) {
   // The explicit union below keeps the renderer honest when the demo data
@@ -262,27 +263,42 @@ function AskResultView({
       </article>
     );
   }
+  // Not answered here, so say where else to look. Never for a question refused
+  // for personal details: that falls through to the last line, with no search.
+  const search = (
+    <OfficialSearch
+      question={result.question}
+      labels={labels.officialSearch}
+      externalHint={labels.common.externalHint}
+    />
+  );
   if (result.status === "unsupported") {
     return (
-      <Callout tone="info" title={a.unsupportedTitle}>
-        <p>{a.unsupportedBody}</p>
-        <p className="mt-2">
-          <a href={`${base}/syllabus`} className="link font-semibold">
-            {a.searchInstead}
-          </a>
-        </p>
-      </Callout>
+      <div className="space-y-4">
+        <Callout tone="info" title={a.unsupportedTitle}>
+          <p>{a.unsupportedBody}</p>
+          <p className="mt-2">
+            <a href={`${base}/syllabus`} className="link font-semibold">
+              {a.searchInstead}
+            </a>
+          </p>
+        </Callout>
+        {search}
+      </div>
     );
   }
   if (result.status === "unavailable") {
     return (
-      <Callout tone="warning" title={a.unavailableTitle}>
-        {fmt(
-          a.unavailableBody,
-          { date: result.resumesAt ? formatDate(result.resumesAt, lang) : "later" },
-          lang,
-        )}
-      </Callout>
+      <div className="space-y-4">
+        <Callout tone="warning" title={a.unavailableTitle}>
+          {fmt(
+            a.unavailableBody,
+            { date: result.resumesAt ? formatDate(result.resumesAt, lang) : "later" },
+            lang,
+          )}
+        </Callout>
+        {search}
+      </div>
     );
   }
   return <Callout tone="danger">{a.invalid[result.reason]}</Callout>;

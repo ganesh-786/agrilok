@@ -105,6 +105,7 @@ export const privacyPage = {
     points: [
       "तपाईंको व्यक्तिगत जानकारी AI मा कहिल्यै पठाइँदैन। पठाइने कुरा सार्वजनिक पाठ्यक्रमको पाठ र तपाईंको प्रश्न मात्र हो।",
       "प्रश्नमा फोन नम्बर वा इमेल देखिए त्यो प्रश्न नै पठाइँदैन, र तपाईंलाई त्यो हटाउन भनिन्छ।",
+      "उत्तर नआएको प्रश्न सरकारी साइटमा खोज्ने लिंक दिइन्छ। त्यो तपाईंले थिचेपछि मात्र खुल्छ, र तब तपाईंको प्रश्न Google मा जान्छ। तपाईंले त्यो खोल्नुभयो कि भएन र के भेट्नुभयो, हामी देख्दैनौं।",
       "खाता चाहिँदैन। हामी तपाईंको नाम, इमेल वा फोन राख्दैनौं।",
       "अधूरो प्रश्न यही ट्याबमा अस्थायी रूपमा राखिन्छ, ताकि पृष्ठ फेरि खोल्दा हराओस् भन्ने नहोस्। ट्याब बन्द भएपछि यो मस्यौदा हट्छ।",
       "सोधिएका प्रश्न र उत्तर अरू विद्यार्थीलाई देखाउन सुरक्षित गरिन्छन्। त्यसैले प्रश्नमा आफ्नो बारेमा केही नलेख्नुहोस्।",
@@ -119,6 +120,7 @@ export const privacyPage = {
     points: [
       "Your personal information is never sent to the AI. What is sent is public syllabus text and your question, nothing else.",
       "A question that looks like it contains a phone number or email is not sent at all, and you are asked to remove it.",
+      "When a question is not answered, we offer a link that searches government sites. It opens only when you press it, and your question then goes to Google. We do not see whether you opened it or what you found.",
       "No account is needed. We do not keep your name, email or phone number.",
       "An unfinished question is kept temporarily in this tab so reloading the page does not lose it. Closing the tab clears this draft.",
       "Questions and answers are saved so other students can see them. So do not write anything about yourself in a question.",

@@ -2,11 +2,13 @@ import Link from "next/link";
 
 import { Flag } from "@/components/Icons";
 import { OfficialDocumentLink } from "@/components/DocumentList";
+import { OfficialSearch } from "@/components/ask/OfficialSearch";
 import { SlashBreaks } from "@/components/SlashBreaks";
 import { parseAnswer, type Inline } from "@/lib/answer-text";
 import { REPO_URL } from "@/lib/config";
 import { formatDate, localDigits } from "@/lib/format";
 import type { Dictionary, Lang } from "@/lib/i18n";
+import { searchIsOffered } from "@/lib/official-search";
 import type { AskResponse, Citation } from "@/lib/types";
 
 type Labels = Dictionary["answer"];
@@ -125,6 +127,7 @@ export function AnswerView({
   siteUrl,
   prefix = "a",
   sourceLabels,
+  searchLabels,
   headingLevel = 3,
 }: {
   result: AskResponse;
@@ -134,6 +137,7 @@ export function AnswerView({
   siteUrl: string;
   prefix?: string;
   sourceLabels: Pick<Dictionary, "source" | "common">;
+  searchLabels: Dictionary["officialSearch"];
   headingLevel?: 1 | 3;
 }) {
   const blocks = result.answer_text ? parseAnswer(result.answer_text) : [];
@@ -234,6 +238,14 @@ export function AnswerView({
                 ))}
               </ul>
             </div>
+          ) : null}
+          {/* A refusal with no reason recorded is shown as "no sources", so it is searched as one. */}
+          {searchIsOffered(result.reason?.code ?? "no_sources") ? (
+            <OfficialSearch
+              question={result.question}
+              labels={searchLabels}
+              externalHint={sourceLabels.common.externalHint}
+            />
           ) : null}
         </div>
       )}

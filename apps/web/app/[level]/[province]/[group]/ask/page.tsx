@@ -153,6 +153,7 @@ export default async function AskPage({
             common: t.common,
             reviewState: t.reviewState,
             demo: t.demo,
+            officialSearch: t.officialSearch,
           }}
           topics={topics}
           initialTopic={initialTopic}
