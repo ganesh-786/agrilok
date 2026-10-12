@@ -1,12 +1,13 @@
 # Student experience: screen map, journeys and states
 
-> **Status: current prototype baseline, updated 2026-10-01.** This records the
+> **Status: current prototype baseline, updated 2026-10-09.** This records the
 > implemented architecture while the app runs on demo data. Flows, visual
 > decisions and navigation can evolve within the user's task under the
 > [shared quality contract](ui-quality-contract.md). Record implemented changes
 > here and validate with [students](usability-testing.md) when possible; testing
-> is not a prerequisite for repairing a known defect. The real API is connected
-> only after the core flow is stable.
+> is not a prerequisite for repairing a known defect. A written question is
+> asked of the real API (ADR-0015); the rest is connected only after the core
+> flow is stable.
 
 The promise, in one line:
 
@@ -44,7 +45,8 @@ context's pages separately.
   /updates                               Updates, with filters
   /updates/{notice}                      Notice
   /guide                                 Guidance
-  /ask                                   Ask
+  /ask                                   Ask: the conversation at full width, with the tools
+  (on every page above)                  the Ask button and its panel
 /sources, /documents/{id}, /answers/{id} The live library and stored answers (real API)
 /how-it-works, /privacy, /credits, /offline
 /prototype                               Prototype tools for test facilitators (demo mode only)
@@ -56,9 +58,18 @@ An unknown value is a 404, never a guess.
 
 ## 2. Navigation model
 
-- **Five destinations** as a bottom bar below 1024px: Home, Syllabus, Practice,
-  Updates, Ask. On a laptop the same five sit as tabs in the masthead. A pressed
+- **Four destinations** as a bottom bar below 1024px: Home, Syllabus, Practice,
+  Updates. On a laptop the same four sit as tabs in the masthead. A pressed
   destination marks itself at once, before the server has answered.
+- **Ask is a button, not a destination** (owner, 2026-10-09; ADR-0015). It
+  floats in the bottom right corner of every study page, above the bottom
+  bar on a phone, and opens a panel over the page. On a phone the panel is
+  the whole screen and the page behind it cannot be reached until it is
+  closed. From 640px it is a window in the corner and the page stays usable,
+  so a student can keep reading what they are asking about. Escape closes it
+  from anywhere and the focus goes back to the button. Without JavaScript the
+  button is a link to the Ask page. On the Ask page itself there is no button:
+  the page is the conversation.
 - **Guidance is not a sixth tab.** It opens from Home (what to study first,
   your plan), from Syllabus (how to use the syllabus) and from Practice (how to
   revise mistakes).
@@ -183,20 +194,31 @@ labelled *not yet checked by a person* until someone checks them.
 ### 5.5 Ask
 
 ```
-Ask ─► a tool: Explain this topic · Explain this question · Find it in my syllabus
-               · Practice questions on a topic · Make a study plan · Show the official source
-    ─► or a written question ─► answer with numbered sources and review state
-                             ─► or "not in the library", with what to do next:
-                                search the syllabus, or search government sites
+Ask button (any study page) ─► panel ─► a written question
+Ask page ─► a tool: Explain this topic · Explain this question · Find it in my syllabus
+                    · Practice questions on a topic · Make a study plan · Show the official source
+         ─► or a written question
+
+a written question ─► "From the library": an answer with numbered sources and review state
+                   ─► or "Not answered", and beside it one of:
+                        "Web search": pages to read, each a government site or another
+                                      website, each with its match
+                        "Not searched on the web": and why
+                        a link that searches government sites, when there are no pages
 ```
 
-In this prototype nothing on these pages calls a model. A written question is
-answered from the syllabus and the demo study notes, or refused; the live
-pipeline in `packages/core` takes over that one path when the API is
-connected, and it will be the only live call. The six tools answer from content
-that already exists: study notes, question explanations, the syllabus, the
+A written question is the one thing here that calls the real API, from the
+web server. The API answers from the reviewed library or refuses, and beside a
+refusal sends what a web search found (ADR-0014, ADR-0015). When the API
+cannot be reached, the prototype's own notes answer instead, the reply says
+so, and the web is not searched. The six tools answer from content that
+already exists: study notes, question explanations, the syllabus, the
 practice bank and a rule-based plan. That keeps them free and instant, and
 available when live answers are paused.
+
+The conversation is kept in the tab, one per exam, so it is still there after
+a reload or a move to another page, and it is the same one in the panel and
+on the Ask page. *Clear conversation* empties it.
 
 ### 5.6 Offline
 
@@ -224,18 +246,55 @@ browser.
 | **Permission denied** | Storage blocked (private mode, full disk) | Saving and progress are off on this device | Keep studying without saving |
 | **Validation error** | Profile setup; exam date; Ask; issue report | The field, and what to fix, in words | Fix and resend |
 | **Source unavailable** | A citation whose address is not a verified official one, or whose page is down | The source is named, the link withheld, and why | Open the publisher's official site instead |
-| **AI unavailable** | Ask, when the daily limit is used or the service is down | Live answers paused, until when, and that the tools still work | Use the tools; search government sites; come back later |
-| **Unsupported answer** | Ask, when the library cannot support an answer | Not answered, why, and what was searched | Search the syllabus; practise the topic; open the official source; search government sites |
+| **AI unavailable** | Ask, when the daily limit is used or the service is down | Live answers paused, until when, and that the tools still work | Use the tools; read the web pages found; come back later |
+| **Unsupported answer** | Ask, when the library cannot support an answer | Not answered, why, and what was searched | Read the web pages found; search the syllabus; practise the topic; open the official source |
+| **Not searched** | Ask, for a request the web is never searched for | Not searched on the web, and which kind of request it read as | Ask it in other words if that is not what was meant |
+| **Service unreachable** | Ask, when the API cannot be reached | A demo answer from the prototype's notes, labelled, and that the web is not searched in this mode | Use the tools; try again shortly |
 
-**Searching government sites.** When Ask does not answer, the student is
-offered one link that opens a web search limited to `gov.np`, in a new tab.
-agrilok does not fetch, read or summarise the results: a gap in the library is
-pointed at, never filled from outside it (ADR-0003). The block says, before
-the student presses anything, that the search engine receives the question and
-that agrilok has not checked what it returns. It is not offered for a question
-refused for personal details, which must not leave, or for one the provider
-blocked. It is a plain link, so it works without JavaScript
+**Web pages beside a refusal (ADR-0014, ADR-0015).** The API searches the
+web at the same time as the library, with government sites (`gov.np`)
+preferred and the provider's filter for unsafe content on. When the library
+does not answer, the pages found are shown under the refusal, in a block of
+their own tagged *Web search*. Its first sentence says these are not part of
+agrilok's library and nobody here has checked them. Each page shows:
+
+- what kind of site it is, in words and with its own icon: *Government site*
+  for a host under `gov.np`, *Other website* for any other;
+- its host;
+- its match, as *Match: High · 82%*: the search service's score for how
+  closely the page fits the question. A line above the list says it is not
+  a check that the page is correct. It is drawn in ink, never in the green
+  that means checked, and the word "confidence" is not used. A page that
+  came with no score shows no match;
+- its title as a link that opens in a new tab, and the extract the search
+  returned.
+
+The pages carry neither review state, because they are not agrilok's content,
+and they are never an answer: no model is shown them and nothing is written
+from them. A gap in the library is pointed at, never filled from outside it
+(ADR-0003).
+
+**Some questions are never searched for.** A request for explicit, violent or
+illegal material, for a way to harm oneself, or for a way to cheat in the
+exam is asked of the library only. If the library refuses, the reply says
+*Not searched on the web* and which kind of request it read as, and offers no
+pages and no search link. A question about self-harm is answered with the
+national helpline number. The list that decides this is fixed code in the
+API; it reads words, so it can miss a request worded around it and can stop
+an innocent one, which is why the reply says how it read the question.
+
+**The search link is the fallback.** When there is no page to show (none was
+found, the day's allowance is used up, the search failed, or it is switched
+off), the student gets one line saying which, and one link that opens a search
+limited to `gov.np` in a new tab. The block says, before anything is pressed,
+that the search engine receives the question and that agrilok has not checked
+what it returns. It is a plain link, so it works without JavaScript
 (`apps/web/lib/official-search.ts`).
+
+None of this is offered for a question refused for personal details, which
+must not leave, or for one the model's provider blocked. When the API cannot
+be reached there is no search and no link either: only the API can judge
+whether a question may be searched for.
 
 Scenarios tested by hand before each round: no syllabus found; no practice
 questions found; a notice expired; the network drops during study; the AI
@@ -281,8 +340,9 @@ was tried and dropped.
 - **Setup** is one labelled form, with level radios and native commission and
   service-group selects. Validation retains values, focuses a linked error
   summary and keeps errors beside their fields.
-- **Navigation.** Five labelled destinations: a bottom bar below 1024px, tabs
-  in the masthead above. The exam bar under the masthead names the exam and
+- **Navigation.** Four labelled destinations: a bottom bar below 1024px, tabs
+  in the masthead above. Ask floats over them as a round button in the exam's
+  colour, bottom right. The exam bar under the masthead names the exam and
   edits it in place (section 2). Pages below a destination have a breadcrumb.
   A pressed tab marks itself at once and a hairline runs across the top until
   the next page arrives. Controls have 44 to 51px minimum targets.
@@ -295,8 +355,9 @@ was tried and dropped.
   pending navigation, 240ms panel and dialog, 320ms for the exam bar to slide
   back and 220ms to slide away. No page-load choreography, and all of it is
   off for reduced-motion preferences.
-- Ask drafts are retained in this tab's session storage, scoped to the exam,
-  and the privacy page describes that local retention. On a touch screen Enter
+- Ask drafts and the Ask conversation are retained in this tab's session
+  storage, scoped to the exam, and the privacy page describes that local
+  retention. On a touch screen Enter
   is a new line and the Ask button sends; on a keyboard Enter sends and
   Shift + Enter is a new line. Full study pages render without a streaming
   loading boundary, so they are complete without JavaScript.
@@ -353,10 +414,12 @@ does not wait for the backend and exposes what the backend will need.
   placeholder and links only to the publisher's official site.
 - Links open only when the address is a verified official domain (the source
   whitelist, and the commission and agency sites confirmed in research). Any
-  other address is shown, not linked, with the reason. The one exception is
-  the search of government sites offered when Ask does not answer: it goes to
-  a search engine, is labelled as a search and never as a source, and is built
-  in one place (section 6).
+  other address is shown, not linked, with the reason. Two things are outside
+  that list, both labelled as not being sources (section 6): pages found by
+  the web search, which are linked when the address is a plain `https` page
+  on a public host that the search guard allows, checked by the API and the
+  address again by the page; and the fallback search link, which goes to a
+  search engine and is built in one place.
 - No lorem ipsum, and no content that could be mistaken for a real vacancy or
   a real deadline.
 

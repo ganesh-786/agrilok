@@ -108,3 +108,32 @@ exam, and it is shown only when the student has given a date).
 What this research cannot show: whether students find things faster on the
 new Home, or prefer coloured buttons. Only the owner's own report stands behind
 "could not tell what is what", and only a student round can confirm the fix.
+
+## Fifth pass: Ask as a floating panel, and web results with a score
+
+Research date: 2026-10-09, for the owner's request that Ask become a chat panel
+floating at the right, that a web result be tagged as one and carry a score,
+and that some things never be searched for. The decision is
+[ADR-0015](adr/0015-open-web-search-behind-a-guard-and-a-floating-ask-panel.md).
+Six pages were opened and read; one row rests on a search summary and says so.
+
+| Source | What it says | What agrilok took from it |
+| --- | --- | --- |
+| W3C, [Understanding 2.4.11 Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | Level AA. A focused control must not be entirely hidden by content the author added; sticky footers and non-modal dialogs are the usual causes. Content the user opened can fail it when it covers a focused item and cannot be dismissed from the keyboard | The corner window is not modal, so Escape closes it wherever the focus is. On a phone the page's scroll padding is raised so a control reached with the keyboard stops clear of the button |
+| W3C WAI-ARIA Authoring Practices, [Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | On opening, focus moves into the dialog, to the element most likely to be used when the dialog exists to continue a task; Escape closes; on closing, focus returns to what opened it; the dialog has a name | Focus goes to the question box, Escape closes, focus returns to the button, the panel is named by its title. The native `<dialog>` does the modal work on a phone |
+| MDN, [ARIA: log role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/log_role) | A log is a live region where new information is added at the end in a meaningful order; chat logs are the first example; it is polite by default and needs an accessible name | The conversation is a named log, and an answer inside it is not a second live region |
+| Tavily, [search API reference](https://docs.tavily.com/documentation/api-reference/endpoint/search) and [search best practices](https://docs.tavily.com/documentation/best-practices/best-practices-search) | `score` is "the relevance score of the search result"; "higher is better, but the ideal threshold depends on your use case", with "score > 0.7" as the example of a filter. `safe_search` filters adult or unsafe content | The score is shown as Match, never as confidence, with a line saying what it is not. High starts at the provider's own example. Its filter is always asked for |
+| Ghosh and others, [AILuminate v1.0, MLCommons](https://arxiv.org/abs/2503.05731) (abstract page) | Twelve hazard categories, among them violent crimes, sex-related crimes, child sexual exploitation, indiscriminate weapons, suicide and self-harm, hate and sexual content | The kinds of request the web is never searched for, cut down to what words alone can recognise, plus cheating in the exam |
+| United Nations Nepal, [Nepal's National Suicide Prevention Helpline Service helping save lives](https://nepal.un.org/en/node/241003), 2023-08-07 | The helpline's four-digit number is 1166, obtained on 10 September 2020 and fully working from 5 May 2021, at the Mental Hospital in Lagankhel | The number shown beside a question about self-harm |
+| Nielsen Norman Group on chatbots (search summary only; the article was not opened) | Users told whose message was whose more easily when the two sides were coloured differently | The student's question sits to the right in the exam's tint; a reply is plain |
+
+Not taken: a typing animation that reveals an answer letter by letter (it
+delays reading and nothing is being typed); an avatar or a name for the
+assistant (the product claims no persona); example questions as buttons (a
+sample question about an exam is study content nobody here has sourced); a
+green or red score (green means "checked" everywhere else in the app).
+
+What this research cannot show: whether students find the button, whether
+they read Match as correctness in spite of the note, or how the panel behaves
+with the on-screen keyboard of a real phone and with a screen reader. None of
+those was tested.

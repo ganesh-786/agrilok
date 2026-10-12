@@ -35,6 +35,34 @@ good intentions.
 9. **We stop when asked.** A request from a site operator is honoured
    immediately and without argument.
 
+## Search services are not crawled
+
+The promises above are about the crawler: the program that walks a
+whitelisted site, downloads its documents and keeps them for the library.
+Two other services are asked questions on a student's behalf, and they are a
+different thing with their own rules:
+
+- **A web search** (Tavily), for a question the library could not answer
+  ([ADR-0014](adr/0014-tools-behind-mcp-and-government-web-results.md),
+  [ADR-0015](adr/0015-open-web-search-behind-a-guard-and-a-floating-ask-panel.md)).
+  It returns pages from any public site. We fetch none of them.
+- **Wikipedia's own search API**, when the first cannot run
+  ([ADR-0016](adr/0016-ask-wikipedia-when-the-web-search-cannot-run.md)).
+
+Neither is in the source whitelist, because nothing either returns enters the
+library. What comes back is shown to a student as pages to read and is never
+ingested, never given to the model and never an answer.
+
+One point is stated plainly so nobody has to find it. Wikipedia's
+`robots.txt` asks crawlers to stay out of `/w/`, and its search API is at
+`/w/api.php`. We read that file as speaking to crawlers, and we call the API
+under the rules Wikipedia publishes for programs: a user-agent that names us
+and gives a contact, one request at a time, stepping aside when its servers
+are busy, and keeping what we were given. That reading is ours and is
+recorded, with what would make it wrong, in ADR-0016. The crawler never
+touches Wikipedia, and promise 9 applies here too: if Wikimedia asks us to
+stop, we stop.
+
 ## Before a source is added
 
 - Fetch `https://<domain>/robots.txt`, read it, and record it **verbatim** with
