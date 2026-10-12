@@ -965,9 +965,9 @@ class WebSearch:
             counts["web_pages_government"] = government
         if len(pages) > government:
             counts["web_pages_other"] = len(pages) - government
+        # One statement, so one trip to the database however many counts.
         async with self._pool.connection() as conn:
-            for name, by in counts.items():
-                await quota.bump(conn, name, by)
+            await conn.execute(*quota.bump_statement(counts))
 
     async def count_blocked(self, category: web_guard.Category) -> None:
         """Record that the guard stopped a question: how many, and of which kind.
@@ -975,8 +975,11 @@ class WebSearch:
         Counts only. What was asked is not stored anywhere (docs/privacy.md).
         """
         async with self._pool.connection() as conn:
-            await quota.bump(conn, "web_search_blocked")
-            await quota.bump(conn, f"web_search_blocked_{category}")
+            await conn.execute(
+                *quota.bump_statement(
+                    {"web_search_blocked": 1, f"web_search_blocked_{category}": 1}
+                )
+            )
 
     async def _count(self, metric: str) -> None:
         async with self._pool.connection() as conn:
