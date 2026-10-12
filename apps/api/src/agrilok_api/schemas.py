@@ -164,6 +164,43 @@ class CacheInfo(BaseModel):
     served_count: int
 
 
+class WebPage(BaseModel):
+    """A web page found for a question. Not agrilok's content, and not reviewed."""
+
+    title: str
+    url: str
+    host: str
+    # What the search returned about the page, not a quotation anyone here checked.
+    extract: str
+    # A site under gov.np, or any other site. The two are told apart on screen.
+    kind: Literal["government", "web"] = "web"
+    # The provider's relevance score, 0 to 1: how well the page matches the
+    # question. Not a measure of whether the page is right, and never shown as one.
+    score: float | None = None
+    # The same score as a word. The cuts are made in one place
+    # (tools/web_search.py), so the page and any other client agree.
+    match: Literal["high", "medium", "low"] | None = None
+
+
+class WebResults(BaseModel):
+    """Web pages shown beside a refusal (ADR-0014, ADR-0015). Never part of an answer.
+
+    "ok" has pages. "none": the search ran and nothing it found could be
+    shown. "blocked": the question is one the web is never searched for, and
+    `blocked` names the kind (tools/web_guard.py). "paused": today's
+    allowance is used up. "unavailable": the search failed just now. "off" is
+    what the tool itself reports when no key is set; the API leaves `web` out
+    in that case.
+    """
+
+    status: Literal["ok", "none", "blocked", "paused", "unavailable", "off"]
+    pages: list[WebPage] = []
+    provider: str | None = None
+    fetched_on: date | None = None
+    resumes_at: datetime | None = None
+    blocked: str | None = None
+
+
 class Reason(BaseModel):
     code: str
     detail: str | None = None
@@ -185,6 +222,9 @@ class AskResponse(BaseModel):
     model: str | None
     created_at: datetime
     retry_after: datetime | None = None
+    # Set only beside a refusal, and only when a web search ran, was tried or
+    # was stopped by the guard. An answered question never carries it.
+    web: WebResults | None = None
 
 
 class CommonQuestion(BaseModel):

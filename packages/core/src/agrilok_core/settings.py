@@ -71,6 +71,37 @@ class Settings(BaseSettings):
     chunk_target_tokens: int = Field(default=400, ge=50)
     chunk_overlap_ratio: float = Field(default=0.15, ge=0, lt=1)
 
+    # --- Web search (ADR-0014, ADR-0015, ADR-0016) -----------------------------
+    # Server-only, like the Gemini key. Without it the whole-web search is off
+    # and only the keyless fallback below is asked.
+    tavily_api_key: SecretStr | None = None
+    tavily_api_url: str = "https://api.tavily.com"
+    # Tavily's free plan is 1,000 credits a month and a basic search costs one
+    # (docs.tavily.com, read 2026-10-08). 30 a day stays under that in any
+    # month. A dated observation, like the Gemini figures above: check it.
+    web_search_max_per_day: int = Field(default=30, ge=0)
+    # How long a stored result is reused before the question is searched again.
+    web_search_cache_days: int = Field(default=7, ge=1)
+    web_search_max_results: int = Field(default=5, ge=1, le=10)
+    # Short on purpose: web results are an extra beside a refusal, and a
+    # student should never wait long for an extra.
+    web_search_timeout_seconds: float = Field(default=8, gt=0)
+    # A second search that needs no key, asked when the first has no key, has
+    # used up its day or has failed: Wikipedia's own search API (ADR-0016).
+    # "off" asks nobody, and then no key means no web results at all.
+    web_search_fallback: Literal["wikipedia", "off"] = "wikipedia"
+    # How this server names itself to Wikipedia, which asks every program for
+    # a name and a way to reach whoever runs it, and may block one that gives
+    # neither (Wikimedia Foundation User-Agent Policy, read 2026-10-09). The
+    # same contact the crawler gives (docs/crawl-policy.md).
+    web_search_user_agent: str = (
+        "agrilok/0.1 (+https://github.com/ganesh-786/agrilok; "
+        "contact: ganeshchaudhary4400@gmail.com)"
+    )
+    # Wikipedia sets no hard limit on reading and asks clients to "be
+    # considerate". This is our own ceiling on new fallback searches.
+    web_search_fallback_per_minute: int = Field(default=30, ge=0)
+
     # --- Review --------------------------------------------------------------
     # Below this, admission needs a recorded comparison against the PDF.
     ocr_min_confidence: float = Field(default=0.80, ge=0, le=1)
@@ -90,6 +121,13 @@ class Settings(BaseSettings):
     @property
     def gemini_configured(self) -> bool:
         return self.gemini_api_key is not None and bool(self.gemini_api_key.get_secret_value())
+
+    @property
+    def web_search_configured(self) -> bool:
+        # `TAVILY_API_KEY=` copied from .env.example arrives as an empty string.
+        return self.tavily_api_key is not None and bool(
+            self.tavily_api_key.get_secret_value().strip()
+        )
 
     @property
     def cors_origins(self) -> list[str]:

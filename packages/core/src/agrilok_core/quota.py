@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 from agrilok_core.db import Conn
 
-Kind = Literal["generate", "embed"]
+Kind = Literal["generate", "embed", "web_search"]
 
 # The provider's per-day quota resets at midnight Pacific time. Counting on the
 # same clock means our ceiling and theirs roll over together.

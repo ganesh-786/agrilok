@@ -63,6 +63,11 @@ def settings(db_url: str) -> Settings:
         gemini_generation_fallbacks="",
         gemini_max_requests_per_minute=6000,
         api_internal_token=SecretStr("internal-secret"),
+        # Pinned, whatever the developer's own .env holds: a test must never
+        # reach a real search provider. The tests that need a search switch
+        # one on and give it a stand-in to talk to.
+        tavily_api_key=None,
+        web_search_fallback="off",
     )
 
 

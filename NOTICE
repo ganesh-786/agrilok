@@ -86,6 +86,13 @@ lockfiles are authoritative):
                                                is LGPL-3.0-or-later
   FastAPI, Pydantic, pydantic-settings ....... MIT
   Uvicorn, Starlette, HTTPX .................. BSD-3-Clause
+  mcp (Model Context Protocol SDK) ........... MIT
+    and what it brings: httpx-sse, jsonschema,
+    jsonschema-specifications, PyJWT,
+    referencing, rpds-py ..................... MIT
+    sse-starlette ............................ BSD-3-Clause
+    python-multipart ......................... Apache-2.0
+    pywin32 (Windows only) ................... PSF
   psycopg, psycopg-pool ...................... LGPL-3.0-only (see note below)
   pypdfium2 (PDF text extraction) ............ BSD-3-Clause / Apache-2.0
   Scrapy ..................................... BSD-3-Clause

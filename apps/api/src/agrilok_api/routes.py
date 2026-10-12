@@ -8,7 +8,7 @@ from typing import Annotated, Any, Literal
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 
-from agrilok_api import library
+from agrilok_api import library, orchestrator
 from agrilok_api.clients import RateLimiter, client_key
 from agrilok_api.schemas import (
     AskRequest,
@@ -30,7 +30,7 @@ from agrilok_core import quota
 from agrilok_core.citations import display_quote
 from agrilok_core.dates import nepal_date
 from agrilok_core.levels import ExamLevel
-from agrilok_core.pipeline import AskResult, InvalidQuestionError, Stage, ask, get_answer
+from agrilok_core.pipeline import AskResult, InvalidQuestionError, Stage, get_answer
 from agrilok_core.runtime import Runtime
 
 router = APIRouter(prefix="/v1")
@@ -285,18 +285,23 @@ async def ask_question(request: Request, level: ExamLevel, body: AskRequest) -> 
     runtime = _runtime(request)
     # A missing model (ADR-0008) needs no branch here: generation fails with
     # its 404, the result is "unavailable", and cached answers still serve.
+    #
+    # The library and the web search are both tools behind
+    # MCP, called side by side. Which result is shown is the orchestrator's
+    # rule, not a model's choice (ADR-0014).
     try:
-        result = await ask(
-            runtime,
+        return await orchestrator.answer(
+            request.app.state.tools,
+            request.app.state.web,
+            runtime.pool,
             question=body.question,
             level=level,
             province=body.province,
             service_group=body.service_group,
-            use_cache=not body.fresh,
+            fresh=body.fresh,
         )
     except InvalidQuestionError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    return to_response(result)
 
 
 @router.get("/answers/{answer_id}", response_model=AskResponse)
@@ -307,7 +312,11 @@ async def answer(request: Request, response: Response, answer_id: str) -> AskRes
     if result is None:
         raise HTTPException(status_code=404, detail="no such answer")
     response.headers["cache-control"] = "public, max-age=60"
-    return to_response(result)
+    shown = to_response(result)
+    # Reading a stored refusal never spends a search: only pages already on
+    # file are shown beside it.
+    shown.web = await orchestrator.stored_web(request.app.state.web, shown)
+    return shown
 
 
 @router.get("/status", response_model=Status)

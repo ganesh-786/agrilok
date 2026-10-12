@@ -6,6 +6,7 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,7 +20,10 @@ from agrilok_api.observability import (
     request_log,
     security_headers,
 )
-from agrilok_api.routes import router
+from agrilok_api.routes import router, to_response
+from agrilok_api.tools.host import ToolHost
+from agrilok_api.tools.server import build_server
+from agrilok_api.tools.web_search import WebSearch
 from agrilok_core.gemini import GeminiError
 from agrilok_core.runtime import Runtime, open_runtime
 from agrilok_core.settings import Settings, get_settings
@@ -48,7 +52,17 @@ async def _check_models(runtime: Runtime) -> bool:
     return not exists
 
 
-def create_app(settings: Settings | None = None, *, runtime: Runtime | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    runtime: Runtime | None = None,
+    web_http: httpx.AsyncClient | None = None,
+) -> FastAPI:
+    """Build the application.
+
+    `runtime` and `web_http` are for tests: a runtime with a scripted model,
+    and the HTTP client the web search talks to its provider through.
+    """
     settings = settings or get_settings()
     configure_logging(settings)
     init_sentry(settings)
@@ -60,9 +74,27 @@ def create_app(settings: Settings | None = None, *, runtime: Runtime | None = No
         async with rt.pool.connection() as conn:
             app.state.codes = await library.reference_codes(conn)
         app.state.model_missing = await _check_models(rt) if runtime is None else False
+        # Every tool sits behind one MCP server in this process, and the routes
+        # reach them through `tools` (ADR-0014).
+        web = WebSearch(rt.pool, settings, http=web_http)
+        if not web.enabled:
+            log.warning("TAVILY_API_KEY is not set and the fallback is off; no web search")
+        elif "tavily" not in web.providers:
+            log.warning(
+                "TAVILY_API_KEY is not set; only Wikipedia is searched, for pages a question names"
+            )
+        tools = ToolHost(
+            build_server(runtime=rt, web=web, render=to_response, codes=app.state.codes),
+            web_timeout_seconds=settings.web_search_timeout_seconds,
+        )
         try:
+            await tools.start()
+            app.state.web = web
+            app.state.tools = tools
             yield
         finally:
+            await tools.close()
+            await web.close()
             if runtime is None:
                 await rt.close()
 
