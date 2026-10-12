@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
 
+import { origin } from "./support";
+
 // Home is where a study session starts, and it holds seven different kinds of
 // thing. A student must be able to tell them apart by looking: one next step,
 // named groups, and a panel with its own icon and name for each thing. The
 // colour of what can be pressed is the exam's own, never plain ink.
 
-const origin = "http://127.0.0.1:3000";
 const l4 = "/level-4/lumbini/agri-extension";
 const l7 = "/level-7/lumbini/agri-extension";
 

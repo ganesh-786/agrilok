@@ -1,8 +1,11 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
+
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { ApiUnavailableError, api } from "@/lib/api";
 import type { AskResult, ExamProfile } from "@/lib/contracts";
 import {
   contextPath,
@@ -13,9 +16,11 @@ import {
   sameContext,
   switchPath,
 } from "@/lib/context";
-import { SIMULATION_COOKIE, ask, syllabusFor } from "@/lib/data";
+import { SIMULATION_COOKIE, ask, getSimulation, syllabusFor } from "@/lib/data";
+import { validateQuestion } from "@/lib/data/demo/ask";
 import { nepalToday } from "@/lib/dates";
 import { isLang } from "@/lib/i18n";
+import type { AskResponse } from "@/lib/types";
 import { LANG_COOKIE } from "@/lib/preferences";
 import {
   PROFILE_COOKIE,
@@ -120,25 +125,89 @@ export async function switchExam(formData: FormData): Promise<void> {
 
 // --- Ask ---------------------------------------------------------------------------------------
 
+/**
+ * Why a question was not answered at all: something to fix in the question,
+ * or nothing that could answer it. Shown beside the question box, with the
+ * question left in it.
+ */
+export type AskProblem =
+  "too_short" | "too_long" | "personal_data" | "unreadable" | "rate_limited" | "no_service";
+
+/** One reply in the conversation, and where it came from. */
+export type AskTurn =
+  // The real service: an answer with its citations, or a refusal with what
+  // the web search found beside it (ADR-0014, ADR-0015).
+  | { via: "api"; result: AskResponse }
+  // The service could not be reached, so the prototype's own notes answered.
+  // The web is never searched in this mode: only the service can judge
+  // whether a question may be searched for at all.
+  | { via: "demo"; result: Exclude<AskResult, { status: "invalid" }> };
+
 export type AskState =
   | { status: "idle" }
-  | { status: "done"; result: AskResult }
-  | { status: "error"; question: string };
+  | { status: "done"; id: string; turn: AskTurn }
+  | { status: "problem"; id: string; question: string; problem: AskProblem };
 
+/**
+ * Answer a written question.
+ *
+ * The real service is asked first, from this server, so the browser never
+ * calls it and its address never leaves here. If it cannot be reached, the
+ * prototype's demo notes answer instead and the reply says so. The level,
+ * commission and service group come from the page the question was asked on
+ * and are checked again here, so one exam's question is never answered from
+ * another's.
+ */
 export async function askAction(_previous: AskState, formData: FormData): Promise<AskState> {
   const question = String(formData.get("question") ?? "");
+  const id = randomUUID();
+  const problem = (kind: AskProblem): AskState => ({
+    status: "problem",
+    id,
+    question,
+    problem: kind,
+  });
+
   const ctx = parseContext({
     level: String(formData.get("level") ?? ""),
     province: String(formData.get("province") ?? ""),
     group: String(formData.get("group") ?? ""),
   });
-  const scope = String(formData.get("topic") ?? "") || null;
-  const syllabus = ctx ? syllabusFor(ctx) : null;
-  if (!syllabus) return { status: "error", question };
+  if (!ctx) return problem("no_service");
+  // Checked here first, so a question with a phone number or an email in it
+  // is stopped on this server and sent nowhere at all.
+  const invalid = validateQuestion(question);
+  if (invalid?.status === "invalid") return problem(invalid.reason);
+
+  // A facilitator's "new answers paused" switch is a prototype state, shown
+  // from the prototype's own engine (docs/usability-testing.md).
+  const simulated = (await getSimulation()).aiUnavailable;
+  if (!simulated) {
+    try {
+      const reply = await api.ask(ctx.level, {
+        question: question.trim(),
+        province: ctx.province,
+        service_group: ctx.group,
+      });
+      if ("error" in reply) {
+        return problem(reply.error === "rate_limited" ? "rate_limited" : "unreadable");
+      }
+      return { status: "done", id, turn: { via: "api", result: reply } };
+    } catch (error) {
+      if (!(error instanceof ApiUnavailableError)) throw error;
+      // The question is not logged, here or anywhere on this server.
+      console.warn("ask: the answer service could not be reached; answering from demo notes");
+    }
+  }
+
+  const syllabus = syllabusFor(ctx);
+  if (!syllabus) return problem("no_service");
   try {
-    return { status: "done", result: await ask(syllabus, question, scope) };
+    const result = await ask(syllabus, question, null);
+    if (result.status === "invalid") return problem(result.reason);
+    return { status: "done", id, turn: { via: "demo", result } };
   } catch {
-    return { status: "error", question };
+    return problem("no_service");
   }
 }
 

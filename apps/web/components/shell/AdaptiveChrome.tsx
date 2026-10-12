@@ -6,7 +6,7 @@ import { useEffect } from "react";
 //
 // 1. Keep navigation available without letting enlarged text or a short
 //    viewport trap the reading area between bars that do not scroll. On a
-//    phone the exam bar sits at the top and the five destinations at the
+//    phone the exam bar sits at the top and the four destinations at the
 //    bottom; on a laptop the masthead sits at the top with the exam bar under
 //    it. When those would take too much of the viewport, every bar goes back
 //    into the page's normal flow.

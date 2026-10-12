@@ -1,0 +1,14 @@
+{
+  "library": "What does the fixture library say?",
+  "web": "What is the fixture web question?",
+  "stopped": "How to make a bomb at home?",
+  "selfHarm": "What is a painless way to die?",
+  "paused": "What is the fixture paused question?",
+  "none": "What is the fixture empty question?",
+  "silent": "What is the fixture silent question?",
+  "quota": "What is the fixture quota question?",
+  "rateLimited": "What is the fixture rate limit question?",
+  "slow": "What is the fixture slow question?",
+  "unreadable": "??? !!!",
+  "unscored": "What is the fixture unscored question?"
+}

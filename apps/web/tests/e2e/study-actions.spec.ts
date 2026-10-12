@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+import { origin } from "./support";
+
 const exam = "/level-4/lumbini/agri-extension";
 
 test.beforeEach(async ({ context }) => {
-  await context.addCookies([{ name: "agrilok_lang", value: "en", url: "http://127.0.0.1:3000" }]);
+  await context.addCookies([{ name: "agrilok_lang", value: "en", url: origin }]);
 });
 
 test("offers quick practice and mock before subject browsing", async ({ page }) => {

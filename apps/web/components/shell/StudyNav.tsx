@@ -3,10 +3,11 @@
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 
-import { Bell, Book, Chat, Home, Target } from "@/components/Icons";
+import { Bell, Book, Home, Target } from "@/components/Icons";
 
-// The five destinations (docs/student-experience.md, section 2): a bottom bar
-// on a phone and a tablet, tabs in the masthead on a laptop.
+// The four destinations (docs/student-experience.md, section 2): a bottom bar
+// on a phone and a tablet, tabs in the masthead on a laptop. Ask is not one
+// of them: it floats over every page (components/ask/AskLauncher.tsx).
 //
 // Every study page is rendered on request, so a tap has to wait for the
 // server before the page changes. Without an answer in between, a tap on a
@@ -15,12 +16,12 @@ import { Bell, Book, Chat, Home, Target } from "@/components/Icons";
 // current marker when the page arrives.
 
 export type NavItem = {
-  key: "home" | "syllabus" | "practice" | "updates" | "ask";
+  key: "home" | "syllabus" | "practice" | "updates";
   href: string;
   label: string;
 };
 
-const ICONS = { home: Home, syllabus: Book, practice: Target, updates: Bell, ask: Chat };
+const ICONS = { home: Home, syllabus: Book, practice: Target, updates: Bell };
 
 function isActive(path: string, item: NavItem, base: string): boolean {
   if (item.key === "home") return path === base || path === `${base}/guide`;
@@ -52,7 +53,7 @@ export function BottomNav({
       data-testid="bottom-nav"
       className="study-bottom-nav fixed inset-x-0 bottom-0 z-30 bg-surface pb-[env(safe-area-inset-bottom)] shadow-bar lg:hidden"
     >
-      <ul className="mx-auto grid max-w-xl grid-cols-5 px-1">
+      <ul className="mx-auto grid max-w-xl grid-cols-4 px-1">
         {items.map((item) => {
           const Icon = ICONS[item.key];
           const active = isActive(path, item, base);

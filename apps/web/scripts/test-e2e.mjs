@@ -1,10 +1,29 @@
 import { execFile, spawn } from "node:child_process";
 
+import { startApiStub } from "../tests/fixtures/api-stub.mjs";
+
+// Runs the browser tests against an app this script starts itself.
+//
+// The app is pointed at a stand-in for the answer service
+// (tests/fixtures/api-stub.mjs), so a test never spends the model quota or
+// the search allowance and never writes to a real database, even on a machine
+// where the real service is running.
+//
+//   E2E_PORT     the port to start the app on. Default 3000.
+//   E2E_SERVER   "dev" (default) runs `next dev`. "start" runs `next start`
+//                on an existing production build (run `npm run build` first).
+//                Next allows one development server per project, so "start"
+//                on another port is how to run the tests while `npm run dev`
+//                is up.
+
 const port = process.env.E2E_PORT ?? "3000";
+const mode = process.env.E2E_SERVER === "start" ? "start" : "dev";
 const baseUrl = `http://127.0.0.1:${port}`;
-const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "--port", port], {
+
+const stub = await startApiStub();
+const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", mode, "--port", port], {
   cwd: process.cwd(),
-  env: process.env,
+  env: { ...process.env, AGRILOK_API_URL: stub.url, NEXT_TELEMETRY_DISABLED: "1" },
   stdio: "inherit",
 });
 
@@ -42,7 +61,7 @@ async function waitForServer() {
 
       if (response.status < 500) return;
     } catch {
-      // The development server is still starting.
+      // The server is still starting.
     }
 
     await new Promise((resolve) => setTimeout(resolve, 250));
@@ -57,7 +76,7 @@ function runPlaywright() {
     ["node_modules/@playwright/test/cli.js", "test", ...process.argv.slice(2)],
     {
       cwd: process.cwd(),
-      env: process.env,
+      env: { ...process.env, E2E_PORT: port, E2E_API_STUB_URL: stub.url },
       stdio: "inherit",
     },
   );
@@ -77,6 +96,7 @@ try {
   console.error(error instanceof Error ? error.message : error);
 } finally {
   await stopProcessTree(server);
+  await stub.stop();
 }
 
 process.exit(exitCode);

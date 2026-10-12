@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { origin } from "./support";
+
 // A page that renders with an error in the console is not finished, even if
 // it looks right: an invalid nesting or a hydration mismatch means the server
 // and the browser disagree about the page. This once hid a report form nested
@@ -26,7 +28,7 @@ const routes = [
 
 test("study and public pages load without console errors", async ({ page, context }) => {
   test.setTimeout(90_000);
-  await context.addCookies([{ name: "agrilok_lang", value: "en", url: "http://127.0.0.1:3000" }]);
+  await context.addCookies([{ name: "agrilok_lang", value: "en", url: origin }]);
   const problems: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") problems.push(`${page.url()}: ${message.text().slice(0, 300)}`);
@@ -41,7 +43,7 @@ test("study and public pages load without console errors", async ({ page, contex
 });
 
 test("a practice answer and its report form are separate forms", async ({ page, context }) => {
-  await context.addCookies([{ name: "agrilok_lang", value: "en", url: "http://127.0.0.1:3000" }]);
+  await context.addCookies([{ name: "agrilok_lang", value: "en", url: origin }]);
   const problems: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") problems.push(message.text().slice(0, 300));

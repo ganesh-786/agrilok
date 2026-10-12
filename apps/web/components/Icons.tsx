@@ -417,3 +417,19 @@ export function Bulb(props: IconProps) {
     </Svg>
   );
 }
+
+export function Expand(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M14 4.5h5.5V10M19.5 4.5l-6 6M10 19.5H4.5V14M4.5 19.5l6-6" />
+    </Svg>
+  );
+}
+
+export function Send(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M12 19V5.5M6 11.5l6-6 6 6" />
+    </Svg>
+  );
+}

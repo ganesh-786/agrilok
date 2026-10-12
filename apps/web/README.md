@@ -44,6 +44,19 @@ review`. Never blur them, never hide the second one because it looks worse.
   call `apps/api` from the Next.js server ([`lib/api.ts`](lib/api.ts)), so the
   API address and the shared token stay server-side. Asking a question is a
   server action, so it works with JavaScript switched off.
+- **Ask is a button in the corner, not a tab** (ADR-0015). It opens a panel
+  over any study page: the whole screen on a phone, a window in the corner
+  from 640px. The Ask page holds the same conversation at full width and is
+  where the button leads without JavaScript. A written question goes to the
+  real API; when that cannot be reached, the demo notes answer and the reply
+  says so ([`app/actions.ts`](app/actions.ts)).
+- **A reply says where it came from.** From the library, with numbered
+  citations and a review state. Or web pages to read, tagged *Web search*,
+  each marked as a government site or another website and with its match.
+  Match is the search service's relevance score, drawn in ink, never the
+  green that means checked, and never called confidence. Every web address
+  is checked again in the browser before it becomes a link
+  ([`lib/web-results.ts`](lib/web-results.ts)).
 - **Level is part of the URL** (`/level-4`, `/level-7`), never a query option.
 - **Preferences are cookies or device-local settings, not accounts.**
   `agrilok_lang` picks Nepali or English. The light/dark choice is stored only
@@ -71,7 +84,7 @@ review`. Never blur them, never hide the second one because it looks worse.
   Fonts load from this origin and require no build-time CDN request. Credits
   include the actual fonts and license.
 - **Layout** uses ruled sections instead of a stack of cards, one filled block
-  per screen for the next study action, narrow reading columns, and five
+  per screen for the next study action, narrow reading columns, and four
   labelled destinations: a bottom bar below 1024px, tabs in the masthead above.
 - **The exam bar** on every study page names the exam in its level colour and
   opens three labelled native selects to change level, commission or service
@@ -129,12 +142,27 @@ Configuration is read from the environment on the server:
 | `npm run lint`                | ESLint                                                    |
 | `npm run typecheck`           | Generates route types, then `tsc --noEmit`                |
 | `npm test`                    | Vitest unit tests                                         |
-| `npm run test:e2e`            | Playwright desktop and Pixel 5 browser tests              |
+| `npm run test:e2e`            | Playwright desktop and Pixel 5 browser tests, against a stand-in for the API |
 | `npm run test:e2e:ui`         | Playwright UI runner for local debugging                  |
 | `npm run format:check`        | Prettier (Markdown is wrapped by hand and excluded)       |
 | `npm run icons`               | Re-renders the app icons after a change to `app/icon.svg` |
 
 Install the Playwright browser once with `npx playwright install chromium`.
+
+The browser tests start the app themselves, pointed at a stand-in for the API
+([`tests/fixtures/api-stub.mjs`](tests/fixtures/api-stub.mjs)), so they never
+spend the model quota or the search allowance and never write to a real
+database. Next allows one development server per project, so while
+`npm run dev` is up, build once and run them on another port:
+
+```sh
+npm run build
+E2E_PORT=3100 E2E_SERVER=start npm run test:e2e
+```
+
+Do not point Playwright at a development server that talks to the real API:
+the tests ask questions.
+
 Run lint, typecheck, unit tests, Playwright tests, format check and build before
 a pull request. Check a changed page at 390px wide in both themes.
 

@@ -43,9 +43,9 @@ test.describe("student experience shell", () => {
       // A phone keyboard has no Shift + Enter, so Enter must not send a
       // half-written question. The button does.
       await expect(question).toHaveValue(/\n\n$/);
-      await expect(page.locator("#answer-title")).toHaveCount(0);
+      await expect(page.getByTestId("ask-reply")).toHaveCount(0);
       await page.getByRole("button", { name: /^(सोध्नुहोस्|Ask)$/ }).click();
     }
-    await expect(page.locator("#answer-title")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId("demo-answer")).toBeVisible({ timeout: 15_000 });
   });
 });

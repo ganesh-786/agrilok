@@ -99,6 +99,8 @@
   /* A panel lifts a hair off the paper; a toast floats well above it. */
   --shadow-panel: 0 1px 2px rgb(14 23 38 / 0.05);
   --shadow-toast: 0 10px 30px -10px rgb(14 23 38 / 0.35), 0 2px 6px rgb(14 23 38 / 0.12);
+  /* A window that stays open over the page while the student works in it. */
+  --shadow-window: 0 24px 60px -20px rgb(14 23 38 / 0.5), 0 4px 14px rgb(14 23 38 / 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1057,6 +1059,181 @@
       opacity: 1;
     }
   }
+
+  /* ------------------------------------------------------------------- ask */
+  /* Ask floats in the bottom right corner of every study page
+     (components/ask/AskLauncher.tsx). Below the laptop width it sits above
+     the bottom navigation, whose height is measured by AdaptiveChrome and
+     assumed until script has measured it, so the two never overlap with
+     script switched off either. */
+  .ask-launcher {
+    position: fixed;
+    z-index: 40;
+    right: 1rem;
+    bottom: calc(var(--bottom-nav-h, 4.25rem) + 0.75rem + env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 9999px;
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.5;
+    text-decoration: none;
+    box-shadow: var(--shadow-toast);
+    transition:
+      background-color var(--motion-press) ease,
+      transform var(--motion-press) var(--ease-out);
+  }
+  .ask-launcher:hover {
+    background: var(--color-action-hover);
+  }
+  .ask-launcher:active {
+    transform: scale(0.96);
+  }
+  /* On a phone the button is the icon alone, with its name for a screen
+     reader; a word that long in Nepali would cover a line of the page. */
+  .ask-launcher-label {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .ask-launcher {
+      width: auto;
+      padding-inline: 1.15rem 1.4rem;
+    }
+    .ask-launcher-label {
+      display: inline;
+    }
+  }
+  @media (min-width: 64rem) {
+    .ask-launcher {
+      right: 1.5rem;
+      bottom: 1.5rem;
+    }
+  }
+
+  /* The panel. On a phone it is the whole screen; from a tablet up, a window
+     in the same corner as the button that opened it. */
+  .ask-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    overflow: hidden;
+  }
+  .ask-panel[open] {
+    display: flex;
+    flex-direction: column;
+    animation: sheet-enter var(--motion-reveal) var(--ease-out);
+  }
+  .ask-panel::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+  @media (min-width: 40rem) {
+    .ask-panel {
+      inset: auto 1rem calc(var(--bottom-nav-h, 4.25rem) + 0.75rem + env(safe-area-inset-bottom))
+        auto;
+      width: min(27rem, calc(100vw - 2rem));
+      height: min(42rem, calc(100dvh - var(--bottom-nav-h, 4.25rem) - 2.25rem));
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-window);
+    }
+  }
+  @media (min-width: 64rem) {
+    .ask-panel {
+      inset: auto 1.5rem 1.5rem auto;
+      height: min(42rem, calc(100dvh - 3rem));
+    }
+  }
+  .ask-panel-head {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.75rem;
+    padding: calc(0.625rem + env(safe-area-inset-top)) 0.5rem 0.625rem 1rem;
+    background: var(--color-hero);
+    color: var(--color-on-hero);
+  }
+  .ask-panel-action {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-lg);
+    color: var(--color-on-hero);
+    transition: background-color var(--motion-press) ease;
+  }
+  .ask-panel-action:hover {
+    background: color-mix(in srgb, var(--color-on-hero) 18%, transparent);
+  }
+  /* The page's focus colour is a blue that disappears on the Level 4 fill. */
+  .ask-panel-action:focus-visible {
+    outline-color: var(--color-on-hero);
+    outline-offset: -3px;
+  }
+
+  /* What the student asked, set to the right as in any conversation. */
+  .ask-bubble {
+    max-width: 88%;
+    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-md) var(--radius-xl);
+    background: var(--color-action-tint);
+    color: var(--color-ink);
+    padding: 0.5rem 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  /* Three dots while the library and the web are searched. Still under
+     reduced motion, where the words beside them say the same thing. */
+  .ask-dots {
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+  .ask-dots > span {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: var(--color-action-ink);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  .ask-dots > span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .ask-dots > span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  /* A toast and the Ask button want the same corner. The toast, which leaves
+     by itself, goes above the button, which stays. */
+  :root:has(.ask-launcher:not([hidden])) .toast-region {
+    bottom: calc(var(--bottom-nav-h, 0px) + 5rem + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 64rem) {
+    :root:has(.ask-launcher:not([hidden])) .toast-region {
+      bottom: 5.75rem;
+    }
+  }
+  /* On a phone the button sits higher than the bottom navigation the page
+     already scrolls focus clear of, so a control reached with the keyboard
+     is brought clear of the button too. */
+  @media (max-width: 63.99rem) {
+    :root:has(.ask-launcher:not([hidden])) {
+      scroll-padding-bottom: 9.5rem;
+    }
+  }
 }
 
 /* The exam bar steps out of the way while the student reads down the page and
@@ -1095,6 +1272,17 @@
 }
 :root[data-flow-chrome] .study-footer {
   padding-bottom: 0;
+}
+/* With the bottom navigation flowing in the page there is nothing to sit
+   above, so the Ask button and its window come down to the corner. */
+:root[data-flow-chrome] .ask-launcher {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 40rem) {
+  :root[data-flow-chrome] .ask-panel {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    height: min(42rem, calc(100dvh - 1.5rem));
+  }
 }
 
 /* Changing theme: the new colours open as a circle from the button that was

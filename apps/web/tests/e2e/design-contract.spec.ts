@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { origin } from "./support";
+
 const exam = "/level-4/lumbini/agri-extension";
 const routes = [
   exam,
@@ -15,9 +17,7 @@ for (const lang of ["ne", "en"] as const) {
   for (const theme of ["light", "dark"] as const) {
     test(`study tasks reflow in ${lang}, ${theme}`, async ({ page, context }) => {
       test.setTimeout(90_000);
-      await context.addCookies([
-        { name: "agrilok_lang", value: lang, url: "http://127.0.0.1:3000" },
-      ]);
+      await context.addCookies([{ name: "agrilok_lang", value: lang, url: origin }]);
       await page.addInitScript((value) => localStorage.setItem("agrilok:theme", value), theme);
       const widths = test.info().project.name === "mobile" ? [320, 360, 390] : [768, 1024, 1440];
       for (const width of widths) {
@@ -33,11 +33,14 @@ for (const lang of ["ne", "en"] as const) {
           );
           expect(overflow, `${route}, ${width}px, ${lang}, ${theme}`).toBeLessThanOrEqual(1);
           if (route !== "/start") {
-            // The five destinations move from the bottom bar to the masthead at 1024px.
+            // The four destinations move from the bottom bar to the masthead at 1024px.
             const nav = width < 1024 ? page.getByTestId("bottom-nav") : page.getByTestId("top-nav");
             await expect(nav).toBeVisible();
-            await expect(nav.getByRole("link")).toHaveCount(5);
-            await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+            await expect(nav.getByRole("link")).toHaveCount(4);
+            // Ask is a page but not a destination, so no tab claims it.
+            await expect(nav.locator('[aria-current="page"]')).toHaveCount(
+              route.endsWith("/ask") ? 0 : 1,
+            );
           }
         }
       }
@@ -46,7 +49,7 @@ for (const lang of ["ne", "en"] as const) {
 }
 
 test("setup errors focus the summary and preserve the selected exam", async ({ page, context }) => {
-  await context.addCookies([{ name: "agrilok_lang", value: "en", url: "http://127.0.0.1:3000" }]);
+  await context.addCookies([{ name: "agrilok_lang", value: "en", url: origin }]);
   await page.goto("/start");
   await page.getByRole("button", { name: "Save and start" }).click();
   const summary = page.getByTestId("profile-error-summary");
@@ -155,7 +158,7 @@ test("enlarged syllabus links stay reachable by keyboard", async ({ page }) => {
 });
 
 test("report dialog keeps keyboard focus and honors reduced motion", async ({ page, context }) => {
-  await context.addCookies([{ name: "agrilok_lang", value: "en", url: "http://127.0.0.1:3000" }]);
+  await context.addCookies([{ name: "agrilok_lang", value: "en", url: origin }]);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${exam}/practice/session?mode=quick`);
   await page.getByRole("radio").first().check();

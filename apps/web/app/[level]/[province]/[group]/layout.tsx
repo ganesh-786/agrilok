@@ -3,6 +3,8 @@ import { Suspense } from "react";
 
 import { ChevronRight } from "@/components/Icons";
 import { Wordmark } from "@/components/Logo";
+import { AskChat } from "@/components/ask/AskChat";
+import { AskLauncher } from "@/components/ask/AskLauncher";
 import { AdaptiveChrome } from "@/components/shell/AdaptiveChrome";
 import { ConnectivityBanner } from "@/components/shell/ConnectivityBanner";
 import { ExamBar } from "@/components/shell/ExamBar";
@@ -10,20 +12,22 @@ import { LanguageSwitch } from "@/components/shell/LanguageSwitch";
 import { ShellToasts } from "@/components/shell/ShellToasts";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { BottomNav, TopTabs, type NavItem } from "@/components/shell/StudyNav";
-import { SHOW_DEMO_BANNER } from "@/lib/config";
+import { SHOW_DEMO_BANNER, SITE_URL } from "@/lib/config";
 import { sameContext } from "@/lib/context";
-import { DATA_MODE } from "@/lib/data";
-import { fmt } from "@/lib/format";
+import { DATA_MODE, topicsInOrder } from "@/lib/data";
+import { fmt, localDigits, tr } from "@/lib/format";
 import { getProfile } from "@/lib/preferences";
 import { contextLabel, loadStudyContext, type ContextParams } from "@/lib/study-context";
 
-// The study shell. From the top: the masthead with the five destinations, then
+// The study shell. From the top: the masthead with the four destinations, then
 // the exam bar, in the exam's own colour and in words, so Level 4 and Level 7
 // can never be confused. The bar is the only place the exam is named and the
 // only place it is changed. On a phone the destinations are a bar at the
-// bottom instead. Passing messages (a change of exam, back online) are toasts
-// that leave by themselves; only a state that is still true, such as being
-// offline, takes room on the page.
+// bottom instead. Ask is not a destination: it is a button in the bottom right
+// corner of every one of them, opening a panel over the page (ADR-0015).
+// Passing messages (a change of exam, back online) are toasts that leave by
+// themselves; only a state that is still true, such as being offline, takes
+// room on the page.
 export default async function StudyLayout({
   children,
   params,
@@ -31,7 +35,7 @@ export default async function StudyLayout({
   children: React.ReactNode;
   params: ContextParams;
 }) {
-  const { ctx, base, lang, t } = await loadStudyContext(params);
+  const { ctx, syllabus, base, lang, t } = await loadStudyContext(params);
   const profile = await getProfile();
   const mine = profile && !sameContext(profile, ctx) ? profile : null;
   const nav: NavItem[] = [
@@ -39,8 +43,14 @@ export default async function StudyLayout({
     { key: "syllabus", href: `${base}/syllabus`, label: t.nav.syllabus },
     { key: "practice", href: `${base}/practice`, label: t.nav.practice },
     { key: "updates", href: `${base}/updates`, label: t.nav.updates },
-    { key: "ask", href: `${base}/ask`, label: t.nav.ask },
   ];
+  // Named in the panel when a demo answer points at a topic.
+  const topics = syllabus
+    ? topicsInOrder(syllabus).map(({ topic }) => ({
+        id: topic.id,
+        label: `${localDigits(topic.code, lang)} ${tr(topic.title, lang)}`,
+      }))
+    : [];
 
   return (
     <div className="flex min-h-dvh flex-col" data-level={ctx.level}>
@@ -112,6 +122,43 @@ export default async function StudyLayout({
       </footer>
 
       <BottomNav items={nav} base={base} label={t.nav.main} />
+
+      {/* An exam with a syllabus has the conversation as its Ask page, so the
+          panel steps aside there. Without one, that page only explains what
+          is missing and the panel stays. */}
+      <AskLauncher
+        href={`${base}/ask`}
+        hideOn={syllabus ? `${base}/ask` : null}
+        labels={{
+          launcher: t.chat.launcher,
+          open: t.chat.open,
+          title: t.chat.title,
+          subtitle: t.chat.subtitle,
+          fullPage: t.chat.fullPage,
+          close: t.common.close,
+        }}
+      >
+        <AskChat
+          key={base}
+          variant="panel"
+          ctx={ctx}
+          base={base}
+          lang={lang}
+          topics={topics}
+          siteUrl={SITE_URL}
+          labels={{
+            ask: t.ask,
+            chat: t.chat,
+            answer: t.answer,
+            webResults: t.webResults,
+            officialSearch: t.officialSearch,
+            source: t.source,
+            common: t.common,
+            reviewState: t.reviewState,
+            demo: t.demo,
+          }}
+        />
+      </AskLauncher>
 
       <Suspense>
         <ShellToasts

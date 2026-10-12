@@ -9,7 +9,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3
   /\/$/,
   "",
 );
-export const REPO_URL = "https://github.com/ganesh-786/agrilok";
+export { REPO_URL } from "@/lib/repo";
 
 // The band across every study page that says the content is demo material.
 // Off while the app runs only on its developers' machines (owner, 2026-10-01),
