@@ -8,6 +8,7 @@ from typing import Any
 import httpx
 import pytest
 
+from agrilok_core.connections import KEEPALIVE_SECONDS, client_limits
 from agrilok_core.gemini import GeminiClient, GeminiError, parse_api_error
 
 
@@ -129,3 +130,22 @@ async def test_the_key_goes_in_a_header_never_the_url() -> None:
     await _client(handler).embed_query("q")
     assert seen[0].headers["x-goog-api-key"] == "test-key"
     assert "test-key" not in str(seen[0].url)
+
+
+def test_an_idle_connection_to_the_model_is_kept_for_the_next_question() -> None:
+    # httpx drops one after five seconds, which made nearly every question
+    # open a new connection (agrilok_core.connections).
+    limits = client_limits()
+    assert limits.keepalive_expiry == KEEPALIVE_SECONDS == 60.0
+    # The pool sizes are httpx's own defaults, not the "no limit" a bare Limits() means.
+    assert (limits.max_connections, limits.max_keepalive_connections) == (100, 20)
+
+    client = GeminiClient(
+        api_key="test-key",
+        embedding_model="gemini-embedding-001",
+        embedding_dimensions=4,
+        timeout_seconds=5,
+        requests_per_minute=10,
+    )
+    pool = client._http._transport._pool  # type: ignore[attr-defined]
+    assert pool._keepalive_expiry == KEEPALIVE_SECONDS

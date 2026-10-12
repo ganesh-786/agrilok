@@ -32,6 +32,7 @@ from typing import Any, Literal
 
 import httpx
 
+from agrilok_core.connections import client_limits
 from agrilok_core.deadline import Clock, Deadline
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
@@ -279,7 +280,9 @@ class GeminiClient:
             None: _SlidingWindow(requests_per_minute),
         }
         self._owns_http = http is None
-        self._http = http or httpx.AsyncClient(timeout=httpx.Timeout(timeout_seconds))
+        self._http = http or httpx.AsyncClient(
+            timeout=httpx.Timeout(timeout_seconds), limits=client_limits()
+        )
 
     @property
     def configured(self) -> bool:
