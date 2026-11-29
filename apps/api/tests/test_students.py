@@ -495,7 +495,8 @@ async def test_a_save_that_arrives_after_the_delete_is_refused(
     # The token is still valid, as a real one is until it expires.
     path = f"{L4}/progress/lumbini-level-4"
     await accounts.put(path, json=progress(q1="a"), headers=auth())
-    assert (await accounts.delete("/v1/me/data", headers=auth())).status_code == 200
+    deleted = await accounts.delete("/v1/me/data", headers=auth())
+    assert deleted.status_code == 200
 
     late = await accounts.put(path, json=progress(q1="a"), headers=auth())
     late_mock = await accounts.post(f"{L4}/mocks", json=attempt(), headers=auth())
@@ -508,7 +509,8 @@ async def test_deleting_twice_is_fine_and_touches_nobody_else(
     accounts: httpx.AsyncClient,
 ) -> None:
     for _ in range(2):
-        assert (await accounts.delete("/v1/me/data", headers=auth())).status_code == 200
+        deleted = await accounts.delete("/v1/me/data", headers=auth())
+        assert deleted.status_code == 200
     saved = await accounts.put(
         f"{L4}/progress/lumbini-level-4", json=progress(q1="a"), headers=auth(B)
     )
