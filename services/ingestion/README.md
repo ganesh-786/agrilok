@@ -92,12 +92,18 @@ uv run agrilok-ingest embed --yes            # vectors for admitted chunks
 uv run agrilok-ingest tokens                 # real token counts against the embedding limit
 uv run agrilok-ingest pregenerate --file data/pregenerate/common-questions.yaml
 uv run agrilok-ingest answers list           # review pre-generated answers
+uv run agrilok-ingest answers recheck        # replay the current support check on cached answers
 uv run agrilok-ingest gaps                   # what the library could not answer
+uv run agrilok-ingest questions plan        # chunks and requests a question run would use
+uv run agrilok-ingest questions generate --topic <key>   # draft, check, keep (ADR-0018)
 ```
 
 `add --manifest F --id D --pdf P` brings in one new document. `review issue`
 drafts a review issue for a document, and `--create` opens it with `gh`.
-Both `embed` and `pregenerate` spend Gemini quota. `embed` only says what it
+`embed`, `pregenerate` and `questions generate` spend Gemini quota; `questions
+plan` shows the chunks and the most requests a run can make, with no model
+call, and a run stopped by the quota resumes where it stopped (ADR-0018).
+`embed` only says what it
 would do until it gets `--yes`; `pregenerate --dry-run` lists the questions
 without calling the model.
 

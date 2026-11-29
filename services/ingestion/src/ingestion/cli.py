@@ -31,6 +31,7 @@ from agrilok_core.gemini import GeminiError, GeminiNotConfiguredError
 from agrilok_core.quota import QuotaExceededError
 from agrilok_core.runtime import open_runtime
 from agrilok_core.settings import get_settings
+from agrilok_core.support_check import SUPPORT_CHECK_VERSION
 from ingestion import review as rv
 from ingestion.add import AddError, add_document
 from ingestion.embedding import embed_missing, plan
@@ -38,6 +39,8 @@ from ingestion.gaps import COVERAGE_STAGES, LEVELS, STAGES, GapReport, find_gaps
 from ingestion.manifest import ManifestError, load_entries, parse_entry
 from ingestion.phase0 import import_phase0
 from ingestion.pregenerate import load_questions, pregenerate
+from ingestion.questions import batches, generate_topic, load_chunks, load_topics
+from ingestion.recheck import RecheckReport, recheck_answers
 from ingestion.store import ensure_source
 from ingestion.tokens import audit, limit_for
 
@@ -570,6 +573,37 @@ def cmd_answers_verify(args: argparse.Namespace) -> int:
     return _with_conn(run)
 
 
+def recheck_text(report: RecheckReport) -> str:
+    """The recheck as the maintainer reads it."""
+    lines = [
+        f"{report.checked} cached answer(s) replayed through support check "
+        f"{SUPPORT_CHECK_VERSION}; {len(report.failing)} now withheld."
+    ]
+    for f in report.failing:
+        lines.append(f"  {f.answer_id}  served {f.served}  {_short(f.question, 60)}")
+        lines.append(f"      {f.reason}")
+    if report.unchecked:
+        lines.append(
+            f"{len(report.unchecked)} answer(s) have no stored claims and were not replayed: "
+            + ", ".join(report.unchecked)
+        )
+    if report.failing:
+        lines.append(
+            "Retired: the next student who asks gets a fresh pass through the pipeline."
+            if report.applied
+            else "Nothing was changed. Run again with --apply to retire them."
+        )
+    return "\n".join(lines)
+
+
+def cmd_answers_recheck(args: argparse.Namespace) -> int:
+    async def run(conn: Conn) -> int:
+        print(recheck_text(await recheck_answers(conn, apply=args.apply)))
+        return 0
+
+    return _with_conn(run)
+
+
 # How a refusal stage is worded for the person choosing what to add next.
 _WHY = {
     "no_sources": "nothing close in the library",
@@ -715,6 +749,56 @@ def cmd_pregenerate(args: argparse.Namespace) -> int:
     return run_sync(main)
 
 
+def cmd_questions_plan(args: argparse.Namespace) -> int:
+    """What a run would send, without calling the model."""
+    specs = load_topics()
+    chosen = [specs[args.topic]] if args.topic else list(specs.values())
+
+    async def show(conn: Conn) -> int:
+        for spec in chosen:
+            chunks = await load_chunks(conn, spec)
+            calls = len(batches(chunks, spec.chunks_per_call))
+            print(
+                f"{spec.key}: {spec.level.value} {spec.syllabus_id} topic {spec.topic_id}, "
+                f"{len(chunks)} admitted chunk(s), at most {calls} generation request(s), "
+                f"up to {spec.max_questions} questions kept"
+            )
+            for chunk in chunks:
+                print(f"  {chunk.id}")
+        return 0
+
+    return _with_conn(show)
+
+
+def cmd_questions_generate(args: argparse.Namespace) -> int:
+    specs = load_topics()
+    if args.topic not in specs:
+        raise ValueError(f"unknown topic {args.topic!r}; see data/questions/topics.yml")
+    spec = specs[args.topic]
+
+    async def main() -> int:
+        runtime = await open_runtime()
+        try:
+            run = await generate_topic(runtime, spec, model=args.model, max_calls=args.max_calls)
+        finally:
+            await runtime.close()
+        print(
+            f"{spec.key}: {run.chunks} chunk(s); sent {run.batches_sent} batch(es), "
+            f"skipped {run.batches_skipped} already sent; kept {run.accepted}, "
+            f"rejected {run.rejected}; {run.kept_total} question(s) on the topic now"
+        )
+        if run.stopped:
+            print(f"stopped: {run.stopped}")
+        print(f"report: data/derived/questions/{spec.key}.json (kept and rejected, with reasons)")
+        return 2 if run.stopped and "quota" in run.stopped else 0
+
+    try:
+        return run_sync(main)
+    except GeminiNotConfiguredError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
 # --- parser ---------------------------------------------------------------------------
 
 
@@ -819,6 +903,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("answer_id")
     _reviewer(p)
     p.set_defaults(func=cmd_answers_verify)
+    p = answers.add_parser(
+        "recheck", help="replay the current support check on cached answers; no model call"
+    )
+    p.add_argument("--apply", action="store_true", help="retire the answers it now withholds")
+    p.set_defaults(func=cmd_answers_recheck)
 
     p = sub.add_parser("gaps", help="questions the library could not answer, most asked first")
     p.add_argument("--level", choices=LEVELS, help="one exam only")
@@ -831,6 +920,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--min-asked", type=int, default=1, help="hide questions served fewer times")
     p.add_argument("--limit", type=int, default=30, help="how many questions to list")
     p.set_defaults(func=cmd_gaps)
+
+    questions = sub.add_parser(
+        "questions", help="draft practice questions from admitted sources (ADR-0018)"
+    ).add_subparsers(dest="questions_command", required=True)
+    p = questions.add_parser("plan", help="the chunks and requests a run would use; no model call")
+    p.add_argument("--topic", help="one topic key from data/questions/topics.yml")
+    p.set_defaults(func=cmd_questions_plan)
+    p = questions.add_parser("generate", help="draft, check and keep questions for one topic")
+    p.add_argument("--topic", required=True, help="a topic key from data/questions/topics.yml")
+    p.add_argument("--model", help="defaults to GEMINI_PREGENERATION_MODEL")
+    p.add_argument("--max-calls", type=int, help="stop after this many generation requests")
+    p.set_defaults(func=cmd_questions_generate)
 
     p = sub.add_parser("pregenerate", help="answer common questions once, for everyone")
     p.add_argument("--file", default=str(REPO / "data" / "pregenerate" / "common-questions.yaml"))
