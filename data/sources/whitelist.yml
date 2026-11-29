@@ -169,6 +169,41 @@ sources:
       Subdomains (soil., aana., journal., opac., kms.) are separate hosts and
       are not covered.
 
+  # Approved 2026-11-25 for its notice board only. The listing is read; each
+  # notice and its PDF stay on the commission's site, one tap away.
+  - id: ppsc-lumbini
+    name: "Lumbini Province Public Service Commission"
+    domain: ppsc.lumbini.gov.np
+    authority: >-
+      Provincial constitutional body that advertises and examines Lumbini
+      Province civil service posts, including agriculture Level 4 and 7.
+    provinces: [lumbini]
+    exam_levels: [level_4, level_7]
+    doc_types: [vacancy_notice, exam_notice, result]
+    allowed_paths: ["/notices"]   # the listing only
+    notice_board: /notices
+    notice_pages: 3               # 3 requests a run, about 30 notices
+    robots_txt:
+      # https://ppsc.lumbini.gov.np/robots.txt answered 404 on 2026-11-25. By
+      # convention no file permits crawling; the owner accepted that on
+      # approval. Re-check at each review: a robots.txt that appears later is
+      # obeyed by the crawler automatically.
+      permits_our_paths: true
+      checked_on: "2026-11-25"
+      checked_by: "@ganesh-786"
+      verbatim: "(404, no file)"
+    terms_of_use: none_found      # footer: "© सर्वाधिकार सुरक्षित २०७८", no terms page
+    download_delay_seconds: 10
+    recrawl_interval_days: 1      # notices are time-sensitive; 3 pages a day
+    approved_by: "@ganesh-786"
+    approved_on: "2026-11-25"
+    notes: >-
+      The listing is server-rendered: each row has the date in Bikram Sambat,
+      the title, a /notice/N link and a PDF under /media/notices/. The rows of
+      page 1 are in services/crawler/tests/fixtures/lumbini-notices.html. Only
+      titles, dates and links are kept; nothing is republished. A source
+      request issue is still to be filed for the record.
+
 # -----------------------------------------------------------------------------
 # CANDIDATES - known, NOT yet vetted, NOT crawlable.
 # -----------------------------------------------------------------------------
@@ -179,38 +214,145 @@ sources:
 # no one has checked. Do not assume permission from this list.
 
 candidates:
+  # Vetted 2026-11-25: robots.txt, the home page and one listing page read once
+  # each. No page is kept: the fixtures for these are invented rows in the same
+  # layout. The crawler can read the four marked
+  # DRAFT below; each needs the owner's approval before it moves to sources.
+
   - domain: psc.gov.np
-    note: "Federal Public Service Commission - curricula, vacancies, results."
-    robots_txt_checked: null
+    note: >-
+      Federal Public Service Commission. robots.txt (2026-11-25) is
+      "User-agent: *" with an empty Disallow. The home page and the notice
+      listing /category/notice-advertisement/all.html both came back as a
+      27-character page reading "Public Service Commission": the content is
+      drawn by JavaScript, so the board reader cannot use it. Needs a listing
+      the server renders, or the commission's data feed if one exists.
+    robots_txt_checked: "2026-11-25"
 
   - domain: psc.koshi.gov.np
-    note: "Koshi Province PSC."
-    robots_txt_checked: null
+    note: >-
+      Koshi Province PSC. robots.txt (2026-11-25): "User-agent: *",
+      "Crawl-delay: 10". The home page renders on the server, on the shared
+      government template (layout giwms). Its listing
+      /category/simple-information/ reset the connection, as did one of the
+      vetting reads; not retried. Try once more on another day before drafting.
+    robots_txt_checked: "2026-11-25"
 
-  - domain: ppsc.madhesh.gov.np
-    note: "Madhesh Province PSC."
-    robots_txt_checked: null
+  - domain: spsc.bagamati.gov.np
+    note: >-
+      Bagmati Province PSC. The domain is spsc.bagamati.gov.np (not
+      ppsc.bagmati.gov.np). robots.txt (2026-11-25): "User-agent: *",
+      "Crawl-delay: 10". Shared government template (layout giwms). Listing
+      /category/information-news answered with a redirect that was not
+      followed; /category/notices is a 404. Confirm the listing address, then
+      draft as for Madhesh.
+    robots_txt_checked: "2026-11-25"
 
-  - domain: ppsc.bagmati.gov.np
-    note: "Bagmati Province PSC - domain to be confirmed."
-    robots_txt_checked: null
-
-  - domain: ppsc.gandaki.gov.np
-    note: "Gandaki Province PSC."
-    robots_txt_checked: null
-
-  - domain: ppsc.lumbini.gov.np
-    note: "Lumbini Province PSC - domain to be confirmed."
-    robots_txt_checked: null
-
-  - domain: ppsc.karnali.gov.np
-    note: "Karnali Province PSC - domain to be confirmed."
-    robots_txt_checked: null
-
-  - domain: ppsc.sudurpashchim.gov.np
-    note: "Sudurpaschim Province PSC - domain to be confirmed."
-    robots_txt_checked: null
-
+  # DRAFT, NOT APPROVED. To approve any of these: move it under `sources:`,
+  # fill in approved_by and approved_on, and file a source request issue.
+  #
+  # - id: ppsc-madhesh
+  #   name: "Madhesh Province Public Service Commission"
+  #   domain: ppsc.madhesh.gov.np
+  #   authority: "Provincial constitutional body for Madhesh Province civil service posts."
+  #   provinces: [madhesh]
+  #   exam_levels: [level_4, level_7]
+  #   doc_types: [vacancy_notice, exam_notice, result]
+  #   allowed_paths: ["/category/notices/"]
+  #   notice_board: /category/notices/
+  #   notice_layout: giwms
+  #   notice_pages: 1
+  #   robots_txt:
+  #     permits_our_paths: true
+  #     checked_on: "2026-11-25"
+  #     checked_by:
+  #     verbatim: |
+  #       User-agent: *
+  #       Crawl-delay: 10
+  #   terms_of_use: none_found
+  #   download_delay_seconds: 10
+  #   recrawl_interval_days: 1
+  #   approved_by:
+  #   approved_on:
+  #   notes: >-
+  #     PDFs are on giwmscdnone.gov.np, which this entry does not approve; the
+  #     student opens the notice page on ppsc.madhesh.gov.np and the PDF from there.
+  #
+  # - id: ppsc-karnali
+  #   name: "Karnali Province Public Service Commission"
+  #   domain: ppsc.karnali.gov.np
+  #   authority: "Provincial constitutional body for Karnali Province civil service posts."
+  #   provinces: [karnali]
+  #   exam_levels: [level_4, level_7]
+  #   doc_types: [vacancy_notice, exam_notice, result]
+  #   allowed_paths: ["/category/information-party/"]
+  #   notice_board: /category/information-party/
+  #   notice_layout: giwms
+  #   notice_pages: 1
+  #   robots_txt:
+  #     permits_our_paths: true
+  #     checked_on: "2026-11-25"
+  #     checked_by:
+  #     verbatim: |
+  #       User-agent: *
+  #       Crawl-delay: 10
+  #   terms_of_use: none_found
+  #   download_delay_seconds: 10
+  #   recrawl_interval_days: 1
+  #   approved_by:
+  #   approved_on:
+  #   notes: "Spells seventh as साँतौ; the level rule reads it. PDFs on giwmscdnone.gov.np."
+  #
+  # - id: ppsc-gandaki
+  #   name: "Gandaki Province Public Service Commission"
+  #   domain: ppsc.gandaki.gov.np
+  #   authority: "Provincial constitutional body for Gandaki Province civil service posts."
+  #   provinces: [gandaki]
+  #   exam_levels: [level_4, level_7]
+  #   doc_types: [vacancy_notice, exam_notice, result]
+  #   allowed_paths: ["/list/notice_bord"]
+  #   notice_board: /list/notice_bord
+  #   notice_layout: gandaki
+  #   notice_pages: 1
+  #   robots_txt:
+  #     permits_our_paths: true
+  #     checked_on: "2026-11-25"
+  #     checked_by:
+  #     verbatim: |
+  #       User-agent: *
+  #       Disallow:
+  #   terms_of_use: none_found      # footer: "© Province Public Service Commission 2026"
+  #   download_delay_seconds: 10
+  #   recrawl_interval_days: 1
+  #   approved_by:
+  #   approved_on:
+  #   notes: >-
+  #     Dates are published in AD (the page converts them to BS in the
+  #     browser); they are kept and shown as AD, never converted here.
+  #
+  # - id: psc-sudurpashchim
+  #   name: "Sudurpashchim Province Public Service Commission"
+  #   domain: psc.sudurpashchim.gov.np
+  #   authority: "Provincial constitutional body for Sudurpashchim Province civil service posts."
+  #   provinces: [sudurpaschim]
+  #   exam_levels: [level_4, level_7]
+  #   doc_types: [vacancy_notice, exam_notice, result]
+  #   allowed_paths: ["/notice_list"]
+  #   notice_board: /notice_list
+  #   notice_layout: sudurpashchim
+  #   notice_pages: 1
+  #   robots_txt:
+  #     # 404 on 2026-11-25, as for Lumbini; the owner decides on approval.
+  #     permits_our_paths: true
+  #     checked_on: "2026-11-25"
+  #     checked_by:
+  #     verbatim: "(404, no file)"
+  #   terms_of_use: none_found
+  #   download_delay_seconds: 10
+  #   recrawl_interval_days: 1
+  #   approved_by:
+  #   approved_on:
+  #   notes: "PDFs are on the same host under /public/uploads/, so they are linked."
 
 # -----------------------------------------------------------------------------
 # EXCLUDED - do not propose these again.
