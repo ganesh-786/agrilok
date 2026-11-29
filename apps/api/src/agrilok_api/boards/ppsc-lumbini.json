@@ -1,0 +1,22 @@
+{
+ "source_id": "ppsc-lumbini",
+ "board_url": "https://ppsc.lumbini.gov.np/notices",
+ "fetched_at": "2026-11-25T15:47:56+00:00",
+ "notices": [
+  {
+   "id": "ppsc-lumbini:192",
+   "number": 192,
+   "title": "आ.व.081-82 मा स्थगित भएका (अधिकृतस्तर सातौं/आठौं) अप्राविधिक/प्राविधिक तहका विज्ञापित पदको लिखित परीक्षा र आ.व.082-83 अधिकृतस्तर सातौं अप्राविधिक शाखा अधिकृत/लेखा अधिकृत/आ.ले.प. अधिकृत पदको प्रारम्भिक छनौट परीक्षा मिति कायम गरिएको सूचना ।",
+   "url": "https://ppsc.lumbini.gov.np/notice/192",
+   "pdf_url": "https://ppsc.lumbini.gov.np/media/notices/%E0%A4%AA%E0%A4%B0%E0%A4%95%E0%A4%B7_%E0%A4%AE%E0%A4%A4_%E0%A4%A4%E0%A4%95%E0%A4%8F%E0%A4%95_%E0%A4%B8%E0%A4%9A%E0%A4%A8_%E0%A4%86.%E0%A4%B5._081-82_%E0%A4%95_7-8_%E0%A4%A4%E0%A4%B9_RWT113a.pdf",
+   "published_bs_printed": "साउन १, २०८३",
+   "published_bs": "2083-04-01",
+   "levels": [
+    "level_7"
+   ],
+   "agriculture": false,
+   "kind": "exam",
+   "technical": true
+  }
+ ]
+}

@@ -13,7 +13,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 
-from agrilok_api import library
+from agrilok_api import library, students
+from agrilok_api.accounts import TokenVerifier
+from agrilok_api.body_limit import BodyLimit
 from agrilok_api.observability import (
     configure_logging,
     init_sentry,
@@ -57,11 +59,13 @@ def create_app(
     *,
     runtime: Runtime | None = None,
     web_http: httpx.AsyncClient | None = None,
+    accounts_http: httpx.AsyncClient | None = None,
 ) -> FastAPI:
     """Build the application.
 
-    `runtime` and `web_http` are for tests: a runtime with a scripted model,
-    and the HTTP client the web search talks to its provider through.
+    `runtime`, `web_http` and `accounts_http` are for tests: a runtime with a
+    scripted model, and the HTTP clients the web search and the account token
+    check (Supabase's signing keys) talk through.
     """
     settings = settings or get_settings()
     configure_logging(settings)
@@ -87,14 +91,19 @@ def create_app(
             build_server(runtime=rt, web=web, render=to_response, codes=app.state.codes),
             web_timeout_seconds=settings.web_search_timeout_seconds,
         )
+        accounts = TokenVerifier(settings, http=accounts_http)
+        if not accounts.configured:
+            log.warning("SUPABASE_URL is not set; progress stays on each device")
         try:
             await tools.start()
             app.state.web = web
             app.state.tools = tools
+            app.state.accounts = accounts
             yield
         finally:
             await tools.close()
             await web.close()
+            await accounts.close()
             if runtime is None:
                 await rt.close()
 
@@ -107,8 +116,14 @@ def create_app(
         ),
         lifespan=lifespan,
         docs_url="/docs" if settings.app_env != "production" else None,
+        # The schema maps every route; in production it was public while /docs
+        # was not (probe of 2026-11-28).
+        openapi_url="/openapi.json" if settings.app_env != "production" else None,
         redoc_url=None,
     )
+    # Innermost, so it runs just before routing: nothing outside it reads the
+    # body, and its refusals still get the log line, security headers and CORS.
+    app.add_middleware(BodyLimit, max_bytes=settings.max_request_bytes)
     app.middleware("http")(security_headers)
     app.middleware("http")(request_log)
     app.add_middleware(GZipMiddleware, minimum_size=800)
@@ -145,6 +160,7 @@ def create_app(
         )
 
     app.include_router(router)
+    app.include_router(students.router)
     return app
 
 

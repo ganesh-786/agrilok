@@ -58,12 +58,24 @@ study content, never a query option.
 | `GET /answers/{id}` | A stored answer, for share links. Shows only web pages already on file; reading never searches |
 | `GET /meta`, `/status` | Labels, library counts, today's live-answer quota |
 | `GET /health`, `/ready` | Liveness, and readiness (database reachable, model present) |
+| `GET`/`PUT /me/levels/{level}/progress/{syllabus}` | The signed-in student's copy of one syllabus's progress (ADR-0017) |
+| `GET /me/levels/{level}/mocks/{syllabus}`, `POST /me/levels/{level}/mocks` | Finished mock tests, newest first; a retried upload is the same row |
+| `DELETE /me/data` | Everything the account saved |
 
 Only `ask` can spend quota. It is rate-limited per client (8 a minute, 80 a
 day) and checks the cache before the model. A request carrying
 `API_INTERNAL_TOKEN` may forward the browser's client id, so limits apply per
-student rather than to the web server as a whole. Logs are JSON and carry no
-IP address and no query text.
+student rather than to the web server as a whole. A `fresh` question, which
+skips the cache, has its own limit (2 a minute, 10 a day). With
+`APP_ENV=production`, `ask` and every `/me` route refuse a request without the
+token: only the web server reaches them. Logs are JSON and carry no IP address
+and no query text.
+
+The `/me` routes take the Supabase access token as `Authorization: Bearer`.
+They verify it (signature, audience, issuer, expiry), then run each query in
+one transaction as the `agrilok_student` role with the account id set, so
+row-level security decides which rows exist (migration 0011). Without
+`SUPABASE_URL` they answer 503.
 
 ## Setup
 

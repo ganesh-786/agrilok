@@ -68,6 +68,10 @@ def settings(db_url: str) -> Settings:
         # one on and give it a stand-in to talk to.
         tavily_api_key=None,
         web_search_fallback="off",
+        # Likewise accounts: a developer's real Supabase project must never be
+        # asked for signing keys by a test. Tests that need accounts set them.
+        supabase_url=None,
+        supabase_jwt_secret=None,
     )
 
 

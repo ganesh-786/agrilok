@@ -260,3 +260,33 @@ class Status(BaseModel):
     # "generate.thinking", "embed.prompt"), and requests sent, retries included.
     tokens_today: dict[str, int]
     attempts_today: dict[str, int]
+
+
+class BoardNotice(BaseModel):
+    """One row of a commission's notice board, exactly as the commission listed it."""
+
+    id: str
+    number: int
+    title: str
+    url: str
+    pdf_url: str | None
+    published_bs_printed: str
+    published_bs: str | None
+    # Only where the commission gives AD (Gandaki); kept as given, not converted.
+    published_ad: str | None = None
+    kind: Literal["vacancy", "exam", "result", "syllabus", "general"]
+    levels: list[Literal["level_4", "level_7"]]
+    # Why it is shown: it names agriculture, or every technical post at the level.
+    scope: Literal["agriculture", "technical"]
+
+
+class NoticeBoard(BaseModel):
+    province: str
+    board_url: str
+    fetched_at: str
+    notices: list[BoardNotice]
+
+
+class LevelNotices(BaseModel):
+    level: Literal["level_4", "level_7"]
+    boards: list[NoticeBoard]

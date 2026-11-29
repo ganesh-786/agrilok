@@ -13,6 +13,11 @@ dependencies = [
   # client connection used here are the 1.x API.
   "mcp>=1.30,<2",
   "uvicorn[standard]>=0.32",
+  # MIT. Verifies the Supabase Auth token a signed-in student carries
+  # (ADR-0017); `crypto` brings cryptography (Apache-2.0 or BSD) for the
+  # asymmetric keys new Supabase projects sign with. Both were already
+  # installed through mcp.
+  "pyjwt[crypto]>=2.10",
 ]
 
 [project.optional-dependencies]
