@@ -336,7 +336,9 @@ export function AskChat({
         ? c.unreadable
         : problem.problem === "no_service"
           ? c.noService
-          : a.invalid[problem.problem]
+          : problem.problem === "try_later"
+            ? c.tryLater
+            : a.invalid[problem.problem]
     : null;
 
   const fieldId = `${uid}-question`;
@@ -354,7 +356,11 @@ export function AskChat({
         ref={logRef}
         className={
           panel
-            ? "min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-4"
+            ? // relative: screen-reader-only labels inside the replies are
+              // absolutely positioned, and without a positioned ancestor here
+              // they belonged to the panel, escaped this scroller's clipping
+              // and made the panel itself scroll the header out of view.
+              "relative min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-4"
             : "space-y-6"
         }
         data-testid="ask-log-scroller"

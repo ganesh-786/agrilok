@@ -11,7 +11,20 @@ const securityHeaders = [
     value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  // HTTPS only, for two years, once a browser has seen the site over HTTPS.
+  // Many hosts add this themselves; sent here so it does not depend on the
+  // host, which is not chosen yet. Browsers ignore it over plain HTTP. Not in
+  // development, so a local HTTPS server never pins localhost. No `preload`:
+  // that is a commitment to browsers' built-in lists, made once the domain is.
+  ...(process.env.NODE_ENV === "production"
+    ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]
+    : []),
 ];
+
+// Vercel packages the app itself and resizes the images with its own service,
+// so the two settings below are for the Dockerfile only. Left on there, the
+// second would add 20 MB of image libraries to the functions.
+const onVercel = process.env.VERCEL === "1";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -25,14 +38,12 @@ const nextConfig: NextConfig = {
   // are still shown without it.
   devIndicators: false,
   // A self-contained server bundle for the Dockerfile.
-  output: "standalone",
+  output: onVercel ? undefined : "standalone",
   // The file tracer copies sharp's native addon but, on Windows, not the
   // libvips library it loads, so resizing fails and every photograph is sent
   // as the full-size original (500 kB for a 400px slot). Include sharp's
   // platform packages whole, whatever the build machine.
-  outputFileTracingIncludes: {
-    "/*": ["./node_modules/@img/**/*"],
-  },
+  outputFileTracingIncludes: onVercel ? undefined : { "/*": ["./node_modules/@img/**/*"] },
   images: {
     // AVIF first: the smallest files for phones on slow connections. Widths
     // stop at 1280 because no photograph here is shown wider than half a page.

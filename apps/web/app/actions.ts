@@ -18,6 +18,7 @@ import {
 } from "@/lib/context";
 import { SIMULATION_COOKIE, ask, getSimulation, syllabusFor } from "@/lib/data";
 import { validateQuestion } from "@/lib/data/demo/ask";
+import { demoAnswersAllowed } from "@/lib/demo-answers";
 import { nepalToday } from "@/lib/dates";
 import { isLang } from "@/lib/i18n";
 import type { AskResponse } from "@/lib/types";
@@ -131,7 +132,13 @@ export async function switchExam(formData: FormData): Promise<void> {
  * question left in it.
  */
 export type AskProblem =
-  "too_short" | "too_long" | "personal_data" | "unreadable" | "rate_limited" | "no_service";
+  | "too_short"
+  | "too_long"
+  | "personal_data"
+  | "unreadable"
+  | "rate_limited"
+  | "no_service"
+  | "try_later";
 
 /** One reply in the conversation, and where it came from. */
 export type AskTurn =
@@ -152,8 +159,10 @@ export type AskState =
  * Answer a written question.
  *
  * The real service is asked first, from this server, so the browser never
- * calls it and its address never leaves here. If it cannot be reached, the
- * prototype's demo notes answer instead and the reply says so. The level,
+ * calls it and its address never leaves here. If it cannot be reached, a
+ * deployed site says to try again, with the question left in the box. In
+ * development the prototype's demo notes answer instead and the reply says
+ * so (lib/demo-answers.ts). The level,
  * commission and service group come from the page the question was asked on
  * and are checked again here, so one exam's question is never answered from
  * another's.
@@ -181,7 +190,8 @@ export async function askAction(_previous: AskState, formData: FormData): Promis
 
   // A facilitator's "new answers paused" switch is a prototype state, shown
   // from the prototype's own engine (docs/usability-testing.md).
-  const simulated = (await getSimulation()).aiUnavailable;
+  const demo = demoAnswersAllowed(process.env.AGRILOK_DEMO_ANSWERS, process.env.NODE_ENV);
+  const simulated = demo && (await getSimulation()).aiUnavailable;
   if (!simulated) {
     try {
       const reply = await api.ask(ctx.level, {
@@ -196,7 +206,8 @@ export async function askAction(_previous: AskState, formData: FormData): Promis
     } catch (error) {
       if (!(error instanceof ApiUnavailableError)) throw error;
       // The question is not logged, here or anywhere on this server.
-      console.warn("ask: the answer service could not be reached; answering from demo notes");
+      console.warn("ask: the answer service could not be reached");
+      if (!demo) return problem("try_later");
     }
   }
 
