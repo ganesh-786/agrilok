@@ -17,7 +17,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # packages/core/src/agrilok_core/settings.py -> the repository root. Inside a
 # container the file does not exist and only real environment variables count.
-_REPO_ROOT = Path(__file__).resolve().parents[4]
+_HERE = Path(__file__).resolve()
+# The checkout this file is in, found by its lockfile. Installed into a container
+# or a serverless function there is none, and counting folders upwards crashed
+# the import when the function's path was one folder shorter (2026-11-29).
+_REPO_ROOT = next((p for p in _HERE.parents if (p / "uv.lock").is_file()), _HERE.parent)
 
 
 def _env_file() -> Path:
@@ -122,8 +126,31 @@ class Settings(BaseSettings):
     # Shared secret between the web server and the API. Only a request that
     # carries it may speak for a browser (forwarded client id for rate limits).
     api_internal_token: SecretStr | None = None
+    # The largest request body the API reads. The biggest real body is a
+    # progress sync, which the web server already caps at 300 KB. Without a
+    # cap, a 300 MB body with no token was read and parsed before any check,
+    # and the process grew from 89 MB to 989 MB (probe of 2026-11-28).
+    max_request_bytes: int = Field(default=1_048_576, ge=1024)
     cors_allow_origins: str = "http://localhost:3000"
     sentry_dsn: SecretStr | None = None
+
+    # --- Student accounts (ADR-0017) -------------------------------------------
+    # Supabase Auth issues the student's token; the API only verifies it. With
+    # SUPABASE_URL alone the signing keys come from the project's JWKS
+    # endpoint (asymmetric keys, the default for new projects). SUPABASE_JWT_SECRET
+    # adds the legacy shared secret, for HS256 tokens only; a token is checked
+    # by the kind of key its header names, so keeping the secret set beside
+    # signing keys is harmless. Neither set: the /v1/me routes answer 503 and
+    # progress stays on the device.
+    supabase_url: str | None = None
+    supabase_jwt_secret: SecretStr | None = None
+    supabase_jwt_audience: str = "authenticated"
+
+    @property
+    def accounts_configured(self) -> bool:
+        return bool(self.supabase_url and self.supabase_url.strip()) or bool(
+            self.supabase_jwt_secret and self.supabase_jwt_secret.get_secret_value().strip()
+        )
 
     @property
     def generation_models(self) -> list[str]:

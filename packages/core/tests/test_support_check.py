@@ -212,3 +212,130 @@ def test_a_gloss_is_read_back_to_the_start_of_its_phrase(excerpts: dict[str, str
     )
     assert result.supported, result.reason
     assert result.results[0].note is not None
+
+
+# --- A name given to a numbered provision (U-04, 2026-09-24 and 2026-10-08) ---
+
+U04_QUESTION = (
+    "According to the current constitution of Nepal, which of the following rights is "
+    "suspended totally during a state of emergency? (a) Right to social justice (b) Right to "
+    "food sovereignty (c) Right to live with dignity (d) Right to communication"
+)
+# The claim and quote the model gave on both 2026-10-08 runs; the old check
+# passed them on the quote and the number alone.
+U04_CLAIM = (
+    "During a state of emergency, the President may suspend the fundamental rights provided "
+    "in Part 3, but Article 16 (Right to live with dignity) is explicitly excluded from this "
+    "suspension."
+)
+U04_QUOTE = (
+    "(१०) उपधारा (१) बमोजजम सङ्कटकालीन अिस्थाको घोर्णा िा आद े श जारी गदाव त्यस्िो "
+    "घोर्णा िा आद े श बिाल रि े सम्मका लामग भाग–३ मा व्यिस्था भएका मौमलक िक मनलम्बन "
+    "गनव सवकन े छ । िर धारा १६, धारा १७ को उपधारा (२) को खण्ड (ग) र (घ), धारा १८,"
+)
+
+
+def test_u04_a_name_the_source_never_gives_is_withheld(excerpts: dict[str, str]) -> None:
+    result = _check(excerpts, "REF-04-186", U04_CLAIM, U04_QUOTE, U04_QUESTION)
+    assert not result.supported
+    reason = result.results[0].reason or ""
+    assert 'names 16 "Right to live with dignity"' in reason
+    assert "dignity" in reason
+
+
+def test_u04_the_question_offering_the_name_does_not_make_it_the_sources(
+    excerpts: dict[str, str],
+) -> None:
+    # The name came from the question's own options; counting the question as
+    # context would let U-04 straight back through.
+    assert "Right to live with dignity" in U04_QUESTION
+    assert not _check(excerpts, "REF-04-186", U04_CLAIM, U04_QUOTE, U04_QUESTION).supported
+
+
+def test_u04_without_the_name_the_claim_is_judged_as_before(excerpts: dict[str, str]) -> None:
+    claim = "During a state of emergency, Article 16 is excluded from suspension."
+    result = _check(excerpts, "REF-04-186", claim, U04_QUOTE, U04_QUESTION)
+    assert result.supported
+    assert "only the quote and numbers were checked" in (result.results[0].note or "")
+
+
+def test_sub_clauses_and_option_letters_are_not_names(excerpts: dict[str, str]) -> None:
+    claim = "Article 17 (2) (c) and (d) and Article 18 are also excluded from suspension."
+    assert _check(excerpts, "REF-04-186", claim, U04_QUOTE).supported
+
+
+KOSHI_STAGE_ONE = "१. प्रथम चरण (First Phase): नलखखत परीक्षा (Written Examination)"
+
+
+def test_a_name_the_source_glosses_in_english_still_passes(excerpts: dict[str, str]) -> None:
+    claim = "Stage 1 (First Phase) is the written examination."
+    assert _check(excerpts, "KOSHI-01-000", claim, KOSHI_STAGE_ONE).supported
+
+
+def test_a_wrong_name_is_withheld_even_when_the_chunk_glosses_it_elsewhere(
+    excerpts: dict[str, str],
+) -> None:
+    # "Group Test" is the second stage's name, and its Nepali sits in the
+    # table above the quote; neither makes it the first stage's name.
+    claim = "Stage 1 (Group Test) is the written examination."
+    result = _check(excerpts, "KOSHI-01-000", claim, KOSHI_STAGE_ONE)
+    assert not result.supported
+    assert 'names 1 "Group Test"' in (result.reason or "")
+
+
+def test_a_nepali_name_from_the_heading_above_the_quote_passes(excerpts: dict[str, str]) -> None:
+    # Article 36's heading, "खाद्य सम्बन्धी िक", sits just above clause (3).
+    quote = "(३) प्रत्य\n\nे\n\nक नागररकलाई कानून बमोजजम खाद्य सम्प्रभुिाको िक ि\n\nु\n\nन\n\nे\n\nछ ।"
+    claim = "धारा ३६ (खाद्य सम्बन्धी हक) को उपधारा (३) ले खाद्य सम्प्रभुताको हक दिन्छ।"
+    assert _check(excerpts, "REF-04-019", claim, quote).supported
+
+
+# --- Dotted numbers (SMOKE-01 and SMOKE-13, 2026-11-29) ----------------------------
+
+
+def test_a_section_number_the_quote_begins_with_passes(excerpts: dict[str, str]) -> None:
+    claim = "Item 6.10 covers crop cutting and its importance."
+    assert _check(excerpts, "LUM-03-011", claim, QUOTE_610).supported
+
+
+def test_the_name_rule_applies_to_dotted_numbers_too(excerpts: dict[str, str]) -> None:
+    assert _check(
+        excerpts, "LUM-03-011", "Item 6.10 (Crop Cutting) covers its importance.", QUOTE_610
+    ).supported
+    wrong = _check(
+        excerpts, "LUM-03-011", "Item 6.10 (Agri-business) covers its importance.", QUOTE_610
+    )
+    assert not wrong.supported
+    assert "names 6.10" in (wrong.reason or "")
+
+
+def test_the_number_of_the_item_next_door_is_withheld(excerpts: dict[str, str]) -> None:
+    # 6.9 is just above the quote and 6.11 just below; neither is its number.
+    for number in ("6.9", "6.11", "6.1", "6.100", "6.10.1"):
+        result = _check(excerpts, "LUM-03-011", f"Item {number} covers crop cutting.", QUOTE_610)
+        assert not result.supported, number
+        assert number in (result.reason or ""), number
+
+
+def test_a_parent_section_number_passes_and_its_sibling_does_not() -> None:
+    chunk = "3. Soil\n\n3.1 Origin\n\n3.1.1 Soil forming rocks and minerals\n\n3.2 Texture of soil"
+    quote = "3.1.1 Soil forming rocks and minerals"
+
+    def ok(claim: str) -> bool:
+        return check_support(
+            [{"claim": claim, "source_id": "X", "quote": quote}], {"X": chunk}
+        ).supported
+
+    assert ok("Section 3.1.1 covers soil forming rocks and minerals.")
+    assert ok("Section 3.1 covers soil forming rocks and minerals.")
+    assert not ok("Section 3.2 covers soil forming rocks and minerals.")
+    assert not ok("Section 3.1.2 covers soil forming rocks and minerals.")
+
+
+def test_pp01_with_its_own_item_numbers_is_still_withheld(excerpts: dict[str, str]) -> None:
+    for claim in (
+        "Crop cutting (6.10) is secondary data (6.9).",
+        "Under 6.9, crop cutting data is secondary data.",
+    ):
+        for quote in (PP01_LIVE_QUOTE, QUOTE_69, QUOTE_610):
+            assert not _check(excerpts, "LUM-03-011", claim, quote, PP01_QUESTION).supported
