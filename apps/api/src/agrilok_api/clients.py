@@ -17,7 +17,9 @@ import time
 from collections import deque
 from dataclasses import dataclass, field
 
-from fastapi import Request
+from fastapi import HTTPException, Request
+
+from agrilok_core.settings import Settings
 
 INTERNAL_HEADER = "x-agrilok-internal"
 CLIENT_HEADER = "x-agrilok-client"
@@ -34,6 +36,24 @@ def client_key(request: Request, internal_token: str | None) -> str:
     if not raw:
         raw = request.client.host if request.client else "unknown"
     return hashlib.sha256(_SALT + raw.encode("utf-8")).hexdigest()[:32]
+
+
+def require_internal(request: Request, settings: Settings) -> None:
+    """In production only the web server may spend quota or reach an account.
+
+    A direct caller can put any address it likes in X-Forwarded-For, and
+    behind a proxy trusted with `*` uvicorn believes the leftmost entry, so a
+    per-address limit alone cannot protect the shared quota (probe of
+    2026-11-28). The web server carries the shared token; nobody else does.
+    Development stays open so the API can be tried with curl.
+    """
+    if settings.app_env != "production":
+        return
+    token = settings.api_internal_token
+    offered = request.headers.get(INTERNAL_HEADER, "")
+    expected = token.get_secret_value() if token else ""
+    if not expected or not offered or not hmac.compare_digest(offered, expected):
+        raise HTTPException(status_code=403, detail="this is asked through agrilok")
 
 
 @dataclass
