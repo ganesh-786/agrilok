@@ -1,0 +1,11 @@
+# Not needed to build or run either service. Leading slashes matter: without
+# one, "data" would also drop apps/web/lib/data.
+/spike
+/data
+/docs
+/design-system
+/.github
+/.claude
+/.local
+/apps/web/tests
+/apps/web/test-results
