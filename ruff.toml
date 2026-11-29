@@ -36,6 +36,9 @@ ignore = [
 # The system prompt is kept word for word as the golden set measured it;
 # reflowing it to 100 columns would change what the model reads.
 "packages/core/src/agrilok_core/prompt.py" = ["E501"]
+# Likewise the question-drafting prompt (ADR-0018): its paragraphs are what the
+# model reads, one rule per paragraph.
+"services/ingestion/src/ingestion/questions.py" = ["E501"]
 
 [lint.isort]
 known-first-party = [

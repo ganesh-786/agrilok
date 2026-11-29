@@ -50,6 +50,18 @@ obeys robots.txt, makes one request at a time at the entry's delay, and
 stops a source on a 429 or 503. Fetched files go to `data/raw` with a
 checksum, and a report of changed documents goes to `reports/` for review.
 
+## Notice boards
+
+A source with `notice_board` in its entry is read for its notice listing only:
+page 1 and then up to `notice_pages` pages (at most 5), never each notice.
+`crawler.notices` keeps each row's title as published, its date as printed
+(Bikram Sambat, not converted), and its links on the commission's own host.
+Level and agriculture tags come from words in the title; a title that names
+no level gets none, so it is never shown as a Level 4 or Level 7 notice. The
+result goes to `data/derived/notices/<source>.json`, which the API serves at
+`/v1/levels/{level}/notices`. Tests use the rows of the Lumbini board
+(`tests/fixtures/lumbini-notices.html`).
+
 ## When it breaks
 
 [runbooks/crawl-failure.md](../../docs/runbooks/crawl-failure.md). The default
