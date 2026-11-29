@@ -1,12 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { origin } from "./support";
+
 // Changing the exam in place (docs/ui-quality-contract.md, "directly editable
 // exam context"): each dimension is edited on the page, Cancel changes
 // nothing, a valid choice moves the URL, the label, the content and (only when
 // asked) the saved profile together, and an exam without a syllabus is opened
 // as itself, never swapped for another.
 
-const origin = "http://127.0.0.1:3000";
 const l4 = "/level-4/lumbini/agri-extension";
 const l7 = "/level-7/lumbini/agri-extension";
 const L4_PROFILE = "1|level_4|lumbini|agri_extension|";
@@ -38,7 +39,9 @@ function bar(page: Page) {
 }
 
 async function savedProfile(page: Page) {
-  const cookies = await page.context().cookies(origin);
+  // Every cookie, not only those for one address: a production build marks
+  // this one Secure, and it would be left out of a list asked for over http.
+  const cookies = await page.context().cookies();
   // The server writes the cookie percent-encoded; the test seeds it raw.
   const value = cookies.find((cookie) => cookie.name === "agrilok_profile")?.value;
   return value === undefined ? undefined : decodeURIComponent(value);
@@ -332,7 +335,7 @@ test("on a phone the exam bar steps aside while scrolling down and returns on th
   }
   await expect(exam.root).toHaveAttribute("data-tucked", "");
   await expect.poll(() => labelSeen(page)).toBe(false);
-  // The five destinations stay at the bottom throughout.
+  // The four destinations stay at the bottom throughout.
   await expect(page.getByTestId("bottom-nav")).toBeInViewport();
   await page.evaluate(() => window.scrollTo(0, 1000));
   await expect(exam.root).not.toHaveAttribute("data-tucked", "");

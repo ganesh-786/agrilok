@@ -35,7 +35,9 @@ def unit(*components: tuple[int, float]) -> list[float]:
 async def reset(conn: Conn) -> None:
     await conn.execute(
         "truncate chunk_terms, chunks, review_events, review_items, answers, documents, "
-        "sources, quota_usage, usage_daily cascade"
+        "sources, quota_usage, usage_daily, web_searches, student_progress, mock_attempts, "
+        "student_deletions "
+        "cascade"
     )
     await conn.execute("update corpus_state set revision = 0")
     await conn.execute(

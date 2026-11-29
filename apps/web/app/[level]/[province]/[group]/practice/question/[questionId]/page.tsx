@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/shell/Breadcrumbs";
 import { Unavailable } from "@/components/study/Unavailable";
 import { getSimulation, practiceQuestions } from "@/lib/data";
 import { toSessionQuestion } from "@/lib/practice-view";
+import { decodeSegment } from "@/lib/route-params";
 import { loadStudyContext } from "@/lib/study-context";
 
 type Params = Promise<{ level: string; province: string; group: string; questionId: string }>;
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function QuestionPage({ params }: { params: Params }) {
   const { ctx, syllabus, base, lang, t } = await loadStudyContext(params);
   if (!syllabus) return <Unavailable page="practice" ctx={ctx} t={t} lang={lang} />;
-  const questionId = decodeURIComponent((await params).questionId);
+  const questionId = decodeSegment((await params).questionId) ?? "";
   const question = practiceQuestions(syllabus).find((item) => item.id === questionId);
   if (!question) notFound();
   const simulation = await getSimulation();

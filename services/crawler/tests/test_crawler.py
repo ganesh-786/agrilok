@@ -32,7 +32,9 @@ def moald() -> Source:
 
 def test_the_real_whitelist_loads_and_is_narrow() -> None:
     sources = {s.id: s for s in load()}
-    assert set(sources) == {"moald-policy", "lawcommission-np", "narc"}
+    assert set(sources) == {"moald-policy", "lawcommission-np", "narc", "ppsc-lumbini"}
+    assert sources["ppsc-lumbini"].allowed_paths == ("/notices",)
+    assert sources["ppsc-lumbini"].notice_board == "/notices"
     assert sources["narc"].allowed_paths == ()  # approved, but no path confirmed yet
     assert sources["moald-policy"].download_delay_seconds == 10
 

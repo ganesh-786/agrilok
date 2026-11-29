@@ -15,8 +15,13 @@ from urllib.parse import urlsplit
 
 import yaml
 
+from crawler.notices import LAYOUTS
+
 REPO = Path(__file__).resolve().parents[4]
 WHITELIST = REPO / "data" / "sources" / "whitelist.yml"
+
+# New notices land on the first pages; reading deeper only re-reads old ones.
+MAX_NOTICE_PAGES = 5
 
 
 class WhitelistError(ValueError):
@@ -33,6 +38,12 @@ class Source:
     recrawl_interval_days: int
     approved_by: str
     approved_on: str
+    # A notice listing to read, as a path inside allowed_paths, and how many of
+    # its pages to read per run. Only the listing is read, never every notice.
+    notice_board: str | None = None
+    notice_pages: int = 1
+    # Which page layout the board uses (crawler.notices.LAYOUTS).
+    notice_layout: str = "lumbini"
 
     def start_urls(self) -> list[str]:
         return [f"https://{self.domain}{path}" for path in self.allowed_paths]
@@ -77,6 +88,15 @@ def load(path: Path = WHITELIST) -> list[Source]:
         paths = tuple(str(p) for p in entry.get("allowed_paths") or [])
         if any(not p.startswith("/") for p in paths):
             raise WhitelistError(f"{source_id}: allowed_paths must start with /")
+        board = entry.get("notice_board")
+        if board is not None and not any(str(board).startswith(p) for p in paths):
+            raise WhitelistError(f"{source_id}: notice_board must be inside allowed_paths")
+        layout = str(entry.get("notice_layout", "lumbini"))
+        if layout not in LAYOUTS:
+            raise WhitelistError(f"{source_id}: unknown notice_layout {layout!r}")
+        notice_pages = int(entry.get("notice_pages", 1))
+        if not 1 <= notice_pages <= MAX_NOTICE_PAGES:
+            raise WhitelistError(f"{source_id}: notice_pages must be 1 to {MAX_NOTICE_PAGES}")
         sources.append(
             Source(
                 id=source_id,
@@ -89,6 +109,9 @@ def load(path: Path = WHITELIST) -> list[Source]:
                 ),
                 approved_by=str(_require(entry, "approved_by")),
                 approved_on=str(_require(entry, "approved_on")),
+                notice_board=str(board) if board is not None else None,
+                notice_pages=notice_pages,
+                notice_layout=layout,
             )
         )
     ids = [s.id for s in sources]

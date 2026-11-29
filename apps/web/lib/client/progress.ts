@@ -1,5 +1,7 @@
-// Study progress, kept on this device only (localStorage). No account, no
-// server, nothing that identifies the student (docs/privacy.md).
+// Study progress, kept on this device (localStorage). Nothing that identifies
+// the student (docs/privacy.md). A student who turns on "keep my progress"
+// also has a copy kept with an anonymous account; lib/client/sync.ts merges
+// the two, and this file stays the one place progress is read from.
 //
 // Progress is keyed by syllabus, and a syllabus belongs to exactly one level,
 // so Level 4 answers can never count towards Level 7. Every read and write
@@ -10,7 +12,14 @@ import { useSyncExternalStore } from "react";
 
 import type { OptionId } from "@/lib/contracts";
 import { nepalToday } from "@/lib/dates";
-import { EMPTY_PROGRESS, recordAnswer, type SyllabusProgress } from "@/lib/practice";
+import {
+  addMock,
+  EMPTY_PROGRESS,
+  recordAnswer,
+  withDay,
+  type MockRecord,
+  type SyllabusProgress,
+} from "@/lib/practice";
 
 const KEY = "agrilok:progress:v1";
 const EVENT = "agrilok:progress";
@@ -79,6 +88,7 @@ export function saveAnswer(
         new Date().toISOString(),
       ),
     },
+    days: withDay(p.days, nepalToday()),
   }));
 }
 
@@ -96,8 +106,41 @@ export function toggleSaved(syllabusId: string, questionId: string): boolean {
   update(syllabusId, (p) => ({
     ...p,
     saved: saved ? p.saved.filter((id) => id !== questionId) : [...p.saved, questionId],
+    savedAt: new Date().toISOString(),
   }));
   return !saved;
+}
+
+/** Keep a finished mock test in this syllabus's history. */
+export function saveMock(syllabusId: string, record: MockRecord): void {
+  update(syllabusId, (p) => addMock(p, record));
+}
+
+/** The current record for one syllabus, outside React. Null when storage is blocked. */
+export function readProgress(syllabusId: string): SyllabusProgress {
+  return read().bySyllabus[syllabusId] ?? EMPTY_PROGRESS;
+}
+
+/**
+ * Replace one syllabus's record with what a merge produced. Only the sync uses
+ * this: it changes the record as a whole, never one answer, so it takes a
+ * function of the current record and runs it against the latest stored one.
+ */
+export function replaceProgress(
+  syllabusId: string,
+  change: (current: SyllabusProgress) => SyllabusProgress,
+): void {
+  update(syllabusId, change);
+}
+
+/** Every syllabus this device has progress for. */
+export function syllabusIds(): string[] {
+  return Object.keys(read().bySyllabus);
+}
+
+/** Subscribe to progress changes outside React (the sync). Returns the unsubscribe. */
+export function onProgressChange(callback: () => void): () => void {
+  return subscribe(callback);
 }
 
 export function resetProgress(): void {

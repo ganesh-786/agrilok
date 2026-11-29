@@ -3,13 +3,19 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { Book, Calendar, ChevronRight, Document, Search, Target } from "@/components/Icons";
-import { AskForm } from "@/components/ask/AskForm";
+import { AskChat } from "@/components/ask/AskChat";
 import { QuestionPicker } from "@/components/ask/QuestionPicker";
 import { Unavailable } from "@/components/study/Unavailable";
 import { PageHeader } from "@/components/ui/Blocks";
-import { findTopic, notesFor, practiceQuestions, topicsInOrder } from "@/lib/data";
+import { SITE_URL } from "@/lib/config";
+import { findTopic, practiceQuestions, topicsInOrder } from "@/lib/data";
 import { loadStudyContext, type ContextParams } from "@/lib/study-context";
 import { localDigits, tr } from "@/lib/format";
+
+// The Ask page. It is no longer a tab: the conversation opens from the button
+// in the corner of every study page, and this page is the same conversation
+// at full width, with the study tools beside it. It is also where that button
+// leads when script is switched off, because the form here posts without it.
 
 type Search = { topic?: string; questionId?: string };
 
@@ -35,15 +41,14 @@ export default async function AskPage({
     if (!question) notFound();
     redirect(`${base}/practice/question/${encodeURIComponent(question.id)}`);
   }
-  const initialTopic = query.topic
-    ? (findTopic(syllabus, decodeURIComponent(query.topic))?.topic ?? null)
-    : null;
+  // A topic in the address aims the tools at it. It does not narrow a written
+  // question: the answer service has no such setting, and a control that
+  // claimed to would be untrue.
+  const selectedTopicId = query.topic ? (findTopic(syllabus, query.topic)?.topic.id ?? "") : "";
   const topics = topicsInOrder(syllabus).map(({ topic }) => ({
     id: topic.id,
     label: `${localDigits(topic.code, lang)} ${tr(topic.title, lang)}`,
   }));
-  const selectedTopicId = initialTopic?.id ?? "";
-  const selectedNote = initialTopic ? notesFor(syllabus).get(initialTopic.id) : null;
   const tools = [
     {
       key: "explainTopic" as const,
@@ -68,12 +73,6 @@ export default async function AskPage({
   return (
     <div className="wrap">
       <PageHeader title={t.ask.title} lead={t.ask.lead}>
-        {selectedNote && initialTopic ? (
-          <p className="pt-2 text-small text-ink-2">
-            {t.ask.scope}:{" "}
-            <span className="font-semibold text-ink">{tr(initialTopic.title, lang)}</span>
-          </p>
-        ) : null}
         <a
           href="#written-question"
           className="link inline-flex min-h-11 items-center text-small lg:hidden"
@@ -143,19 +142,25 @@ export default async function AskPage({
             </ul>
           </section>
         </aside>
-        <AskForm
+        <AskChat
+          key={base}
+          variant="page"
           ctx={ctx}
           base={base}
           lang={lang}
+          topics={topics}
+          siteUrl={SITE_URL}
           labels={{
             ask: t.ask,
+            chat: t.chat,
+            answer: t.answer,
+            webResults: t.webResults,
+            officialSearch: t.officialSearch,
             source: t.source,
             common: t.common,
             reviewState: t.reviewState,
             demo: t.demo,
           }}
-          topics={topics}
-          initialTopic={initialTopic}
         />
       </div>
     </div>

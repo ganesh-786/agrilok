@@ -38,6 +38,7 @@ verify it against an authority. That is the product.
 | **Evaluation** | Golden-set questions and reference answers | Committed and reviewed like production code - it defines what "correct" means. |
 | **Operational** | Logs, metrics, cache entries | No personal data. Retention below. |
 | **Personal** | Anything identifying a student | Minimised, never sent to a third-party model. See [privacy.md](privacy.md). |
+| **Web results** | Pages found by a web search for a question the library could not answer: government sites (`gov.np`) and, since ADR-0015, any other public site | Not ingested, not reviewed, not agrilok's content. Shown only beside a refusal as pages to read, never as an answer, and never given to the model. Each is marked as a government site or another website ([ADR-0014](adr/0014-tools-behind-mcp-and-government-web-results.md), [ADR-0015](adr/0015-open-web-search-behind-a-guard-and-a-floating-ask-panel.md)). When that search cannot run, a page may come from Wikipedia, and only one the question names ([ADR-0016](adr/0016-ask-wikipedia-when-the-web-search-cannot-run.md)). |
 
 ## What may be published
 
@@ -49,6 +50,14 @@ Publishable only when all of these hold:
 3. It does not republish a government document wholesale.
 4. It does not imply official endorsement.
 5. Its exam level, service group and province tags are correct.
+
+Pages found by the web search are not published content in this sense. They
+are links to someone else's pages, each with the extract the search returned,
+labelled as not reviewed. They carry no review state because they are not ours
+to review, and that label is the reason they may be shown at all. Since
+ADR-0015 they are not all from authorities: a page that is not on a
+government site says so, and no page from a host the search guard refuses is
+shown.
 
 **Nothing is published by omission.** A pipeline that publishes because a review
 step was skipped is a bug of the highest severity - see

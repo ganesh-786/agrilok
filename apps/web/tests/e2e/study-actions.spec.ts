@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+import { origin } from "./support";
+
 const exam = "/level-4/lumbini/agri-extension";
 
 test.beforeEach(async ({ context }) => {
-  await context.addCookies([{ name: "agrilok_lang", value: "en", url: "http://127.0.0.1:3000" }]);
+  await context.addCookies([{ name: "agrilok_lang", value: "en", url: origin }]);
 });
 
 test("offers quick practice and mock before subject browsing", async ({ page }) => {
@@ -51,7 +53,7 @@ test("offers tools before writing and explains a bank question without prior mis
 test("empty mistake review offers a working first practice action", async ({ page }) => {
   await page.goto(`${exam}/practice/review`);
   await page.getByRole("link", { name: "Start practice", exact: true }).click();
-  await expect(page.locator('input[type="radio"]').first()).toBeVisible();
+  await expect(page.getByTestId("answer-option").first()).toBeVisible();
 });
 
 test("mock overview jumps by keyboard and preserves answers without showing feedback", async ({

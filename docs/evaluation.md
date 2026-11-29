@@ -547,7 +547,7 @@ database changed nothing.
   200, then 10 and 25) each match their quoted rows. The other answered rows
   are the same ones as before.
 
-### Open: the number rule cannot see dotted numbers
+### The number rule could not see dotted numbers (fixed 2026-11-29)
 
 The rule that every number in a claim appears in the quote reads the source
 in its matching form, where punctuation, dots included, becomes a space. So
@@ -560,7 +560,8 @@ predates Phase 1.
 
 The fix is to read the passage's numbers from the source text as extracted,
 not from its matching form. It changes verdicts on gated rows, so it is its
-own change, measured with the replay and the golden set.
+own change, measured with the replay and the golden set. Made on 2026-11-29 and
+replayed, see [below](#dotted-numbers-measured-on-saved-answers-2026-11-29).
 
 ### Open: the check only sees the claims the model lists
 
@@ -673,7 +674,7 @@ owed ([when to run it](#when-to-run-it)). Both runs used the hosted database
 - **`SMOKE-13` is the one row that differed, and it wavers on both sides.**
   Refused before and answered after in the full runs. Over four runs each it
   was answered 3 of 4 on `main` and 3 of 4 on the change. Each refusal is the
-  dotted number "5.1" ([below](#open-the-number-rule-cannot-see-dotted-numbers)),
+  dotted number "5.1" ([below](#the-number-rule-could-not-see-dotted-numbers-fixed-2026-11-29)),
   depending on how the model worded its claim.
 - **Retrieval did not move.** For all 37 questions the documents consulted,
   their similarity to three decimals and which were used are identical in the
@@ -748,6 +749,115 @@ that estimate assumes. A chunk over the limit is embedded without its end and
 nothing says so. `agrilok-ingest tokens` asks the provider's tokeniser for the
 real count, longest chunks first. It has not been run: it needs a key, and
 whether the tokeniser endpoint accepts the embedding model is not documented.
+
+### A name given to a numbered provision must be the source's (2026-11-28)
+
+`U-04` was shown to students as "Article 16 (Right to live with dignity) is
+explicitly excluded from this suspension" on 2026-09-24 and on both runs of
+2026-10-08. The cited chunk lists "धारा १६" and gives it no name. The claim is
+English over a Nepali passage with no English gloss, so none of its words
+occur in the chunk, and the check passed it on the quote and the number 16
+alone. The name came from the question's own options.
+
+**The rule.** A name in brackets right after a number in a claim must have
+every key word in the quoted passage, the headings it sits under, the
+source's title and groups, or the chunk's own English gloss of them. The
+question does not count, since that is where `U-04`'s name came from. Neither
+do the 600 characters above the passage that the number rule allows: on
+`KOSHI-01-000` that stretch holds the Nepali of "Group Test", and a wrong name
+for the first stage would pass. Measured here as `2026-11-28.1`, and first
+shipped in `2026-11-29.1` with the dotted-number rule below, in both the
+Python check and the spike's JavaScript one.
+
+**Measured on saved answers only, no model call.** Every claim stored in the
+Phase 1 reports and the spike reports, 87 answers and 342 claims, replayed
+through the old and the new check with the full chunk texts:
+
+| | Old check | New check |
+|---|---|---|
+| Claims that pass | 293 of 342 | 291 of 342 |
+| Answers supported | 67 of 87 | 65 of 87 |
+
+The only verdicts that changed are `U-04`'s, in the before and the after run
+of 2026-10-08. No other answer moved. That is also the limit of the evidence:
+`U-04` is the only saved claim that names a numbered provision in brackets at
+all, so the replay shows no regression, not that a correct name is never
+withheld. The unit tests cover that side with real chunks: a name the source
+glosses ("Stage 1 (First Phase)") and a Nepali name from the heading above a
+clause ("धारा ३६ (खाद्य सम्बन्धी हक)") still pass; sub-clause brackets and option
+letters ("17 (2) (c)") are not taken for names.
+
+**The live run** was made on 2026-11-29 and is [below](#golden-set-live-with-the-new-check-2026-11-29).
+
+**A bug in the JavaScript check, found on the way.** Its English stopword
+list was `new Set("..." + "..." + "...".split(" "))`, which splits only the
+last line and builds a Set of single characters. So the spike never dropped a
+stopword of four or more letters ("with", "from", "which"), while the Python
+port does. No saved case hinged on it, which is why the parity test agreed;
+the `U-04` parity case, whose name contains "with", is what showed it. Fixed,
+and the parity test still agrees on all 52 cases, 30 of them saved spike
+answers.
+
+**Cached answers.** A cached answer is served again without being checked
+again, so a stricter check alone would leave the old `U-04` answer in the
+cache. `agrilok-ingest answers recheck` replays the current check on every
+cached answer, and `--apply` invalidates those it now withholds. Run without
+`--apply` on the hosted database on 2026-11-29, with check `2026-11-28.1`: 5
+cached answers, none withheld.
+
+### Dotted numbers, measured on saved answers (2026-11-29)
+
+The rule: a dotted number in a claim must be written in the source itself,
+inside the quoted passage or as one of the headings it sits under (or be in
+the question). It is judged whole, and may be the parent of one written there
+("3.1" over "3.1.1"). It does not get the 600 characters above the passage that
+plain numbers get, because that stretch holds the item before: "item 6.9" over
+a quote of 6.10 is the `PP-01` mistake. Support check `2026-11-29.1`, in both
+implementations, with parity over all 61 cases.
+
+Replayed on the same 87 saved answers and 342 claims: 291 claims passed before
+and 298 pass now; 65 answers were supported and 67 are now. The two that moved
+are `SMOKE-13`, from `main` on 2026-10-08 and from one repeat. Both were read
+against `SUD-05-014` and are faithful word for word. Nothing that passed is
+withheld. `PP-01`, with its own item numbers in the claim, is still withheld.
+
+### Golden set, live, with the new check (2026-11-29)
+
+One run on the hosted database (465 chunks, corpus revision 18), cache off,
+nothing stored. `gemini-3.1-flash-lite`, with `gemini-3.5-flash-lite` answering
+four questions while the first was unavailable. The check is deterministic, so
+"before" is `main`'s check (`2026-09-27.1`) replayed on the very answers this
+run got, with the same chunks. Prompt and retrieval are unchanged.
+
+| Tier | Baseline | Before | After |
+|---|---|---|---|
+| Pipeline smoke tests (gated) | 13 | 12 of 13 | 13 of 13 |
+| Real past-paper (gated) | 20 | 20 of 20 | 20 of 20 |
+| Unverified model questions | not gated | 2 of 4 | 1 of 4 |
+
+- **The gate passes after and fails before.** Two verdicts differ.
+  `SMOKE-13` was withheld for naming section 5.1 and is now shown.
+  `U-04` was shown with the invented name for Article 16, which the model wrote
+  again, and is now withheld. `U-04` is expected to answer, so withholding it
+  counts as a mismatch in a tier that does not gate.
+- **Read against the source, the nine answers shown:** `SMOKE-01`, `02`, `03`,
+  `04`, `05`, `13`, `PP-18` and `U-02` are faithful. `PP-16` is partly
+  faithful, with the gap recorded on 2026-09-24: its second sentence is in no
+  checked claim. No unfaithful answer was shown.
+- **`SMOKE-03` was answered.** Its quotes were whole this time. See below.
+
+This is one run. `SMOKE-03` and `SMOKE-13` have wavered before.
+
+### Open: SMOKE-03 depends on quotes the model sometimes cuts short
+
+In the failing runs of 2026-10-08, two full and six repeats, the model gave
+five quotes each time that stop where the extraction left a vowel mark on a
+line of its own: "... Written Examination) प" for "... प\n\nू\n\nणागङ्क :- 200". The
+number 200 is after the cut, so it is not in the quote, and refusing is right.
+On 2026-11-29, as in the two September runs that answered it, no quote was cut.
+If it returns, the fix is to rejoin such marks with their words in the text the
+model is shown, leaving the stored text alone. That changes the prompt, so it
+needs its own run before and after.
 
 ## Operational metrics
 

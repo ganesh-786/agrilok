@@ -724,3 +724,24 @@ async def test_a_question_waits_on_the_database_as_few_times_as_it_must(
     assert live_trips <= 7
     # count and look up; are the cited documents unchanged; record the serve.
     assert hit_trips <= 3
+
+
+# --- The pool after a freeze -------------------------------------------------------
+
+
+async def test_a_connection_that_died_while_idle_is_never_handed_out(
+    rt: Runtime, db_url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Idle for longer than the limit, without waiting for it.
+    monkeypatch.setattr("agrilok_core.db.IDLE_CHECK_SECONDS", 0.0)
+    # What a host that freezes an idle container does to the pool's connections.
+    async with rt.pool.connection() as conn:
+        await conn.execute("select 1")
+    with psycopg.connect(db_url, autocommit=True) as other:
+        other.execute(
+            "select pg_terminate_backend(pid) from pg_stat_activity "
+            "where datname = current_database() and pid <> pg_backend_pid()"
+        )
+    async with rt.pool.connection() as conn:
+        cur = await conn.execute("select 1 as one")
+        assert await cur.fetchone() == {"one": 1}

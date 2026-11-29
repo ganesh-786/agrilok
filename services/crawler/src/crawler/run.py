@@ -15,16 +15,28 @@ from __future__ import annotations
 import json
 import os
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from crawler.archive import RawArchive
+from crawler.notices import ListedNotice, write_board
 from crawler.settings import CrawlConfigError, for_source
-from crawler.spider import WhitelistedSpider
-from crawler.whitelist import Source, WhitelistError, load
+from crawler.spider import NoticeBoardSpider, WhitelistedSpider
+from crawler.whitelist import REPO, Source, WhitelistError, load
 
 HERE = Path(__file__).resolve().parents[2]
 REPORTS = HERE / "reports"
+# Read by the API's notice endpoint. Gitignored with the rest of data/derived.
+NOTICE_BOARDS = REPO / "data" / "derived" / "notices"
+
+
+def _note(s: Source) -> str:
+    if not s.allowed_paths:
+        return "no approved paths yet; nothing will be fetched"
+    if s.notice_board:
+        return f"notice board only, at most {s.notice_pages} listing page(s)"
+    return ""
 
 
 def plan(sources: list[Source]) -> list[dict[str, Any]]:
@@ -32,10 +44,12 @@ def plan(sources: list[Source]) -> list[dict[str, Any]]:
         {
             "source": s.id,
             "domain": s.domain,
-            "start_urls": s.start_urls(),
+            "start_urls": (
+                [f"https://{s.domain}{s.notice_board}"] if s.notice_board else s.start_urls()
+            ),
             "delay_seconds": s.download_delay_seconds,
             "crawlable": bool(s.allowed_paths),
-            "note": "" if s.allowed_paths else "no approved paths yet; nothing will be fetched",
+            "note": _note(s),
         }
         for s in sources
     ]
@@ -74,6 +88,26 @@ def crawl(sources: list[Source], archive: RawArchive) -> list[dict[str, Any]]:
     @defer.inlineCallbacks
     def run_all() -> Any:
         for source in sources:
+            if source.notice_board:
+                # A board source is read for its listing only; its documents
+                # stay on the commission's site, one tap away.
+                collected: list[ListedNotice] = []
+                board_cls = type(
+                    f"Board_{source.id.replace('-', '_')}",
+                    (NoticeBoardSpider,),
+                    {"custom_settings": for_source(source)},
+                )
+                yield runner.crawl(board_cls, source=source, collected=collected)
+                if collected:
+                    out = write_board(
+                        NOTICE_BOARDS,
+                        source_id=source.id,
+                        board_url=f"https://{source.domain}{source.notice_board}",
+                        fetched_at=datetime.now(UTC).isoformat(timespec="seconds"),
+                        notices=collected,
+                    )
+                    results.append({"kind": "board", "source_id": source.id, "path": str(out)})
+                continue
             spider_cls = type(
                 f"Spider_{source.id.replace('-', '_')}",
                 (WhitelistedSpider,),

@@ -1,11 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { origin } from "./support";
+
 // The navigation contract (docs/ui-quality-contract.md): a destination is
 // working only when a real tap changes the URL, shows that destination's own
 // content, moves the current marker and keeps the exam. Hrefs and active
 // styles alone prove nothing.
 
-const origin = "http://127.0.0.1:3000";
 const supported = "/level-4/lumbini/agri-extension";
 const unsupported = "/level-4/karnali/fisheries";
 const topic = `${supported}/syllabus/u5-5.3`;
@@ -14,7 +15,6 @@ const destinations = [
   { name: "Syllabus", path: "/syllabus", title: "Syllabus" },
   { name: "Practice", path: "/practice", title: "Practice" },
   { name: "Updates", path: "/updates", title: "Updates" },
-  { name: "Ask", path: "/ask", title: "Ask" },
   { name: "Home", path: "", title: "Today" },
 ] as const;
 
@@ -39,6 +39,9 @@ for (const [label, exam] of [
   ["an exam without a syllabus", unsupported],
 ] as const) {
   test(`every destination opens its own page in ${label}`, async ({ page }) => {
+    // Walks through every destination; on a busy machine the page loads alone
+    // can use most of the default budget.
+    test.slow();
     await page.goto(exam);
     const examLabel = await page.getByTestId("exam-label").innerText();
     const bodies = new Set<string>();
@@ -53,7 +56,7 @@ for (const [label, exam] of [
       await expect(page.getByTestId("exam-label")).toHaveText(examLabel);
       bodies.add((await page.locator("main").innerText()).replace(/\s+/g, " ").slice(0, 400));
     }
-    // Five destinations, five different pages: no shared placeholder.
+    // Four destinations, four different pages: no shared placeholder.
     expect(bodies.size).toBe(destinations.length);
   });
 }
@@ -98,10 +101,15 @@ test("an exam without a syllabus explains each destination and keeps Updates wor
   await expect(page.locator('[data-testid^="unavailable-"]')).toHaveCount(0);
   await page.getByRole("link", { name: "All commissions", exact: true }).click();
   await expect(page).toHaveURL(/scope=all/);
-  await expect(page.locator("main ul[aria-label='Updates'] li").first()).toBeVisible();
+  // Without a read board the list holds labelled examples, under their own heading.
+  await expect(
+    page.getByRole("list", { name: "Example notices" }).getByRole("listitem").first(),
+  ).toBeVisible();
 });
 
 test("a nearby exam opens the same destination the student was on", async ({ page }) => {
+  // Opens several destinations in two exams, one after another.
+  test.slow();
   await page.goto(`${unsupported}/practice`);
   await page
     .getByTestId("unavailable-practice")
@@ -120,8 +128,10 @@ test("destination tabs are the top element at their own centre and large enough 
   await page.waitForLoadState("networkidle");
   await page.waitForTimeout(500);
   const links = primaryNav(page).getByRole("link");
-  await expect(links).toHaveCount(5);
-  for (let i = 0; i < 5; i++) {
+  // Ask is not a destination: it is the button in the corner of each of these.
+  await expect(links).toHaveCount(4);
+  await expect(primaryNav(page).getByRole("link", { name: "Ask", exact: true })).toHaveCount(0);
+  for (let i = 0; i < 4; i++) {
     const link = links.nth(i);
     const box = (await link.boundingBox())!;
     expect(box.height, `tab ${i} height`).toBeGreaterThanOrEqual(44);

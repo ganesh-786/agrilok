@@ -2,25 +2,29 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 
-from agrilok_api import library
-from agrilok_api.clients import RateLimiter, client_key
+from agrilok_api import library, notices, orchestrator
+from agrilok_api.clients import RateLimiter, client_key, require_internal
 from agrilok_api.schemas import (
     AskRequest,
     AskResponse,
+    BoardNotice,
     CacheInfo,
     Citation,
     CommonQuestion,
     Consulted,
     DocumentDetail,
     LevelLibrary,
+    LevelNotices,
     LiveStatus,
     Meta,
+    NoticeBoard,
     Reason,
     Review,
     SearchResults,
@@ -31,7 +35,7 @@ from agrilok_core import metrics, quota
 from agrilok_core.citations import display_quote
 from agrilok_core.dates import nepal_date
 from agrilok_core.levels import ExamLevel
-from agrilok_core.pipeline import AskResult, InvalidQuestionError, Stage, ask, get_answer
+from agrilok_core.pipeline import AskResult, InvalidQuestionError, Stage, get_answer
 from agrilok_core.runtime import Runtime
 
 router = APIRouter(prefix="/v1")
@@ -39,6 +43,15 @@ router = APIRouter(prefix="/v1")
 # Ask is the only route that can spend quota. Search and the library are free.
 ASK_LIMITS = RateLimiter([(8, 60.0), (80, 86_400.0)])
 SEARCH_LIMITS = RateLimiter([(60, 60.0)])
+# "Not my question" skips the answer cache, so every one is a live model call.
+# Without its own, smaller limit a client could send `fresh` on every ask and
+# turn the cache-first design (ADR-0004) off for the whole shared quota.
+FRESH_LIMITS = RateLimiter([(2, 60.0), (10, 86_400.0)])
+
+# Document ids are slugs such as LUM-03; answer ids are token_urlsafe, so may
+# start with "-" or "_". Anything else, a NUL byte above all, used to reach
+# Postgres and come back as a 500 that filled the error reports.
+_RECORD_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
 
 PUBLIC_CACHE = "public, max-age=300, stale-while-revalidate=3600"
 
@@ -59,6 +72,16 @@ def _limit(request: Request, limiter: RateLimiter) -> None:
             detail="Too many requests; please wait a moment.",
             headers={"retry-after": str(int(wait))},
         )
+
+
+def _require_internal(request: Request) -> None:
+    require_internal(request, _runtime(request).settings)
+
+
+def _record_id(value: str, what: str) -> str:
+    if not _RECORD_ID.fullmatch(value):
+        raise HTTPException(status_code=404, detail=f"no such {what}")
+    return value
 
 
 def _check_scope(request: Request, province: str | None, group: str | None) -> None:
@@ -154,6 +177,7 @@ async def level_documents(
 
 @router.get("/documents/{doc_id}", response_model=DocumentDetail)
 async def document(request: Request, response: Response, doc_id: str) -> DocumentDetail:
+    _record_id(doc_id, "document")
     async with _runtime(request).pool.connection() as conn:
         detail = await library.document_detail(conn, doc_id)
     if detail is None:
@@ -281,34 +305,47 @@ def to_response(result: AskResult) -> AskResponse:
 
 @router.post("/levels/{level}/ask", response_model=AskResponse)
 async def ask_question(request: Request, level: ExamLevel, body: AskRequest) -> AskResponse:
+    _require_internal(request)
     _check_scope(request, body.province, body.service_group)
     _limit(request, ASK_LIMITS)
+    if body.fresh:
+        _limit(request, FRESH_LIMITS)
     runtime = _runtime(request)
     # A missing model (ADR-0008) needs no branch here: generation fails with
     # its 404, the result is "unavailable", and cached answers still serve.
+    #
+    # The library and the web search are both tools behind
+    # MCP, called side by side. Which result is shown is the orchestrator's
+    # rule, not a model's choice (ADR-0014).
     try:
-        result = await ask(
-            runtime,
+        return await orchestrator.answer(
+            request.app.state.tools,
+            request.app.state.web,
+            runtime.pool,
             question=body.question,
             level=level,
             province=body.province,
             service_group=body.service_group,
-            use_cache=not body.fresh,
+            fresh=body.fresh,
         )
     except InvalidQuestionError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    return to_response(result)
 
 
 @router.get("/answers/{answer_id}", response_model=AskResponse)
 async def answer(request: Request, response: Response, answer_id: str) -> AskResponse:
     if len(answer_id) > 32:
         raise HTTPException(status_code=404, detail="no such answer")
+    _record_id(answer_id, "answer")
     result = await get_answer(_runtime(request), answer_id)
     if result is None:
         raise HTTPException(status_code=404, detail="no such answer")
     response.headers["cache-control"] = "public, max-age=60"
-    return to_response(result)
+    shown = to_response(result)
+    # Reading a stored refusal never spends a search: only pages already on
+    # file are shown beside it.
+    shown.web = await orchestrator.stored_web(request.app.state.web, shown)
+    return shown
 
 
 @router.get("/status", response_model=Status)
@@ -332,3 +369,23 @@ async def status(request: Request) -> Status:
         tokens_today=day.tokens,
         attempts_today=day.attempts,
     )
+
+
+@router.get("/levels/{level}/notices", response_model=LevelNotices)
+async def level_notices(
+    response: Response,
+    level: ExamLevel,
+    province: Annotated[str | None, Query(max_length=40)] = None,
+) -> LevelNotices:
+    # Read from files the crawler wrote: no database, no model, nothing to spend.
+    boards = [
+        NoticeBoard(
+            province=board.province,
+            board_url=board.board_url,
+            fetched_at=board.fetched_at,
+            notices=[BoardNotice.model_validate(n) for n in notices.for_level(board, level)],
+        )
+        for board in notices.boards_for(province)
+    ]
+    response.headers["cache-control"] = PUBLIC_CACHE
+    return LevelNotices(level=level.value, boards=boards)

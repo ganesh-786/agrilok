@@ -1,0 +1,13 @@
+{
+  "generated_from": "data/golden-set/questions.yaml",
+  "papers": [],
+  "not_published": [
+    "koshi-psc-local-agriculture-service-agri-extension-crop-protection-level-4-2082-01-27-bs"
+  ],
+  "left_out": [
+    {
+      "id": "PP-12",
+      "reason": "the answer needs the paper's options"
+    }
+  ]
+}

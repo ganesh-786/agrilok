@@ -60,6 +60,80 @@ in two groups where relevant:
     and a gate fails the run on any regression.
   - `node scripts/dev.mjs` starts the API and the web app with one command.
   - Container images for the API and the web app.
+- A next step when Ask does not answer: one link that opens a web search
+  limited to Nepal's government sites (`gov.np`) in the student's own browser.
+  agrilok fetches and reads none of it, the block says the search engine
+  receives the question, and it is never offered for a question refused for
+  personal details. It works without JavaScript.
+- `agrilok-ingest gaps` lists the questions the library could not answer, most
+  asked first, from the refusals already stored, to choose the next official
+  document to add. It records nothing new and is not served by the API.
+- Tools behind the Model Context Protocol
+  ([ADR-0014](docs/adr/0014-tools-behind-mcp-and-government-web-results.md)).
+  The reviewed library, a search of government sites and a calculator are
+  tools on one MCP server inside the API, and the same server runs by itself
+  over stdio (`python -m agrilok_api.tools`) for any other MCP client. Fixed
+  code, not a model, decides which tools run.
+- Government pages beside a refusal. A new question goes to the library and to
+  a search of `gov.np` at the same moment. If the library answers, the web
+  result is discarded. If it does not, the pages are shown under the refusal
+  as pages to read, never as an answer, and no model sees them. A question
+  that carries a phone number or an email reaches neither. Needs
+  `TAVILY_API_KEY`; without it the search is off and the web app offers its
+  search link. A daily ceiling (`WEB_SEARCH_MAX_PER_DAY`, default 30) keeps it
+  inside the provider's free allowance, and results are stored for seven days.
+- Migrations 0009 (`web_searches`, the store of pages found) and 0010 (a third
+  quota kind, `web_search`).
+- The web search covers the whole web, behind a guard
+  ([ADR-0015](docs/adr/0015-open-web-search-behind-a-guard-and-a-floating-ask-panel.md)).
+  Government sites are preferred and the provider's filter for unsafe content
+  is always on. Each page is marked as a government site or another website
+  and carries a match (High, Medium or Low, with the percentage): the search
+  service's score for how closely it fits the question, never a check that
+  it is correct. A question that asks for explicit, violent or illegal
+  material, for a way to harm oneself or for a way to cheat in the exam is
+  never sent; the library is still asked and the reply says why the web was
+  not. The guard is fixed word lists, not a model. The request to the
+  provider has not been run against the live service yet. The tool is now
+  `search_web`.
+- Ask is a button in the bottom right corner of every study page and a panel
+  that opens from it, in place of the fifth tab. The panel is the whole
+  screen on a phone and a window in the corner from a tablet up. Without
+  JavaScript the button is a link to the Ask page, which holds the same
+  conversation and a form that posts.
+- A written question is asked of the real API, from the web server. When the
+  API cannot be reached the prototype's demo notes answer and the reply says
+  so; the web is not searched in that mode.
+- The conversation is kept in the tab (session storage), one per exam, and
+  can be cleared.
+- The browser tests start a stand-in for the API
+  (`apps/web/tests/fixtures/api-stub.mjs`), so they never spend the model
+  quota or the search allowance. `E2E_PORT` and `E2E_SERVER=start` run them
+  beside a development server that is already up.
+- "Keep my progress": an optional anonymous account that holds a copy of the
+  browser's progress and finished mock tests, off until it is turned on
+  ([ADR-0017](docs/adr/0017-keep-progress-with-an-optional-anonymous-account.md)).
+  Migration 0011 holds the tables and their row-level security.
+- A commission's own notice board on Updates, and a crawler for it.
+  `scripts/bundle_notices.py` copies the notices that can be shown into the API.
+- Practice questions drafted from admitted sources and checked by code
+  ([ADR-0018](docs/adr/0018-draft-practice-questions-only-from-admitted-sources.md)),
+  mock test history, and a page for real past papers.
+- `agrilok-ingest answers recheck` replays the current support check on cached
+  answers, with no model call, and can retire those it now withholds.
+- Deployment on Vercel: both parts as Services in one project
+  ([docs/deployment.md](docs/deployment.md)). Not deployed yet.
+
+### Changed
+- Four destinations instead of five: Home, Syllabus, Practice, Updates.
+- A written question is no longer narrowed to a topic. The API has no such
+  setting.
+- The demo fallback no longer offers the search link: only the API can judge
+  whether a question may be searched for.
+- A calculator on the tool server: exact decimal arithmetic that is parsed and
+  never evaluated, the score of an objective paper, and time per question. It
+  knows no formula or conversion factor, and is not in the student interface
+  yet.
 - Architecture decision records 0010 to 0013.
 - `.env.example` sections for Supabase (hosted Postgres) and Upstash Redis,
   with the setup steps. No code reads the Redis setting yet.
@@ -102,6 +176,20 @@ in two groups where relevant:
   `GEMINI_MAX_EMBED_REQUESTS_PER_MINUTE` sets the embedding one; unset, it is
   the same as `GEMINI_MAX_REQUESTS_PER_MINUTE`.
 
+- On a deployed site, Ask says to try again when the answer service is down
+  and keeps the question in the box. The demo notes answer in development only.
+- The web server is pinned to Node 24.
+
+### Security
+- The API refuses a request body over 1 MiB before reading it. One 300 MB
+  request took the process from 89 MB to 989 MB; it now peaks at 83 MB.
+- In production Ask and the account routes need the internal token, the API
+  schema is hidden, and a fresh answer has its own smaller limit.
+- One client address can make 3 anonymous accounts an hour and 10 a day.
+  Vercel's address header is believed only on Vercel.
+- The web server sends HSTS from production builds.
+- Updated certifi, twisted, filelock, brotli and aiohttp.
+
 ### Removed
 - From the student pages, while they run on demo content: the live search
   page, and live answers in Ask. A written question is answered from the
@@ -112,6 +200,17 @@ in two groups where relevant:
   serves each photograph at the size the screen needs.
 
 ### Fixed
+- An answer could give a numbered provision a name its source never gives: one
+  called Article 16 "Right to live with dignity" from a list of bare article
+  numbers. The support check now requires the name in the source.
+- The support check could not see dotted numbers such as 5.1, so correct answers
+  that named a section were withheld. A wrong section number is still refused.
+  With both changes the golden set passes its gate live (2026-11-29): 13 of 13
+  and 20 of 20, where the old check gave 12 of 13 on the same answers.
+- "Delete the kept copy" could be undone by a save already on its way. A deleted
+  account now refuses every later write (migration 0012).
+- The first request after a host froze the API failed, because the pool handed
+  out a connection that had died. One idle for over five seconds is checked.
 - The service worker kept every file under `/_next/static` for ever. A browser
   that had opened a production build on `localhost` then drew later
   development pages with an old stylesheet and old scripts. It now keeps only
@@ -131,8 +230,36 @@ in two groups where relevant:
   generation, with nobody else in the queue, because requests to the model
   were spaced 60 / 10 seconds apart. The ceiling now limits how many start in
   a minute and does not space them.
+- Connections to the model, the web search and Wikipedia were closed after
+  five idle seconds, so nearly every question opened new ones. They are kept
+  for 60 seconds. Measured on 2026-10-12: a request on a kept connection took
+  100 to 180 ms to the model against 415 to 640 ms on a new one.
+- With no search key, a question with one word that is not about its subject
+  got no page: "what is agronomy on this phase" found nothing, because
+  Wikipedia was asked for pages with every word. When that names no page it is
+  now asked once more for pages with any of the words, and the same rule
+  decides what is shown. Both requests share the one wait a search is allowed.
+  Results stored before this are not served.
+- Old rows of stored web searches were cleared out with every search, a trip
+  to the database that every student waited for. They are cleared once an
+  hour.
+- Too much text followed a refusal. With a search key set, one question
+  brought five pages and 1,417 characters, three of the pages weak matches and
+  one a 600 character passage on another subject. A page the search scored
+  under Medium is no longer shown, one page is kept from each site, an extract
+  is a line or two, and the first three pages are shown with the rest behind
+  one control. The same question now brings 2 pages and 367 characters. The
+  first run against the live search is recorded in
+  [ADR-0015](docs/adr/0015-open-web-search-behind-a-guard-and-a-floating-ask-panel.md).
+- When the web is searched for a question, one line in the log says how long
+  the library and the search each took, and how much of the search ran on
+  after the library had answered. It does not hold the question.
 
 ### Content & sources
+- `ppsc-lumbini` is whitelisted for its notice board only, and one of its
+  notices is bundled.
+- 44 Level 4 general knowledge questions drafted from the Constitution, all
+  AI-assisted and pending review.
 - The golden set moved to `data/golden-set`: 13 pipeline smoke tests, 20 real
   Level 4 past-paper questions and 4 unverified model questions, with a
   baseline of 13 of 13 and 20 of 20 on the gated tiers.
@@ -142,8 +269,7 @@ in two groups where relevant:
 ### Notes
 - Phase 1 is under way; its exit conditions are in
   [docs/roadmap.md](docs/roadmap.md). Open before any student relies on it: an
-  answer can say more than the claims the support check verifies, and the
-  check cannot match dotted numbers such as section 3.1. No real Level 7 past
-  paper is in the golden set yet, and no document is `verified`.
+  answer can say more than the claims the support check verifies. No real
+  Level 7 past paper is in the golden set yet, and no document is `verified`.
 
 [Unreleased]: https://github.com/ganesh-786/agrilok/commits/main

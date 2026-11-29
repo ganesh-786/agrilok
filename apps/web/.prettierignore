@@ -10,3 +10,11 @@ tsconfig.json
 blob-report/
 playwright-report/
 test-results/
+
+# Written by services/evaluation (evaluation.past_papers) and checked
+# byte for byte against the golden set, so it keeps the exporter's format.
+content/past-papers.json
+
+# Written by services/ingestion (ingestion.questions, ADR-0018); the pipeline
+# owns its format and rewrites the whole file on every run.
+content/questions/*.json

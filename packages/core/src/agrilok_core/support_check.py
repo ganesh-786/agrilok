@@ -32,14 +32,21 @@ Without that, a correct English answer over a Nepali quote failed as
 "stitched" whenever the chunk's own gloss sat outside the quoted row (a Level 7
 full-marks question on KOSHI-01-000, 2026-09-27).
 
+A name the claim gives a numbered provision, in brackets after its number
+("Article 16 (Right to live with dignity)"), must be the source's own: in the
+quoted passage, its headings, or the chunk's English gloss. U-04 passed
+without that rule three times on a name the chunk never gives
+(_unsupported_label).
+
 Known limits, measured rather than assumed away: a claim in English over a
 Nepali quote can only be word-checked where the source glosses its terms;
-elsewhere only the quote and its numbers are, so a mistranslated label can
-still pass. Gloss words are paired by position, so a loose gloss can pair the
-wrong two words ("वस्तुगत बहुवैकल्पिक (Multiple Choice)" pairs "multiple"
-with वस्तुगत), though always two words of the same glossed phrase. A heading
-with exactly two items, quoted whole, with a claim that wrongly relates them,
-still passes.
+elsewhere only the quote and its numbers are, so a mistranslated label
+written without brackets can still pass. Gloss words are paired by
+position, so a loose gloss can pair the wrong two words:
+"वस्तुगत बहुवैकल्पिक (Multiple Choice)" pairs "multiple" with
+वस्तुगत, though always two words of the same glossed phrase. A
+heading with exactly two items, quoted whole, with a claim that wrongly
+relates them, still passes.
 """
 
 from __future__ import annotations
@@ -156,11 +163,13 @@ _NE_STOPWORDS = frozenset(
 _DEVANAGARI = re.compile("[ऀ-ॿ]")
 _NUMBER = re.compile(r"[0-9]+(?:\.[0-9]+)?")
 _LEADING_ZEROS = re.compile(r"^0+(?=[0-9])")
+# A section number or a decimal, whole: "5.1", "3.1.1".
+_DOTTED = re.compile(r"(?<![0-9.])[0-9]+(?:\.[0-9]+)+(?!\.?[0-9])")
 
 # Recorded with every stored answer. A cached refusal is reused only when the
 # same version of the check made it, because a changed check may answer what
 # an older one withheld. Change it whenever a verdict can change.
-SUPPORT_CHECK_VERSION = "2026-09-27.1"
+SUPPORT_CHECK_VERSION = "2026-11-29.1"
 
 # How far above the quoted passage a heading number may sit (characters of
 # normalised text).
@@ -177,6 +186,13 @@ _GLOSS_START = re.compile("[()\r\n:;,।|]")
 _LONE_MARK = re.compile("[ \t\r\n]+([ऀ-ःऺ-ॏ॑-ॗॢॣ])[ \t\r\n]+")
 # How far back from "(" the glossed phrase may start (characters of raw text).
 GLOSS_WINDOW = 80
+
+# A name the claim gives a numbered provision, in brackets right after its
+# number: "Article 16 (Right to live with dignity)", "6.10 (Crop Cutting)",
+# "धारा १६ (...)" once its digits are converted. Read on the raw claim, since
+# normalising drops the brackets. No digits inside the label, so "(2)" and
+# "(10 marks)" are not taken for names.
+_LABELLED_NUMBER = re.compile(r"(?<![0-9.])([0-9]+(?:\.[0-9]+)*)\s*\(([^()0-9]{3,})\)")
 
 # Numbered items: dotted numerals ("6.10.", "3.1.1"), parenthesised numerals
 # ("(१२)" after digit conversion) and Devanagari letter items ("(क)", "ख)").
@@ -249,6 +265,33 @@ def _numbers_in(text: str) -> list[str]:
     for n in _NUMBER.findall(to_ascii_digits(str(text))):
         seen.setdefault(_LEADING_ZEROS.sub("", n), None)
     return list(seen)
+
+
+def _dotted_in(text: str) -> list[str]:
+    return list(dict.fromkeys(_DOTTED.findall(to_ascii_digits(str(text)))))
+
+
+def _dotted_supported(number: str, sources: list[str]) -> bool:
+    """The source writes this number, or a deeper one under it ("3.1" over "3.1.1")."""
+    return any(s == number or s.startswith(number + ".") for s in sources)
+
+
+def _dotted_in_passage(chunk: str, at: int, passage: str) -> list[str]:
+    """The dotted numbers the source itself writes inside the quoted passage.
+
+    Read from the chunk as extracted: the matching form turns "5.1" into
+    "5 1", so no dotted number could ever be found there. Each one is placed by
+    the length of the matching form before it. One outside the passage does
+    not count, or a claim could take the number of the item next door.
+    """
+    raw = to_ascii_digits(chunk)
+    out: list[str] = []
+    for m in _DOTTED.finditer(raw):
+        start = len(compact(raw[: m.start()]))
+        # `start` may be one short of a joining space.
+        if at - 1 <= start and len(compact(raw[: m.end()])) <= at + len(passage):
+            out.append(m.group(0))
+    return out
 
 
 def _key_terms(text: str) -> list[Term]:
@@ -504,6 +547,40 @@ def _neighbour_items(raw_quote: str, raw_chunk: str) -> str:
     return " ".join(out)
 
 
+def _unsupported_label(
+    claim: str, passage: str, context_norm: str, glosses: dict[str, list[Term]]
+) -> str | None:
+    """Why a name the claim gives a numbered provision is not the source's, or None.
+
+    Every key word of the name must be in the quoted passage or the headings it
+    sits under (with the source's title and groups), directly or through the
+    chunk's own English gloss. Not the 600 characters above the passage that
+    the number rule allows: that is a stretch of other items, and on
+    KOSHI-01-000 it holds the gloss of "Group Test", so a wrong name would pass.
+    Strict on purpose: a correct translation of a Nepali heading the source does
+    not gloss is withheld too, which is the safe failure. A name given without
+    brackets ("Article 16, the right to ...") is not seen.
+    """
+    for m in _LABELLED_NUMBER.finditer(to_ascii_digits(claim)):
+        number, label = m.group(1), m.group(2).strip()
+        absent = [
+            t.term
+            for t in _key_terms(label)
+            if not (
+                _term_present(t, passage)
+                or _term_present(t, context_norm)
+                or _glossed_present(t, passage, glosses)
+                or _glossed_present(t, context_norm, glosses)
+            )
+        ]
+        if absent:
+            return (
+                f'the claim names {number} "{label}", and the quoted passage does not: '
+                + ", ".join(absent)
+            )
+    return None
+
+
 def check_support(
     claims: list[dict[str, Any]] | None,
     chunk_text_by_id: dict[str, str],
@@ -570,7 +647,19 @@ def _check_claim(
     at = chunk_norm.find(passage)
     heading = chunk_norm[max(0, at - HEADING_WINDOW) : at] if at > 0 else ""
     allowed = {*_numbers_in(passage), *_numbers_in(heading), *question_numbers}
-    missing = [n for n in _numbers_in(claim) if n not in allowed]
+    decoded_quote = decode_escapes(quote)
+    parents = _parent_heading(decoded_quote, chunk)
+    # Dotted numbers are judged whole, against the passage and the headings it
+    # sits under, not the window above: that window holds the item before this
+    # one, and "item 6.9" over a quote of 6.10 must still fail (PP-01).
+    dotted_allowed = [
+        *_dotted_in_passage(chunk, at, passage),
+        *_dotted_in(parents),
+        *_dotted_in(question),
+    ]
+    missing = [n for n in _dotted_in(claim) if not _dotted_supported(n, dotted_allowed)]
+    plain = _DOTTED.sub(" ", to_ascii_digits(claim))
+    missing += [n for n in _numbers_in(plain) if n not in allowed]
     if missing:
         return ClaimResult(
             claim,
@@ -581,6 +670,20 @@ def _check_claim(
             score,
         )
 
+    context_norm = compact(f"{meta.get(source_id, '')} {parents}")
+    glosses = _glosses(chunk)
+
+    # A name given to a numbered provision must be the source's own. The rule
+    # below lets a claim through on its quote and numbers alone when none of
+    # its words occur in the chunk, which is what an English claim over a
+    # Nepali passage looks like. U-04 got through that way three times: it
+    # quoted the clause listing "धारा १६" and called it "Article 16 (Right to
+    # live with dignity)", a name the chunk never gives. The name came from the
+    # question's own options, so the question is not context here.
+    unnamed = _unsupported_label(claim, passage, context_norm, glosses)
+    if unnamed:
+        return ClaimResult(claim, source_id, quote, False, unnamed, score)
+
     # Checkable terms are the claim's words that occur somewhere in the cited
     # chunk. Words that occur nowhere in it (a paraphrase, a translation, or a
     # word the lossy extraction mangled) cannot tell us anything, so they are
@@ -590,8 +693,6 @@ def _check_claim(
     # the share rule below ("agriculture officer syllabus", SMOKE-01), but
     # never for the neighbouring-item rule: PP-01's question itself says "crop
     # cutting", and exempting it there lets PP-01 through.
-    decoded_quote = decode_escapes(quote)
-    context_norm = compact(f"{meta.get(source_id, '')} {_parent_heading(decoded_quote, chunk)}")
     checkable = [
         t
         for t in _key_terms(claim)
@@ -621,7 +722,6 @@ def _check_claim(
     )
     siblings = sib.siblings and not enumeration
     candidates = [compact(s) for s in sib.segments] if siblings else [passage]
-    glosses = _glosses(chunk)
     scored: list[tuple[list[str], list[str]]] = []
     for cand in candidates:
         absent: list[str] = []

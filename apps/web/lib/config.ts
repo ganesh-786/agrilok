@@ -5,15 +5,30 @@ import "server-only";
 // token stay on the server (CONTRIBUTING.md ground rule 5).
 export const API_URL = (process.env.AGRILOK_API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
 export const INTERNAL_TOKEN = process.env.API_INTERNAL_TOKEN ?? "";
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-  /\/$/,
-  "",
-);
-export const REPO_URL = "https://github.com/ganesh-786/agrilok";
+// On Vercel, where the variable may not be set, the project's own address is used.
+const VERCEL_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (VERCEL_URL ? `https://${VERCEL_URL}` : "http://localhost:3000")
+).replace(/\/$/, "");
+export { REPO_URL } from "@/lib/repo";
 
-// The band across every study page that says the content is demo material.
-// Off while the app runs only on its developers' machines (owner, 2026-10-01),
-// where there is nobody to mislead. Every demo item still carries its own
-// "Demo" label. Set AGRILOK_DEMO_BANNER=1 before anyone outside the team can
-// reach a build that still serves demo content.
-export const SHOW_DEMO_BANNER = process.env.AGRILOK_DEMO_BANNER === "1";
+// Supabase Auth, for students who choose to keep their progress (ADR-0017).
+// The publishable ("anon") key is not a secret by Supabase's design, but it
+// stays here anyway: the browser never talks to Supabase, the web server does,
+// so the content security policy keeps `connect-src 'self'`. Both unset: no
+// accounts, and progress stays on each device as before.
+export const SUPABASE_URL = (process.env.SUPABASE_URL ?? "").trim().replace(/\/$/, "");
+export const SUPABASE_ANON_KEY = (process.env.SUPABASE_ANON_KEY ?? "").trim();
+export const ACCOUNTS_ENABLED = SUPABASE_URL !== "" && SUPABASE_ANON_KEY !== "";
+
+// New anonymous accounts per client address (lib/signup-limit.ts). The
+// defaults suit one student per address; a school lab behind one shared
+// address may need the hourly figure raised. Anything not a whole number
+// above zero keeps the default.
+function positive(name: string, fallback: number): number {
+  const value = Number(process.env[name]);
+  return Number.isInteger(value) && value > 0 ? value : fallback;
+}
+export const SIGNUPS_PER_HOUR = positive("SIGNUP_LIMIT_PER_HOUR", 3);
+export const SIGNUPS_PER_DAY = positive("SIGNUP_LIMIT_PER_DAY", 10);

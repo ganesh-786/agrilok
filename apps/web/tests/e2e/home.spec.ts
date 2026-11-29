@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
 
+import { origin } from "./support";
+
 // Home is where a study session starts, and it holds seven different kinds of
 // thing. A student must be able to tell them apart by looking: one next step,
 // named groups, and a panel with its own icon and name for each thing. The
 // colour of what can be pressed is the exam's own, never plain ink.
 
-const origin = "http://127.0.0.1:3000";
 const l4 = "/level-4/lumbini/agri-extension";
 const l7 = "/level-7/lumbini/agri-extension";
 
@@ -94,7 +95,7 @@ test("what can be pressed is drawn in the exam's colour, and the two exams diffe
     colours.push(hero);
     // On an inner page the solid button is the exam bar's own colour.
     await page.goto(`${exam}/practice/session?mode=quick`);
-    await page.getByRole("radio").first().check();
+    await page.getByTestId("answer-option").first().click();
     const bar = await css('[data-testid="exam-bar"]', "backgroundColor");
     expect(await css("main .btn-primary", "backgroundColor")).toBe(bar);
   }
@@ -152,8 +153,7 @@ test("Practice shows each subject with its own mark and how much of it has been 
   const subject = page.url();
   let right = 0;
   for (let i = 0; i < 4 && right === 0; i++) {
-    await page.getByRole("radio").nth(i).check();
-    await page.getByRole("button", { name: "Check answer", exact: true }).click();
+    await page.getByTestId("answer-option").nth(i).click();
     const verdict = page.getByText(/^(Correct|Not right)$/).first();
     await expect(verdict).toBeVisible();
     if ((await verdict.innerText()) === "Correct") right = 1;

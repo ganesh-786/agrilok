@@ -12,6 +12,11 @@
 // automatically, and two commission hosts here are spelled differently from
 // the whitelist's unapproved candidates. Add a host only after confirming it
 // belongs to the authority it claims.
+//
+// One link in the app is not checked here on purpose: the search of
+// government sites offered when Ask does not answer. It goes to a search
+// engine, says so, and is built only in lib/official-search.ts. Do not add a
+// search engine to this list to make it pass.
 
 const OFFICIAL_HOSTS = new Set([
   // Public Service Commission and the seven provincial commissions.

@@ -33,6 +33,7 @@ export const howItWorks = {
       "पाठ्यक्रमले विषयको नाम मात्र दिन्छ, व्याख्या गर्दैन। त्यसैले धेरै प्रश्नमा इन्कार आउँछ। अनुमानभन्दा इन्कार राम्रो।",
       "Gemini नेपालीमा अंग्रेजीभन्दा कमजोर छ। यही कारण उत्तर AI को आफ्नै ज्ञानबाट होइन, कागजातबाट मात्र आउँछ।",
       "पुराना फन्टमा टाइप गरिएका केही PDF को नेपाली पाठ पढ्न सकिँदैन। ती लाइन हटाइन्छन् र कति हटाइयो भन्ने देखाइन्छ।",
+      "पुस्तकालयले उत्तर दिन नसकेमा वेब खोजबाट भेटिएका पृष्ठ पढ्नका लागि देखाइन्छन्। ती स्रोत होइनन्: यहाँ कसैले जाँचेको हुँदैन, र तिनबाट कुनै उत्तर लेखिँदैन। “मिलान” ले पृष्ठ प्रश्नसँग कति मिल्छ भन्ने मात्र देखाउँछ, पृष्ठ सही छ भन्ने होइन।",
     ],
   },
   en: {
@@ -66,6 +67,7 @@ export const howItWorks = {
       "A syllabus names topics; it does not explain them. So many questions are refused. A refusal is better than a guess.",
       "Gemini is weaker in Nepali than in English. That is exactly why answers come from documents, not from the AI's own knowledge.",
       "Some PDFs are typed in old Nepali fonts whose text cannot be read. Those lines are left out, and the count is shown.",
+      "When the library cannot answer, pages found by a web search are shown to read. They are not sources: nobody here has checked them, and no answer is written from them. Their match says how closely a page fits the question, not whether the page is right.",
     ],
   },
 };
@@ -105,8 +107,12 @@ export const privacyPage = {
     points: [
       "तपाईंको व्यक्तिगत जानकारी AI मा कहिल्यै पठाइँदैन। पठाइने कुरा सार्वजनिक पाठ्यक्रमको पाठ र तपाईंको प्रश्न मात्र हो।",
       "प्रश्नमा फोन नम्बर वा इमेल देखिए त्यो प्रश्न नै पठाइँदैन, र तपाईंलाई त्यो हटाउन भनिन्छ।",
+      "नयाँ प्रश्न वेबमा पृष्ठ खोज्न Tavily नामको वेब खोज सेवामा पनि पठाइन्छ; सरकारी साइटलाई प्राथमिकता दिइन्छ। त्यो सेवाले पठाइएको कुरा राख्न र आफ्नो सेवा सुधार्न प्रयोग गर्न सक्छ। फोन नम्बर वा इमेल देखिएको प्रश्न त्यहाँ पनि पठाइँदैन।",
+      "भेटिएका वेब पृष्ठ उत्तर नआएको बेला मात्र देखाइन्छन्, पढ्ने पृष्ठका रूपमा, उत्तरका रूपमा होइन। हरेक पृष्ठ सरकारी साइटको हो कि अन्य वेबसाइटको, त्यो लेखिएको हुन्छ। ती यहाँ कसैले जाँचेको हुँदैन र AI लाई देखाइँदैनन्।",
+      "अश्लील, हिंसात्मक वा गैरकानुनी कुरा, आफूलाई हानि गर्ने तरिका वा परीक्षामा चोरी गर्ने तरिका माग्ने प्रश्न वेब खोजमा कहिल्यै पठाइँदैन। पुस्तकालयमा भने खोजिन्छ।",
+      "देखाउने पृष्ठ नभएमा सरकारी साइटमा खोज्ने लिंक दिइन्छ। त्यो तपाईंले थिचेपछि मात्र खुल्छ, र तब तपाईंको प्रश्न Google मा जान्छ। तपाईंले त्यो खोल्नुभयो कि भएन र के भेट्नुभयो, हामी देख्दैनौं।",
       "खाता चाहिँदैन। हामी तपाईंको नाम, इमेल वा फोन राख्दैनौं।",
-      "अधूरो प्रश्न यही ट्याबमा अस्थायी रूपमा राखिन्छ, ताकि पृष्ठ फेरि खोल्दा हराओस् भन्ने नहोस्। ट्याब बन्द भएपछि यो मस्यौदा हट्छ।",
+      "तपाईंले सोधेका प्रश्न र आएका जवाफ यही ट्याबमा राखिन्छन्, ताकि पृष्ठ बदल्दा वा फेरि खोल्दा नहराऊन्; अधूरो प्रश्न पनि त्यसै गरी राखिन्छ। यी तपाईंको उपकरणबाहिर जाँदैनन्, र ट्याब बन्द गरेपछि वा “कुराकानी मेट्नुहोस्” थिचेपछि हट्छन्।",
       "सोधिएका प्रश्न र उत्तर अरू विद्यार्थीलाई देखाउन सुरक्षित गरिन्छन्। त्यसैले प्रश्नमा आफ्नो बारेमा केही नलेख्नुहोस्।",
       "धेरै छिटो प्रश्न सोधिएको रोक्न तपाईंको इन्टरनेट ठेगानाबाट बनेको, उल्टाउन नमिल्ने छोटो पहिचान केही समय मेमोरीमा राखिन्छ। यो कहीँ लेखिँदैन, र हरेक दिन फेरिन्छ।",
       "विज्ञापन वा ट्र्याकर छैन। दिनको कुल प्रश्न संख्या जस्ता गन्ती मात्र राखिन्छ।",
@@ -119,8 +125,12 @@ export const privacyPage = {
     points: [
       "Your personal information is never sent to the AI. What is sent is public syllabus text and your question, nothing else.",
       "A question that looks like it contains a phone number or email is not sent at all, and you are asked to remove it.",
+      "A new question is also sent to a web search service, Tavily, to look for pages on the web, with government sites preferred. That service may keep what it is sent and use it to improve its own products. A question that looks like it contains a phone number or email is not sent there either.",
+      "The web pages it finds are shown only when a question is not answered, as pages to read and never as an answer. Each says whether it is a government site or another website. Nobody here has checked them, and they are not shown to the AI.",
+      "A question that asks for explicit, violent or illegal material, for a way to harm yourself, or for a way to cheat in the exam is never sent to the web search. The library is still searched.",
+      "When there is no page to show, we offer a link that searches government sites. It opens only when you press it, and your question then goes to Google. We do not see whether you opened it or what you found.",
       "No account is needed. We do not keep your name, email or phone number.",
-      "An unfinished question is kept temporarily in this tab so reloading the page does not lose it. Closing the tab clears this draft.",
+      "The questions you ask and the replies are kept in this tab, so moving between pages or reloading does not lose them; an unfinished question is kept the same way. They do not leave your device, and they are cleared when you close the tab or press “Clear conversation”.",
       "Questions and answers are saved so other students can see them. So do not write anything about yourself in a question.",
       "To stop questions being sent too fast, a short, non-reversible id derived from your internet address is kept in memory for a while. It is never written anywhere, and it changes every day.",
       "No advertising and no trackers. Only counts, such as how many questions were asked today, are kept.",

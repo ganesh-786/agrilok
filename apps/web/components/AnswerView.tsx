@@ -2,17 +2,18 @@ import Link from "next/link";
 
 import { Flag } from "@/components/Icons";
 import { OfficialDocumentLink } from "@/components/DocumentList";
+import { WebResults } from "@/components/ask/WebResults";
 import { SlashBreaks } from "@/components/SlashBreaks";
 import { parseAnswer, type Inline } from "@/lib/answer-text";
-import { REPO_URL } from "@/lib/config";
+import { REPO_URL } from "@/lib/repo";
 import { formatDate, localDigits } from "@/lib/format";
 import type { Dictionary, Lang } from "@/lib/i18n";
 import type { AskResponse, Citation } from "@/lib/types";
 
 type Labels = Dictionary["answer"];
 
-// Shared by the ask form (a client component) and the answer page (a server
-// component), so it imports nothing server-only and renders no raw HTML.
+// Shared by the conversation (a client component) and the answer page (a
+// server component), so it imports nothing server-only and renders no raw HTML.
 
 function Inlines({ parts, prefix, lang }: { parts: Inline[]; prefix: string; lang: Lang }) {
   return (
@@ -125,20 +126,33 @@ export function AnswerView({
   siteUrl,
   prefix = "a",
   sourceLabels,
+  searchLabels,
+  webLabels,
   headingLevel = 3,
+  embedded = false,
 }: {
   result: AskResponse;
   asked?: string;
   labels: Labels;
   lang: Lang;
   siteUrl: string;
+  /** Unique on the page: it names this answer's citations and headings. */
   prefix?: string;
   sourceLabels: Pick<Dictionary, "source" | "common">;
+  searchLabels: Dictionary["officialSearch"];
+  webLabels: Dictionary["webResults"];
   headingLevel?: 1 | 3;
+  /**
+   * Inside a conversation. The question is already on screen above the reply,
+   * so it is not repeated as a heading, and the conversation announces new
+   * replies itself, so this is not a live region of its own.
+   */
+  embedded?: boolean;
 }) {
   const blocks = result.answer_text ? parseAnswer(result.answer_text) : [];
   const answered = result.status === "answered";
   const Heading = headingLevel === 1 ? "h1" : "h3";
+  const Section = embedded ? "h3" : "h2";
   // GitHub issue forms fill a field from a query parameter named after its id.
   const where = result.id ? `${siteUrl}/answers/${result.id}` : siteUrl;
   const reportUrl =
@@ -147,14 +161,18 @@ export function AnswerView({
     `&where=${encodeURIComponent(where)}`;
 
   return (
-    <article className="space-y-6" aria-live="polite">
+    <article
+      className={embedded ? "space-y-5" : "space-y-6"}
+      aria-live={embedded ? undefined : "polite"}
+    >
       {asked && asked !== result.question && result.cache.kind === "similar" ? (
         <p className="text-small text-ink-3">
           {labels.youAsked}: <span className="text-ink-2">{asked}</span>
         </p>
       ) : null}
 
-      {headingLevel === 1 || result.cache.kind !== "similar" || !result.cache.matched_question ? (
+      {!embedded &&
+      (headingLevel === 1 || result.cache.kind !== "similar" || !result.cache.matched_question) ? (
         <Heading className={headingLevel === 1 ? "text-headline" : "text-title"}>
           {result.question}
         </Heading>
@@ -168,7 +186,7 @@ export function AnswerView({
 
       {answered ? (
         <>
-          <div className="max-w-prose space-y-4 leading-[1.85]">
+          <div className="max-w-prose space-y-4 leading-[1.85]" data-testid="library-answer">
             {blocks.map((block, i) =>
               block.kind === "paragraph" ? (
                 <p key={i}>
@@ -187,9 +205,9 @@ export function AnswerView({
           </div>
           <ReviewLine result={result} labels={labels} lang={lang} />
           <section aria-labelledby={`${prefix}-sources`} className="space-y-3">
-            <h2 id={`${prefix}-sources`} className="text-title">
+            <Section id={`${prefix}-sources`} className={embedded ? "text-lead" : "text-title"}>
               {labels.sources}
-            </h2>
+            </Section>
             <ol className="space-y-4">
               {result.citations.map((citation) => (
                 <CitationItem
@@ -206,7 +224,10 @@ export function AnswerView({
         </>
       ) : (
         <div className="space-y-3">
-          <div className="rounded-xl border border-line bg-surface px-4 py-3">
+          <div
+            className="rounded-xl border border-line bg-surface px-4 py-3"
+            data-testid="not-answered"
+          >
             <p className="font-semibold">{labels.refusalTitle}</p>
             <p className="text-ink-2">
               {result.reason ? labels.reasons[result.reason.code] : labels.reasons.no_sources}
@@ -235,6 +256,17 @@ export function AnswerView({
               </ul>
             </div>
           ) : null}
+          {/* Web pages the API found, a statement that the web was not
+              searched, or the link that searches for them. */}
+          <WebResults
+            result={result}
+            labels={webLabels}
+            searchLabels={searchLabels}
+            externalHint={sourceLabels.common.externalHint}
+            lang={lang}
+            idPrefix={prefix}
+            heading={Section}
+          />
         </div>
       )}
 

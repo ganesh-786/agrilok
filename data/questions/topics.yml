@@ -1,0 +1,48 @@
+# Topics to draft practice questions for (ADR-0018).
+#
+# Each entry ties one topic of a syllabus in the web app (apps/web/lib/data)
+# to the admitted documents that teach it. Only admitted, current chunks of
+# these documents, for the topic's level or for every level, are ever sent.
+#
+#   syllabus   the web app's syllabus id
+#   level      level_4 or level_7, never both
+#   subject    the subject id the topic sits under
+#   topic      the topic id
+#   title      the topic as the model is told it
+#   sources    documents, with chunk_index ranges ("0-39,216-227") and/or
+#              keywords a chunk must contain
+#   max_questions   at most 100; the count kept is what the sources support
+#
+# Plan a run without calling the model:  agrilok-ingest questions plan --topic <key>
+
+topics:
+  # Sample 1 (2026-11-28). The Constitution is admitted reference text that
+  # teaches what this topic covers. Parts 1 to 5 are Articles 1 to 60, in
+  # chunks 0 to 39 of REF-04; the schedules sit at the end of the document.
+  l4-lumbini-constitution:
+    syllabus: lumbini-level-4-agriculture
+    level: level_4
+    subject: gk
+    topic: gk-1.6
+    title: "The Constitution of Nepal (Parts 1 to 5 and the schedules)"
+    sources:
+      - document: REF-04
+        chunks: "0-39,216-227"
+    max_questions: 100
+
+  # Sample 2 (2026-11-28). An agriculture topic. The only admitted text for it
+  # is the syllabus itself, which names the topic and teaches nothing about
+  # it, so the expected and correct result is few or no questions.
+  l4-lumbini-soil-formation:
+    syllabus: lumbini-level-4-agriculture
+    level: level_4
+    subject: u7
+    topic: u7-7.1
+    title: "What soil is, how it forms, and the soils of Nepal"
+    sources:
+      # Unit 7 (soil management) is printed in chunks 12-13, and again in
+      # 20-21 where the document repeats the paper. "माटो" alone matched 19 of
+      # 22 chunks, because the service group "Soil Science" heads every page.
+      - document: LUM-03
+        chunks: "12-13,20-21"
+    max_questions: 100

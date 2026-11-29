@@ -2,14 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ArrowRight, Book, ChevronRight, Clock, Document, Target } from "@/components/Icons";
+import { KeepProgress } from "@/components/practice/KeepProgress";
+import { MockHistory } from "@/components/practice/MockHistory";
 import { DueCard, SavedCard } from "@/components/practice/PracticeCounts";
 import { SubjectMeter } from "@/components/practice/SubjectMeter";
 import { SubjectIcon } from "@/components/study/SubjectIcon";
 import { Unavailable } from "@/components/study/Unavailable";
 import { EmptyState, PageHeader, Panel, Zone } from "@/components/ui/Blocks";
 import { LeadPhoto } from "@/components/ui/LeadPhoto";
+import type { ExamContext } from "@/lib/contracts";
 import { questionsFor } from "@/lib/data";
 import { fmt, tr } from "@/lib/format";
+import type { Dictionary, Lang } from "@/lib/i18n";
+import { pastPapersFor } from "@/lib/past-papers";
 import { mockSpec, objectivePaper } from "@/lib/practice";
 import { loadStudyContext, type ContextParams } from "@/lib/study-context";
 
@@ -20,7 +25,21 @@ export async function generateMetadata({ params }: { params: ContextParams }): P
 
 export default async function PracticeHub({ params }: { params: ContextParams }) {
   const { ctx, syllabus, base, lang, t } = await loadStudyContext(params);
-  if (!syllabus) return <Unavailable page="practice" ctx={ctx} t={t} lang={lang} />;
+  if (!syllabus) {
+    // A real paper needs no syllabus, so it stays one tap away here too.
+    return (
+      <Unavailable page="practice" ctx={ctx} t={t} lang={lang}>
+        <Panel
+          id="previous"
+          level={2}
+          icon={<Document className="h-5 w-5" />}
+          title={t.practice.realPaper.title}
+        >
+          <RealPaperBody ctx={ctx} base={base} t={t} lang={lang} />
+        </Panel>
+      </Unavailable>
+    );
+  }
   const questions = questionsFor(syllabus);
   const p = t.practice;
   const spec = mockSpec(syllabus);
@@ -55,7 +74,7 @@ export default async function PracticeHub({ params }: { params: ContextParams })
           <div className="grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-6">
             <section aria-labelledby="quick" className="lead-block">
               <LeadPhoto photo="ripePaddy" credit={t.common.photoBy} />
-              <div className="lead-body flex h-full min-h-52 flex-col items-start px-5 pb-6 pt-4 sm:p-8">
+              <div className="lead-body flex min-h-52 flex-col items-start px-5 pb-6 pt-4 sm:p-8">
                 <span className="icon-chip" aria-hidden="true">
                   <Target className="h-5 w-5" />
                 </span>
@@ -102,9 +121,28 @@ export default async function PracticeHub({ params }: { params: ContextParams })
             ) : null}
           </div>
 
-          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:mt-6 lg:gap-6">
+          {/* The real paper sits with the other ready-made sets, above the
+              subject list: at the foot of the page it was behind nine cards. */}
+          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:mt-6 lg:grid-cols-3 lg:gap-6">
+            <Panel
+              id="previous"
+              level={2}
+              icon={<Document className="h-5 w-5" />}
+              title={p.realPaper.title}
+              className="md:col-span-2 lg:col-span-1"
+            >
+              <RealPaperBody ctx={ctx} base={base} t={t} lang={lang} />
+            </Panel>
             <DueCard syllabusId={syllabus.id} base={base} labels={p} lang={lang} />
             <SavedCard syllabusId={syllabus.id} base={base} labels={p} lang={lang} />
+          </div>
+          {/* How mock tests are going, and the choice to keep that beyond this
+              browser. Both read this device's progress; neither needs the API. */}
+          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:mt-6 lg:gap-6">
+            {spec && taken > 0 ? (
+              <MockHistory syllabusId={syllabus.id} labels={p.history} lang={lang} />
+            ) : null}
+            <KeepProgress labels={p.keep} />
           </div>
 
           <Zone id="subjects" title={p.bySubject}>
@@ -145,7 +183,7 @@ export default async function PracticeHub({ params }: { params: ContextParams })
             ) : null}
           </Zone>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-12 lg:gap-6">
+          <div className="mt-10 lg:mt-12">
             <Panel
               id="by-topic"
               level={2}
@@ -164,25 +202,45 @@ export default async function PracticeHub({ params }: { params: ContextParams })
                 </Link>
               </div>
             </Panel>
-
-            <Panel
-              id="previous"
-              level={2}
-              icon={<Document className="h-5 w-5" />}
-              title={p.previousTitle}
-            >
-              <p className="text-small text-ink-2">{p.previousBody}</p>
-              {spec ? (
-                <p className="mt-auto pt-4 text-small">
-                  <Link href={`${base}/practice/session?mode=mock`} className="link">
-                    {p.previousTry}
-                  </Link>
-                </p>
-              ) : null}
-            </Panel>
           </div>
         </div>
       )}
     </div>
+  );
+}
+
+/** The real past paper for this level, or an honest line that there is none yet. */
+function RealPaperBody({
+  ctx,
+  base,
+  t,
+  lang,
+}: {
+  ctx: ExamContext;
+  base: string;
+  t: Dictionary;
+  lang: Lang;
+}) {
+  const r = t.practice.realPaper;
+  const paper = pastPapersFor(ctx.level)[0];
+  if (!paper) {
+    return (
+      <p className="text-small text-ink-2">
+        {fmt(r.none, { level: t.levels[ctx.level].short }, lang)}
+      </p>
+    );
+  }
+  return (
+    <>
+      <p className="text-small text-ink-2">
+        {fmt(r.panelBody, { paper: paper.title, n: paper.questions.length }, lang)}
+      </p>
+      <div className="mt-auto pt-4">
+        <Link href={`${base}/practice/past-paper`} className="btn btn-primary btn-sm">
+          {r.start}
+          <ArrowRight className="btn-arrow h-4 w-4" />
+        </Link>
+      </div>
+    </>
   );
 }

@@ -95,6 +95,7 @@ politely, and the Gemini API, which is used on a free daily quota.
 | Maintainer | new documents, admission and verification decisions | queue status, review issues |
 | Government sites | published PDFs | one request at a time, from an identified crawler that obeys robots.txt |
 | Gemini API | embeddings and structured JSON answers | public syllabus text and the question, never personal data |
+| Tavily (web search) | web pages for a question, government sites preferred, each with an extract and a relevance score | the words of a new question, never personal data, never a question the guard stops, and never when no key is set |
 | GitHub | CI, a scheduled dry-run crawl, issues | review issues for changed or new documents |
 
 ---
@@ -756,6 +757,10 @@ claim withholds the whole answer.**
 - **It is a line-for-line port** of the spike's JavaScript check.
   `test_support_check_parity.py` replays saved spike answers through both
   and requires identical verdicts, so a rule cannot be "tidied" unmeasured.
+- **A stricter check reaches the cache too.** A cached answer is served
+  again without being checked again, so after a change to the check,
+  `agrilok-ingest answers recheck` replays it on every cached answer (no
+  model call) and `--apply` retires those it now withholds.
 - **Withheld text is kept for reviewers.** `withheld_answer` and the
   per-claim results are stored and shown in `agrilok-ingest answers show`,
   never to a student.
@@ -851,7 +856,7 @@ the rate limit (429) use error codes.
 | `GEMINI_MAX_REQUESTS_PER_MINUTE` | 10 | `.env`, `settings.py` | our ceiling; the provider's is not recorded |
 | `GEMINI_MAX_EMBED_REQUESTS_PER_MINUTE` | unset: the same as generation | `.env`, `settings.py` | embeddings have their own window |
 | `PROMPT_VERSION` | `2026-09-24.1` | `prompt.py` | bump on any prompt change |
-| `SUPPORT_CHECK_VERSION` | `2026-09-27.1` | `support_check.py` | bump whenever a verdict can change |
+| `SUPPORT_CHECK_VERSION` | `2026-11-29.1` | `support_check.py` | bump whenever a verdict can change |
 
 Changing any retrieval, chunking, prompt or check value is a measured change:
 run the golden set before and after (docs/evaluation.md).
@@ -874,6 +879,99 @@ These are recorded in the repository's own evaluation notes, not new here:
    past-paper questions are Level 4 (ADR-0010).
 7. **Faithfulness is judged by a person.** The automated gate checks
    mechanics: expected answer or refusal, and no leaked injection.
+
+### 9.10 Tools behind MCP, and what follows a refusal
+
+Every tool the product has is a function on one MCP server
+(`apps/api/src/agrilok_api/tools/server.py`, ADR-0014, ADR-0015). The API is the host:
+at startup it connects to that server as an MCP client, in its own process,
+over the SDK's in-memory transport (`tools/host.py`). The same server runs by
+itself over stdio (`python -m agrilok_api.tools`) for any other client.
+
+| Tool | What it is | Spends |
+|---|---|---|
+| `ask_sources` | The reviewed library: `pipeline.ask`, unchanged (9.1 to 9.7) | Gemini quota, when not cached |
+| `search_web` | Web pages for a question, government sites preferred | One web search, when not stored |
+| `calculate`, `exam_score`, `time_per_question` | Arithmetic on the caller's own figures | Nothing |
+
+Which tools run for a question is fixed code, never a model's choice
+(`orchestrator.py`):
+
+```
+ POST /v1/levels/{level}/ask
+        │  the question is cleaned; one that cannot be asked ends here (422)
+        │  personal details?  ── yes ──► the library tool only, which refuses
+        │  the guard stops it (web_guard.py)?  ── yes ──► the library tool only;
+        │                                    a refusal then carries web: blocked
+        │  exact question already has a stored answer?  ── yes ──► the library tool only
+        │
+        ├──────► ask_sources ──────────────► pipeline.ask (9.1 to 9.7)
+        │        at the same moment, over MCP
+        └──────► search_web
+                      │  stored and still fresh (7 days)?  ── yes ──► from the store, free
+                      ▼
+                 reserve one of today's searches          ── none left ──► "paused"
+                 (quota_usage, kind web_search; 30 a day)
+                      ▼
+                 the provider: the whole web with gov.np preferred, its filter for
+                 unsafe content on, never asked for an answer of its own
+                      │  fails, times out (8 s) or rejects the request
+                      │      ──► "unavailable", nothing stored
+                      ▼
+                 keep only https pages on a public host the guard allows,
+                 whose title and extract are not explicit; mark each
+                 government or web; order by match band, government first,
+                 then score; store them (web_searches), an empty result too
+        ▼
+ the library answered   ──► the answer. The web result is discarded.
+ the library did not    ──► the refusal, with `web` beside it:
+                            ok, none, blocked, paused or unavailable
+```
+
+- **Web results are pages to read, never an answer.** No model is shown them
+  and nothing is written from them, so ADR-0003 is untouched. They carry no
+  review state because they are not agrilok's content.
+- **The promises are kept inside the tool**, not in the orchestrator, because
+  a client that is not the API has no orchestrator in front of it. The search
+  tool itself refuses personal details and a question the guard stops,
+  re-checks every address, and spends nothing it does not have to.
+- **The guard is fixed lists** (`tools/web_guard.py`, ADR-0015): eight kinds
+  of request that are never sent, and the hosts and words that keep a page
+  from being shown. No model is in it, so what it stops can be read and
+  tested exactly. It is a word list and cannot read a request worded around
+  it; the provider's own filter is the wider net.
+- **A page's match is the provider's relevance score**, cut into high (from
+  0.7), medium (from 0.4) and low in one place. It is never a measure of
+  whether the page is right, and the interface never calls it confidence.
+- **Reading a stored answer never searches.** `GET /v1/answers/{id}` shows
+  pages only if they are already on file.
+- **The web app** asks the API from its own server (`apps/web/app/actions.ts`)
+  and shows the pages under the refusal; or says the web was not searched;
+  or, when there are no pages to show, offers one link that opens a search
+  limited to `gov.np` in a new tab (`apps/web/lib/web-results.ts`,
+  `apps/web/lib/official-search.ts`). When the API cannot be reached, the
+  prototype's demo notes answer, the reply says so, and no search is offered.
+- **The maintainer** still reads the stored refusals back with
+  `agrilok-ingest gaps`, most asked first, to choose the next official source.
+  Web results do not replace growing the library.
+
+**What the tool layer costs.** Measured on 2026-10-08 on a laptop with the
+local database, 300 calls each: a cached answer takes a median of 1.5 ms when
+the pipeline is called directly and 4 to 5 ms through the MCP tool, so the hop
+adds about 3 ms. The first version of this cost 110 ms: the SDK checks a
+tool's declared output schema against the JSON Schema specification on every
+call, in the server and again in the client, and an answer's schema is large.
+The two tools that return records therefore return plain JSON objects, and
+the host validates them against the API's own models. Measured again on
+2026-10-12 inside the running application: 200 calls of the calculator, a
+median of 2.5 ms each.
+
+
+**Not yet true.** No search key is set on the development machine
+(2026-10-09), so the request to the provider has never been sent from this
+repository and web pages have only been shown from test data. The calculators
+are on the server and not in the interface. How well the provider finds
+Nepali text, and how its scores are spread, have not been measured.
 
 ---
 
@@ -1162,9 +1260,10 @@ Files: [docs/privacy.md](privacy.md), [apps/web/proxy.ts](../apps/web/proxy.ts),
  it is reported as an interrupted start (exit status 130), not as a failure.
 ```
 
-**Target: two containers and a hosted database.** This is planned, not
-built. Choosing hosting is still an open roadmap item. The Dockerfiles exist
-and the evaluation runs already used a Supabase database.
+**Vercel is the chosen host** ([deployment](deployment.md)): both parts as
+Services in one project, not deployed yet. The container target below is the
+fallback. The API image was built and run on 2026-11-29, and the evaluation
+runs already used a Supabase database.
 
 ```
  Browser ──HTTPS──► web container (node server.js, :3000, non-root)

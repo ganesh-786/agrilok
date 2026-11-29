@@ -24,6 +24,11 @@ constraint and an accident.
 | [0011](0011-reference-documents-apply-to-every-level.md) | Reference documents apply to every exam level and province | Proposed |
 | [0012](0012-admission-gate-before-serving.md) | Admit documents by a named person before they can answer | Proposed |
 | [0013](0013-keyword-retrieval-as-a-bm25-term-index.md) | Build the keyword half of hybrid retrieval as a BM25 term index in plain Postgres | Proposed |
+| [0014](0014-tools-behind-mcp-and-government-web-results.md) | Put tools behind MCP, and show government web results when the library cannot answer | Proposed, decision 3 superseded by ADR-0015 |
+| [0015](0015-open-web-search-behind-a-guard-and-a-floating-ask-panel.md) | Search the open web behind a guard, and ask from a floating panel | Proposed |
+| [0016](0016-ask-wikipedia-when-the-web-search-cannot-run.md) | Ask Wikipedia's search when the web search cannot run | Proposed |
+| [0017](0017-keep-progress-with-an-optional-anonymous-account.md) | Keep progress with an optional anonymous account | Accepted |
+| [0018](0018-draft-practice-questions-only-from-admitted-sources.md) | Draft practice questions only from admitted sources | Accepted |
 
 ## Writing one
 

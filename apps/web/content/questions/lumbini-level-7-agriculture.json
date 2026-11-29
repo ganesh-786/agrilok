@@ -1,0 +1,4 @@
+{
+  "about": "Practice questions drafted by a model from admitted source text and checked by services/ingestion/src/ingestion/questions.py (ADR-0018). Every one is AI-assisted and pending review; the app shows it so.",
+  "questions": []
+}

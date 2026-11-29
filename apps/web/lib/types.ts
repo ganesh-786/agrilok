@@ -149,6 +149,51 @@ export type ReasonCode =
   | "unavailable"
   | "model_error";
 
+/** How well a page matches the question, in the search provider's own judgement. */
+export type WebMatch = "high" | "medium" | "low";
+
+/** A web page found for a question. Not agrilok's content, and not reviewed. */
+export interface WebPage {
+  title: string;
+  url: string;
+  host: string;
+  /** What the search returned about the page, not a quotation anyone here checked. */
+  extract: string;
+  /** A site under gov.np, or any other. Absent from an API older than ADR-0015. */
+  kind?: "government" | "web";
+  /**
+   * The provider's relevance score, 0 to 1. It measures how well the page
+   * matches the question, never whether the page is right.
+   */
+  score?: number | null;
+  /** The score as a word. The cuts are made by the API, in one place. */
+  match?: WebMatch | null;
+}
+
+/** Why a question is never searched for on the web (apps/api tools/web_guard.py). */
+export const WEB_STOP_REASONS = [
+  "child_safety",
+  "sexual",
+  "self_harm",
+  "weapons",
+  "drugs",
+  "violence",
+  "crime",
+  "exam_malpractice",
+] as const;
+export type WebStopReason = (typeof WEB_STOP_REASONS)[number];
+
+/** Web pages shown beside a refusal (ADR-0014, ADR-0015). Never part of an answer. */
+export interface WebResults {
+  status: "ok" | "none" | "blocked" | "paused" | "unavailable" | "off";
+  pages: WebPage[];
+  provider: string | null;
+  fetched_on: string | null;
+  resumes_at: string | null;
+  /** Set with "blocked": which kind of request it was. */
+  blocked?: string | null;
+}
+
 export interface AskResponse {
   id: string | null;
   status: "answered" | "refused" | "unavailable";
@@ -171,6 +216,8 @@ export interface AskResponse {
   model: string | null;
   created_at: string;
   retry_after: string | null;
+  /** Set only beside a refusal. Absent from an API older than ADR-0014. */
+  web?: WebResults | null;
 }
 
 export interface CommonQuestion {

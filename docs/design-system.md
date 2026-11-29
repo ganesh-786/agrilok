@@ -65,7 +65,7 @@ The earlier comparison (ink on paper against a green workspace) is in
 Laptop Home:
 
 ```text
-logo            five destinations            theme / language
+logo            four destinations            theme / language
 [ Level 4 · Lumbini · Agriculture Extension        Change exam v ]   level colour
 Today
 [ next step: filled, photo, progress, button ]  [ today's practice ]
@@ -75,10 +75,12 @@ Your exam                                                 full guidance
 [ papers and marks, with the negative-marking rule ]   [ latest notice ]
                                                         [ how to prepare ]
 [ study offline: what is saved ................ save this exam ]
+                                                          ( Ask )   floats, bottom right
 ```
 
 Phone: the same panels in the same order, one column, the exam bar at the top
-and the five destinations fixed at the bottom with safe-area space. The
+and the four destinations fixed at the bottom with safe-area space, with the
+round Ask button floating above their right-hand end. The
 masthead scrolls away with the page. Below a destination (a topic, a notice, a
 practice session, guidance) a breadcrumb names the page and links back to Home
 and to its destination.
@@ -203,8 +205,22 @@ not. A colour token must not share a name with a type size: Tailwind reads
 
 ## Navigation and exam context
 
-- **Five destinations**: a bottom bar below 1024px, tabs in the masthead from
+- **Four destinations**: a bottom bar below 1024px, tabs in the masthead from
   1024px. The current one is marked in the exam's colour.
+- **Ask is a floating button and a panel** (2026-10-09, ADR-0015), in place
+  of a fifth tab. The button is filled in the exam's colour: a circle with
+  the chat icon on a phone, a pill with the word from 640px. It sits bottom
+  right, above the bottom bar, at `z-index` 40; the panel at 45, under a
+  toast (50). A toast is moved up while the button is on screen, so the two
+  never share the corner. The panel's head is the filled block's colour with
+  the title in the serif; the student's question is a bubble in the exam's
+  tint, set to the right; a reply is plain. It rises into place over 240ms
+  and is still under reduced motion. Considered and not built, so not
+  compared on screen: an outline button instead of a filled one (it would
+  follow "one solid button per screen" more strictly, and be harder to find);
+  a panel that is modal at every width (simpler, and it would hide the page a
+  student is asking about); and a green fill for a high match (green means
+  "checked" here, which is the one thing a match must not be read as).
 - **A tap is answered at once.** Study pages are rendered on request and have
   no streaming fallback (it hid the page without JavaScript), so the pressed
   tab marks itself with `useLinkStatus` and a hairline runs across the top
@@ -276,9 +292,9 @@ At the owner's direction (2026-10-01), while the app runs only on its
 developers' machines:
 
 - The band that said the content is demo material. Every demo item keeps its
-  own "Demo" label, and review states are untouched. The band is one
-  environment variable away: `AGRILOK_DEMO_BANNER=1`. It must be on, or the
-  demo content gone, before anyone outside the team can reach a build.
+  own "Demo" label, and review states are untouched. Since 2026-11-25 the
+  band returns by itself for anyone on a public address and stays off only on
+  localhost and the local network (`lib/demo-banner.ts`).
 - The "Software and fonts" link in the footer. The page still exists and is
   linked from How it works; the licences themselves are in `NOTICE`.
 - The warning box for an exam that is not the saved one (now the bar's own

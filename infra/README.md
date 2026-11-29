@@ -1,6 +1,6 @@
 # infra - database schema and migrations
 
-> **Status: Phase 1 MVP.** Seven migrations, reference data, and a local
+> **Status: Phase 1 MVP.** Eleven migrations, reference data, and a local
 > development database.
 
 PostgreSQL with the `pgvector` extension. One datastore for relational data and
@@ -28,6 +28,9 @@ vectors - see the reasoning in [architecture.md](../docs/architecture.md).
   unreviewed content as checked, which is the failure this project exists to
   prevent.
 - State a rollback plan in the PR, or say explicitly why none is needed.
+- **A table that holds a student's data has row-level security, forced, with
+  one policy per command for `agrilok_student`, and a test for each policy**
+  in `tests/test_student_rls.py` (migration 0011, ADR-0017).
 
 ## Reference data belongs here
 

@@ -10,17 +10,22 @@ import { Callout } from "@/components/ui/Callout";
 import { Sheet } from "@/components/ui/Sheet";
 import { SourceCitation } from "@/components/ui/SourceCitation";
 import { DemoTag, ReviewLabel, Tag } from "@/components/ui/Tag";
-import { saveAnswer, useProgress, useStorageAvailable } from "@/lib/client/progress";
+import { saveAnswer, saveMock, useProgress, useStorageAvailable } from "@/lib/client/progress";
 import type { OptionId } from "@/lib/contracts";
 import { nepalToday } from "@/lib/dates";
 import { fmt, localDigits } from "@/lib/format";
 import type { Dictionary, Lang } from "@/lib/i18n";
 import {
+  mockRecord,
+  nextFocus,
+  weakestSubject,
   pickFrom,
   pickMistakes,
   pickQuick,
   planMock,
   scoreAnswers,
+  share,
+  sortMocks,
   type MockSpec,
   type SyllabusProgress,
 } from "@/lib/practice";
@@ -46,7 +51,19 @@ type Persisted = {
   startedAt: number;
   minutes: number;
   submitted: boolean;
+  /** The finished mock test's id in the history, once submitted. */
+  mockId?: string;
 };
+
+/** A random id for a mock test. randomUUID needs a secure page; a phone on the LAN is not one. */
+function newId(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = ((b[6] ?? 0) & 0x0f) | 0x40;
+  b[8] = ((b[8] ?? 0) & 0x3f) | 0x80;
+  const hex = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
 
 const SIZE = 10;
 
@@ -120,12 +137,10 @@ export function PracticeSession({
   const key = `agrilok:session:v1:${syllabusId}:${mode}:${scope}`;
   const [session, setSession] = useState<Persisted | null>(null);
   const [resumed, setResumed] = useState(false);
-  const [hint, setHint] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const feedbackRef = useRef<HTMLDivElement>(null);
   const questionRef = useRef<HTMLLegendElement>(null);
-  const firstOptionRef = useRef<HTMLInputElement>(null);
   const answerFormId = useId();
   const byId = useMemo(() => new Map(pool.map((q) => [q.id, q])), [pool]);
 
@@ -192,18 +207,53 @@ export function PracticeSession({
     [session, byId],
   );
 
-  const submitMock = useCallback(() => {
-    update((current) => {
-      if (current.submitted) return current;
+  // Which session was submitted, by its start time. The button and the clock
+  // can both fire before React renders the submitted state; one must win.
+  const submittedRef = useRef<number | null>(null);
+  const submitMock = useCallback(
+    (timedOut = false) => {
+      // Progress is saved here, never inside a state updater. React runs an
+      // updater while rendering, and saving tells every component reading
+      // progress to update, which React refuses mid-render. It may also run an
+      // updater twice, and every answer would then count as two attempts.
+      const current = session;
+      if (!current || current.submitted || submittedRef.current === current.startedAt) return;
+      submittedRef.current = current.startedAt;
+      const mockId = newId();
       for (const id of current.ids) {
         const q = byId.get(id);
         const choice = current.choices[id];
         if (q && choice) saveAnswer(syllabusId, id, choice, choice === q.answer);
       }
-      return { ...current, submitted: true };
-    });
-    setConfirmSubmit(false);
-  }, [update, byId, syllabusId]);
+      if (mock) {
+        const results = current.ids
+          .map((id) => byId.get(id))
+          .filter((q): q is SessionQuestion => !!q)
+          .map((q) => {
+            const choice = current.choices[q.id];
+            const outcome = !choice ? "skipped" : choice === q.answer ? "correct" : "wrong";
+            return { subjectId: q.subjectId, outcome } as const;
+          });
+        saveMock(
+          syllabusId,
+          mockRecord({
+            id: mockId,
+            startedAt: current.startedAt,
+            submittedAt: Date.now(),
+            minutesAllowed: current.minutes,
+            realQuestionCount: mock.questionCount,
+            results,
+            marksPerQuestion: mock.marksPerQuestion,
+            negativePercent: mock.negativePercent,
+            timedOut,
+          }),
+        );
+      }
+      update((c) => (c.submitted ? c : { ...c, submitted: true, mockId }));
+      setConfirmSubmit(false);
+    },
+    [session, update, byId, syllabusId, mock],
+  );
 
   // The mock test's clock. It submits by itself when time runs out.
   const deadline = session && mode === "mock" ? session.startedAt + session.minutes * 60_000 : null;
@@ -216,7 +266,7 @@ export function PracticeSession({
   const timedOut = remaining === 0 && mode === "mock";
   useEffect(() => {
     if (!timedOut || !session || session.submitted) return;
-    const timer = window.setTimeout(() => submitMock(), 0);
+    const timer = window.setTimeout(() => submitMock(true), 0);
     return () => window.clearTimeout(timer);
   }, [timedOut, session, submitMock]);
 
@@ -260,6 +310,9 @@ export function PracticeSession({
           labels={labels}
           lang={lang}
           timedOut={timedOut}
+          history={mode === "mock" ? sortMocks(progress.mocks ?? []) : []}
+          pool={pool}
+          progress={progress}
           onAgain={() => {
             writeSession(key, null);
             const { ids, minutes } = choose(
@@ -301,28 +354,29 @@ export function PracticeSession({
   );
 
   function onCheck(event: React.FormEvent) {
+    // Only a mock test's form is ever submitted (radios, answers kept to the end).
     event.preventDefault();
-    if (mode === "mock") return;
-    if (!choice) {
-      setHint(true);
-      firstOptionRef.current?.focus();
-      return;
-    }
-    setHint(false);
-    saveAnswer(syllabusId, q.id, choice, choice === q.answer);
-    update((c) => ({ ...c, checked: { ...c.checked, [q.id]: true } }));
+  }
+
+  /** Practice: the tapped option is the answer. Saved, marked, and explained at once. */
+  function answer(optionId: OptionId) {
+    if (mode === "mock" || session?.checked[q.id]) return;
+    saveAnswer(syllabusId, q.id, optionId, optionId === q.answer);
+    update((c) => ({
+      ...c,
+      choices: { ...c.choices, [q.id]: optionId },
+      checked: { ...c.checked, [q.id]: true },
+    }));
     window.setTimeout(() => feedbackRef.current?.focus(), 0);
   }
 
   function go(to: number) {
-    setHint(false);
     update((c) => ({ ...c, index: to }));
     window.scrollTo({ top: 0 });
     window.setTimeout(() => questionRef.current?.focus(), 0);
   }
 
   function skip() {
-    setHint(false);
     update((c) => ({
       ...c,
       choices: { ...c.choices, [q.id]: null },
@@ -449,11 +503,7 @@ export function PracticeSession({
           form in a dialog, sits beside it: a form may not contain a form. */}
       <div className="card overflow-hidden">
         <form id={answerFormId} onSubmit={onCheck}>
-          <fieldset
-            className="space-y-5 p-4 sm:p-7"
-            aria-describedby={hint ? "answer-hint" : undefined}
-            aria-invalid={hint || undefined}
-          >
+          <fieldset className="space-y-5 p-4 sm:p-7">
             <legend
               ref={questionRef}
               tabIndex={-1}
@@ -468,7 +518,7 @@ export function PracticeSession({
               </span>
             </div>
             <div className="space-y-3">
-              {q.options.map((option, optionIndex) => {
+              {q.options.map((option) => {
                 const selected = choice === option.id;
                 const isAnswer = option.id === q.answer;
                 const state = checked
@@ -480,59 +530,84 @@ export function PracticeSession({
                   : selected
                     ? "selected"
                     : "idle";
-                return (
-                  <label
-                    key={option.id}
-                    className={`flex min-h-16 cursor-pointer items-start gap-3 rounded-lg border px-4 py-3.5 transition-colors duration-[var(--motion-press)] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${
-                      state === "right"
-                        ? "border-success bg-success-tint"
-                        : state === "wrong"
-                          ? "border-danger bg-danger-tint"
-                          : state === "selected"
-                            ? "border-ink bg-sunken shadow-[inset_0_0_0_1px_var(--color-ink)]"
-                            : "border-line-strong bg-surface hover:border-ink"
-                    } ${checked ? "cursor-default" : ""}`}
-                  >
-                    <input
-                      ref={optionIndex === 0 ? firstOptionRef : undefined}
-                      type="radio"
-                      name={`q-${q.id}`}
-                      value={option.id}
-                      checked={selected}
-                      disabled={checked}
-                      onChange={() => {
-                        setHint(false);
-                        update((c) => ({ ...c, choices: { ...c.choices, [q.id]: option.id } }));
-                      }}
-                      className="mt-1.5 h-5 w-5 shrink-0"
-                      aria-label={`${fmt(s.optionLabel, { id: option.id.toUpperCase() }, lang)}: ${option.text}`}
-                    />
-                    <span className="min-w-0 flex-1 leading-relaxed text-ink">
-                      <span className="mr-1.5 font-semibold text-ink-3">
-                        {option.id.toUpperCase()}.
-                      </span>
-                      {option.text}
-                      {state === "right" ? (
-                        <span className="mt-2 flex items-center gap-1.5 text-small font-semibold text-success">
-                          <Check className="h-4 w-4 shrink-0" />
-                          {s.correctAnswer}
-                        </span>
-                      ) : state === "wrong" ? (
-                        <span className="mt-2 flex items-center gap-1.5 text-small font-semibold text-danger">
-                          <Close className="h-4 w-4 shrink-0" />
-                          {s.yourAnswer}
-                        </span>
-                      ) : null}
+                const look = `flex min-h-16 cursor-pointer items-start gap-3 rounded-lg border px-4 py-3.5 transition-colors duration-[var(--motion-press)] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${
+                  state === "right"
+                    ? "border-success bg-success-tint"
+                    : state === "wrong"
+                      ? "border-danger bg-danger-tint"
+                      : state === "selected"
+                        ? "border-ink bg-sunken shadow-[inset_0_0_0_1px_var(--color-ink)]"
+                        : "border-line-strong bg-surface hover:border-ink"
+                } ${checked ? "cursor-default" : ""}`;
+                const body = (
+                  <span className="min-w-0 flex-1 leading-relaxed text-ink">
+                    <span className="mr-1.5 font-semibold text-ink-3">
+                      {option.id.toUpperCase()}.
                     </span>
-                  </label>
+                    {option.text}
+                    {state === "right" ? (
+                      <span className="mt-2 flex items-center gap-1.5 text-small font-semibold text-success">
+                        <Check className="h-4 w-4 shrink-0" />
+                        {s.correctAnswer}
+                      </span>
+                    ) : state === "wrong" ? (
+                      <span className="mt-2 flex items-center gap-1.5 text-small font-semibold text-danger">
+                        <Close className="h-4 w-4 shrink-0" />
+                        {s.yourAnswer}
+                      </span>
+                    ) : null}
+                  </span>
+                );
+                if (mode === "mock") {
+                  return (
+                    <label key={option.id} className={look}>
+                      <input
+                        type="radio"
+                        name={`q-${q.id}`}
+                        value={option.id}
+                        checked={selected}
+                        disabled={checked}
+                        onChange={() => {
+                          update((c) => ({ ...c, choices: { ...c.choices, [q.id]: option.id } }));
+                        }}
+                        className="mt-1.5 h-5 w-5 shrink-0"
+                        aria-label={`${fmt(s.optionLabel, { id: option.id.toUpperCase() }, lang)}: ${option.text}`}
+                      />
+                      {body}
+                    </label>
+                  );
+                }
+                // In practice one tap answers: no second "check" step. A
+                // button, not a radio, so moving through the options with the
+                // arrow keys never answers by accident; Tab moves, Enter answers.
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    data-testid="answer-option"
+                    data-state={state}
+                    disabled={checked}
+                    onClick={() => answer(option.id)}
+                    className={`w-full text-left disabled:opacity-100 ${look}`}
+                    aria-label={`${fmt(s.optionLabel, { id: option.id.toUpperCase() }, lang)}: ${option.text}${
+                      state === "right"
+                        ? `. ${s.correctAnswer}`
+                        : state === "wrong"
+                          ? `. ${s.yourAnswer}`
+                          : ""
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line-strong text-caption font-semibold text-ink-2"
+                    >
+                      {option.id.toUpperCase()}
+                    </span>
+                    {body}
+                  </button>
                 );
               })}
             </div>
-            {hint ? (
-              <p id="answer-hint" role="alert" className="text-small font-semibold text-danger">
-                {s.chooseFirst}
-              </p>
-            ) : null}
           </fieldset>
         </form>
 
@@ -627,11 +702,9 @@ export function PracticeSession({
             </button>
           ) : (
             <>
+              <p className="text-small text-ink-3">{s.tapToAnswer}</p>
               <button type="button" onClick={skip} className="btn btn-secondary btn-sm">
                 {s.skip}
-              </button>
-              <button type="submit" form={answerFormId} className="btn btn-primary">
-                {s.check}
               </button>
             </>
           )}
@@ -660,7 +733,7 @@ export function PracticeSession({
           {fmt(s.submitConfirm, { n: questions.length - answeredCount }, lang)}
         </p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={submitMock} className="btn btn-primary">
+          <button type="button" onClick={() => submitMock()} className="btn btn-primary">
             {s.submitNow}
           </button>
           <button
@@ -685,6 +758,9 @@ function Results({
   labels,
   lang,
   timedOut,
+  history,
+  pool,
+  progress,
   onAgain,
 }: {
   questions: SessionQuestion[];
@@ -695,6 +771,10 @@ function Results({
   labels: SessionLabels;
   lang: Lang;
   timedOut: boolean;
+  /** This syllabus's finished mock tests, newest first. */
+  history: ReturnType<typeof sortMocks>;
+  pool: SessionQuestion[];
+  progress: SyllabusProgress | null;
   onAgain: () => void;
 }) {
   const s = labels.session;
@@ -712,6 +792,25 @@ function Results({
     bySubject.set(q.subjectId, entry);
   });
   const wrong = questions.filter((q, i) => results[i] !== "correct");
+  const at = session.mockId ? history.findIndex((m) => m.id === session.mockId) : -1;
+  const thisMock = at >= 0 ? history[at] : undefined;
+  const lastMock = at >= 0 ? history[at + 1] : undefined;
+  const percent = (value: number) => Math.round(value * 100);
+  // What to do next, from the student's own record. The pool's topics are
+  // the ones this session could judge.
+  const questionTopic = Object.fromEntries(pool.map((q) => [q.id, q.topicId]));
+  const focus = progress
+    ? nextFocus(
+        progress,
+        questionTopic,
+        questions.map((q) => q.topicId),
+      )
+    : null;
+  const focusTitle = focus ? pool.find((q) => q.topicId === focus.topicId)?.topicTitle : null;
+  const lost = mode === "mock" && thisMock ? weakestSubject(thisMock.bySubject) : null;
+  const lostTitle = lost
+    ? questions.find((q) => q.subjectId === lost.subjectId)?.subjectTitle
+    : null;
 
   return (
     <div className="space-y-8">
@@ -738,6 +837,25 @@ function Results({
                 lang,
               )}
             </p>
+            {thisMock ? (
+              <p className="num text-small text-ink-2" data-testid="mock-compare">
+                {lastMock
+                  ? fmt(
+                      s.mockCompare,
+                      { now: percent(share(thisMock)), then: percent(share(lastMock)) },
+                      lang,
+                    )
+                  : s.mockFirst}{" "}
+                {fmt(
+                  s.mockTimeUsed,
+                  {
+                    m: Math.floor(thisMock.secondsUsed / 60),
+                    s: localDigits(String(thisMock.secondsUsed % 60).padStart(2, "0"), lang),
+                  },
+                  lang,
+                )}
+              </p>
+            ) : null}
             {questions.length < mock.questionCount ? (
               <p className="text-caption text-ink-2">
                 {fmt(
@@ -798,6 +916,52 @@ function Results({
               </li>
             ))}
           </ul>
+        </section>
+      ) : null}
+
+      {(focus && focusTitle) || (lost && lostTitle) ? (
+        <section
+          aria-labelledby="next-focus"
+          className="card space-y-3 p-5"
+          data-testid="next-focus"
+        >
+          <h2 id="next-focus" className="text-title">
+            {s.nextTitle}
+          </h2>
+          {lost && lostTitle ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="num text-small text-ink-2">
+                {fmt(
+                  s.mockWeakest,
+                  { subject: lostTitle, right: lost.right, total: lost.total },
+                  lang,
+                )}
+              </p>
+              <Link
+                href={`${base}/practice/session?mode=subject&subject=${encodeURIComponent(lost.subjectId)}`}
+                className="btn btn-secondary btn-sm"
+              >
+                {s.practiseSubject}
+              </Link>
+            </div>
+          ) : null}
+          {focus && focusTitle ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="num text-small text-ink-2">
+                {fmt(
+                  s.nextFocus,
+                  { topic: focusTitle, right: focus.correct, total: focus.attempts },
+                  lang,
+                )}
+              </p>
+              <Link
+                href={`${base}/practice/session?mode=topic&topic=${encodeURIComponent(focus.topicId)}`}
+                className="btn btn-secondary btn-sm"
+              >
+                {s.practiseTopic}
+              </Link>
+            </div>
+          ) : null}
         </section>
       ) : null}
 

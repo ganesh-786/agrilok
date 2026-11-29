@@ -60,6 +60,9 @@ def _fixture_cases(excerpts: dict[str, str]) -> list[dict[str, Any]]:
         "Crop cutting data is secondary data.",
         "The syllabus covers crop cutting and its importance.",
         "Item 6.12 covers crop cutting.",
+        "Item 6.10 covers crop cutting and its importance.",
+        "Item 6.9 covers primary data and secondary data.",
+        "Under 6.9, crop cutting data is secondary data.",
     ]
     cases = []
     for quote in quotes:
@@ -91,6 +94,38 @@ def _fixture_cases(excerpts: dict[str, str]) -> list[dict[str, Any]]:
                     "claims": [{"claim": claim, "source_id": "KOSHI-01-000", "quote": quote}],
                     "chunks": {"KOSHI-01-000": excerpts["KOSHI-01-000"]},
                     "question": "What are the full marks of Level 7?",
+                    "meta": {},
+                }
+            )
+    # Names given to numbered provisions (U-04), the source's own and not.
+    label_cases = [
+        (
+            "REF-04-186",
+            "(१०) उपधारा (१) बमोजजम सङ्कटकालीन अिस्थाको घोर्णा िा आद े श जारी गदाव त्यस्िो "
+            "घोर्णा िा आद े श बिाल रि े सम्मका लामग भाग–३ मा व्यिस्था भएका मौमलक िक मनलम्बन "
+            "गनव सवकन े छ । िर धारा १६, धारा १७ को उपधारा (२) को खण्ड (ग) र (घ), धारा १८,",
+            [
+                "Article 16 (Right to live with dignity) is excluded from this suspension.",
+                "Article 16 is excluded from this suspension.",
+                "Article 17 (2) (c) and (d) are also excluded.",
+            ],
+        ),
+        (
+            "KOSHI-01-000",
+            "१. प्रथम चरण (First Phase): नलखखत परीक्षा (Written Examination)",
+            [
+                "Stage 1 (First Phase) is the written examination.",
+                "Stage 1 (Group Test) is the written examination.",
+            ],
+        ),
+    ]
+    for chunk_id, quote, label_claims in label_cases:
+        for claim in label_claims:
+            cases.append(
+                {
+                    "claims": [{"claim": claim, "source_id": chunk_id, "quote": quote}],
+                    "chunks": {chunk_id: excerpts[chunk_id]},
+                    "question": "Which right is suspended? (c) Right to live with dignity",
                     "meta": {},
                 }
             )

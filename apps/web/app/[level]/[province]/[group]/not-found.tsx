@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDictionary } from "@/lib/preferences";
 
 // A topic, question or notice id that does not exist in this exam. The shell
-// stays, so the five destinations are still one tap away.
+// stays, so the four destinations are still one tap away.
 export default async function StudyNotFound() {
   const { t } = await getDictionary();
   return (

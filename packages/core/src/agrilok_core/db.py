@@ -9,8 +9,10 @@ from __future__ import annotations
 import asyncio
 import math
 import sys
+import time
 from collections.abc import Callable, Coroutine, Sequence
 from typing import Any
+from weakref import WeakKeyDictionary
 
 from psycopg import AsyncConnection, Pipeline
 from psycopg.abc import Params
@@ -51,6 +53,32 @@ async def fetch_together(conn: Conn, statements: Sequence[Statement]) -> list[li
     return [list(await cur.fetchall()) if cur.description is not None else [] for cur in cursors]
 
 
+# A connection unused for longer than this is checked before it is handed out.
+IDLE_CHECK_SECONDS = 5.0
+
+# When each pooled connection was opened or last given back. Wall-clock time: a monotonic
+# clock can stand still while a machine is suspended, which is the case that matters.
+_alive_at: WeakKeyDictionary[AsyncConnection[Any], float] = WeakKeyDictionary()
+
+
+async def _note_alive(conn: AsyncConnection[Any]) -> None:
+    _alive_at[conn] = time.time()
+
+
+async def _check_if_idle(conn: AsyncConnection[Any]) -> None:
+    """Refuse a connection that died while nobody was using it.
+
+    A host that freezes an idle container lets its connections die, and the
+    pool handed out the dead one: the first request after each freeze was a
+    500, 5 of 5 times (measured 2026-11-29). Checking on every use would add a
+    round trip to each of a question's database waits (12 where 7 is the
+    ceiling), so only one that has sat idle is checked.
+    """
+    alive = _alive_at.get(conn)
+    if alive is None or not 0 <= time.time() - alive <= IDLE_CHECK_SECONDS:
+        await AsyncConnectionPool.check_connection(conn)
+
+
 async def open_pool(settings: Settings, *, max_size: int | None = None) -> Pool:
     pool: Pool = AsyncConnectionPool(
         conninfo=settings.database_url,
@@ -58,6 +86,10 @@ async def open_pool(settings: Settings, *, max_size: int | None = None) -> Pool:
         min_size=1,
         max_size=max_size or settings.database_pool_size,
         open=False,
+        check=_check_if_idle,
+        # A connection just opened is as good as one just given back.
+        configure=_note_alive,
+        reset=_note_alive,
         kwargs={"autocommit": True, "row_factory": dict_row},
     )
     await pool.open(wait=True, timeout=30)

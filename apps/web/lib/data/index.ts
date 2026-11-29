@@ -23,6 +23,9 @@ import type {
   Syllabus,
   Topic,
 } from "@/lib/contracts";
+import { ApiUnavailableError, api } from "@/lib/api";
+import { parseBoards, type OfficialBoard } from "@/lib/board";
+import { generatedBySyllabus } from "@/lib/data/bank";
 import { answerFromLibrary } from "@/lib/data/demo/ask";
 import {
   demoNotices,
@@ -111,7 +114,9 @@ export function notesFor(syllabus: Syllabus): Map<string, StudyNote> {
 }
 
 export function questionsFor(syllabus: Syllabus): Question[] {
-  return questionsBySyllabus[syllabus.id] ?? [];
+  // Hand-written questions first, then those drafted from admitted sources
+  // (ADR-0018). Both are pending review until a person checks them.
+  return [...(questionsBySyllabus[syllabus.id] ?? []), ...(generatedBySyllabus[syllabus.id] ?? [])];
 }
 
 /** Questions resolved for a session: titles and a ready citation. */
@@ -151,6 +156,20 @@ export function noticesFor(ctx: ExamContext, today = nepalToday()): NoticeView[]
 
 export function noticeFor(ctx: ExamContext, id: string, today = nepalToday()): NoticeView | null {
   return noticesFor(ctx, today).find((view) => view.notice.id === id) ?? null;
+}
+
+/**
+ * The student's commission board, read by the crawler and served by the API.
+ * Null when no board is read for this commission or the API cannot be reached:
+ * the page then says so and links to the commission's own site.
+ */
+export async function officialBoardFor(ctx: ExamContext): Promise<OfficialBoard | null> {
+  try {
+    return parseBoards(await api.notices(ctx.level, ctx.province), ctx.level, ctx.province);
+  } catch (error) {
+    if (error instanceof ApiUnavailableError) return null;
+    throw error;
+  }
 }
 
 // --- Ask ------------------------------------------------------------------------------------------

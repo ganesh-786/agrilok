@@ -6,20 +6,26 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 
-from agrilok_api import library
+from agrilok_api import library, students
+from agrilok_api.accounts import TokenVerifier
+from agrilok_api.body_limit import BodyLimit
 from agrilok_api.observability import (
     configure_logging,
     init_sentry,
     request_log,
     security_headers,
 )
-from agrilok_api.routes import router
+from agrilok_api.routes import router, to_response
+from agrilok_api.tools.host import ToolHost
+from agrilok_api.tools.server import build_server
+from agrilok_api.tools.web_search import WebSearch
 from agrilok_core.gemini import GeminiError
 from agrilok_core.runtime import Runtime, open_runtime
 from agrilok_core.settings import Settings, get_settings
@@ -48,7 +54,19 @@ async def _check_models(runtime: Runtime) -> bool:
     return not exists
 
 
-def create_app(settings: Settings | None = None, *, runtime: Runtime | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    runtime: Runtime | None = None,
+    web_http: httpx.AsyncClient | None = None,
+    accounts_http: httpx.AsyncClient | None = None,
+) -> FastAPI:
+    """Build the application.
+
+    `runtime`, `web_http` and `accounts_http` are for tests: a runtime with a
+    scripted model, and the HTTP clients the web search and the account token
+    check (Supabase's signing keys) talk through.
+    """
     settings = settings or get_settings()
     configure_logging(settings)
     init_sentry(settings)
@@ -60,9 +78,32 @@ def create_app(settings: Settings | None = None, *, runtime: Runtime | None = No
         async with rt.pool.connection() as conn:
             app.state.codes = await library.reference_codes(conn)
         app.state.model_missing = await _check_models(rt) if runtime is None else False
+        # Every tool sits behind one MCP server in this process, and the routes
+        # reach them through `tools` (ADR-0014).
+        web = WebSearch(rt.pool, settings, http=web_http)
+        if not web.enabled:
+            log.warning("TAVILY_API_KEY is not set and the fallback is off; no web search")
+        elif "tavily" not in web.providers:
+            log.warning(
+                "TAVILY_API_KEY is not set; only Wikipedia is searched, for pages a question names"
+            )
+        tools = ToolHost(
+            build_server(runtime=rt, web=web, render=to_response, codes=app.state.codes),
+            web_timeout_seconds=settings.web_search_timeout_seconds,
+        )
+        accounts = TokenVerifier(settings, http=accounts_http)
+        if not accounts.configured:
+            log.warning("SUPABASE_URL is not set; progress stays on each device")
         try:
+            await tools.start()
+            app.state.web = web
+            app.state.tools = tools
+            app.state.accounts = accounts
             yield
         finally:
+            await tools.close()
+            await web.close()
+            await accounts.close()
             if runtime is None:
                 await rt.close()
 
@@ -75,8 +116,14 @@ def create_app(settings: Settings | None = None, *, runtime: Runtime | None = No
         ),
         lifespan=lifespan,
         docs_url="/docs" if settings.app_env != "production" else None,
+        # The schema maps every route; in production it was public while /docs
+        # was not (probe of 2026-11-28).
+        openapi_url="/openapi.json" if settings.app_env != "production" else None,
         redoc_url=None,
     )
+    # Innermost, so it runs just before routing: nothing outside it reads the
+    # body, and its refusals still get the log line, security headers and CORS.
+    app.add_middleware(BodyLimit, max_bytes=settings.max_request_bytes)
     app.middleware("http")(security_headers)
     app.middleware("http")(request_log)
     app.add_middleware(GZipMiddleware, minimum_size=800)
@@ -113,6 +160,7 @@ def create_app(settings: Settings | None = None, *, runtime: Runtime | None = No
         )
 
     app.include_router(router)
+    app.include_router(students.router)
     return app
 
 

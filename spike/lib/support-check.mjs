@@ -36,12 +36,16 @@
 const DEVANAGARI_DIGITS = "०१२३४५६७८९";
 const DROP_MARKS = /[ऀ-ःऺ-ॏ॑-ॗॢॣ‌‍]/g;
 
+// The whole string is split, not only its last line: `a + b + c.split(" ")`
+// split just the last piece and made a Set of single characters, so no
+// stopword of four or more letters was ever dropped here, unlike in Python.
+// Found by the U-04 parity case (2026-11-28), whose name contains "with".
 const EN_STOPWORDS = new Set(
   (
     "the a an of and or to in on for from by with as at is are was were be been this that these those it its " +
     "which what who whom whose how why when where according source sources provided material states stated " +
-    "under section article nepal nepali constitution also such any all not no".split(" ")
-  ),
+    "under section article nepal nepali constitution also such any all not no"
+  ).split(" "),
 );
 // Common Nepali function words, compared on their skeletons.
 const NE_STOPWORDS = new Set(
@@ -88,6 +92,33 @@ function compact(text) {
 
 function numbersIn(text) {
   return new Set((toAsciiDigits(String(text)).match(/\d+(?:\.\d+)?/g) || []).map((n) => n.replace(/^0+(?=\d)/, "")));
+}
+
+// A section number or a decimal, whole: "5.1", "3.1.1".
+const DOTTED = /(?<![0-9.])[0-9]+(?:\.[0-9]+)+(?!\.?[0-9])/g;
+
+function dottedIn(text) {
+  return [...new Set(toAsciiDigits(String(text)).match(DOTTED) || [])];
+}
+
+// The source writes this number, or a deeper one under it ("3.1" over "3.1.1").
+function dottedSupported(number, sources) {
+  return sources.some((s) => s === number || s.startsWith(number + "."));
+}
+
+// The dotted numbers the source itself writes inside the quoted passage. Read
+// from the chunk as extracted: the matching form turns "5.1" into "5 1". Each
+// one is placed by the length of the matching form before it; one outside the
+// passage does not count.
+function dottedInPassage(chunk, at, passage) {
+  const raw = toAsciiDigits(chunk);
+  const out = [];
+  for (const m of raw.matchAll(DOTTED)) {
+    const start = compact(raw.slice(0, m.index)).length;
+    const end = compact(raw.slice(0, m.index + m[0].length)).length;
+    if (at - 1 <= start && end <= at + passage.length) out.push(m[0]);
+  }
+  return out;
 }
 
 function keyTerms(text) {
@@ -223,6 +254,44 @@ function glossedPresent(t, text, glosses) {
 // How far above the quoted passage a heading number may sit (characters of
 // normalised text).
 const HEADING_WINDOW = 600;
+
+// A name the claim gives a numbered provision, in brackets right after its
+// number: "Article 16 (Right to live with dignity)", "6.10 (Crop Cutting)",
+// "धारा १६ (...)" once its digits are converted. Read on the raw claim, since
+// normalising drops the brackets. No digits inside the label, so "(2)" and
+// "(10 marks)" are not taken for names.
+const LABELLED_NUMBER = /(?<![0-9.])([0-9]+(?:\.[0-9]+)*)\s*\(([^()0-9]{3,})\)/g;
+
+// Why a name the claim gives a numbered provision is not the source's, or
+// null. Every key word of the name must be in the quoted passage or the
+// headings it sits under (with the source's title and groups), directly or
+// through the chunk's own English gloss. Not the 600 characters above the
+// passage that the number rule allows: that is a stretch of other items, and
+// on KOSHI-01-000 it holds the gloss of "Group Test", so a wrong name would
+// pass. Strict on purpose: a correct translation of a Nepali heading the
+// source does not gloss is withheld too, which is the safe failure. A name
+// given without brackets is not seen.
+function unsupportedLabel(claim, passage, contextNorm, glosses) {
+  for (const m of toAsciiDigits(String(claim)).matchAll(LABELLED_NUMBER)) {
+    const number = m[1];
+    const label = m[2].trim();
+    const absent = keyTerms(label)
+      .filter(
+        (t) =>
+          !(
+            termPresent(t, passage) ||
+            termPresent(t, contextNorm) ||
+            glossedPresent(t, passage, glosses) ||
+            glossedPresent(t, contextNorm, glosses)
+          ),
+      )
+      .map((t) => t.term);
+    if (absent.length) {
+      return `the claim names ${number} "${label}", and the quoted passage does not: ${absent.join(", ")}`;
+    }
+  }
+  return null;
+}
 
 // --- Numbered items -----------------------------------------------------
 // Syllabi and Acts are lists of numbered items: 6.9, 6.10 / (१), (२) / क), ख).
@@ -379,7 +448,18 @@ export function checkSupport(claims, chunkTextById, thresholds = THRESHOLDS, que
     const at = chunkNorm.indexOf(passage);
     const heading = at > 0 ? chunkNorm.slice(Math.max(0, at - HEADING_WINDOW), at) : "";
     const allowed = new Set([...numbersIn(passage), ...numbersIn(heading), ...questionNumbers]);
-    const missingNumbers = [...numbersIn(c.claim)].filter((n) => !allowed.has(n));
+    const decodedQuote = String(c.quote)
+      .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+      .replace(/\\x[0-9a-fA-F]{2}/g, "");
+    const parents = parentHeading(decodedQuote, chunk);
+    // Dotted numbers are judged whole, against the passage and the headings it
+    // sits under, not the window above: "item 6.9" over a quote of 6.10 fails.
+    const dottedAllowed = [...dottedInPassage(chunk, at, passage), ...dottedIn(parents), ...dottedIn(question)];
+    const plain = toAsciiDigits(String(c.claim)).replace(DOTTED, " ");
+    const missingNumbers = [
+      ...dottedIn(c.claim).filter((n) => !dottedSupported(n, dottedAllowed)),
+      ...[...numbersIn(plain)].filter((n) => !allowed.has(n)),
+    ];
     if (missingNumbers.length) {
       return { ...c, ok: false, quoteMatch: +match.score.toFixed(2), reason: `numbers not in the quoted passage: ${missingNumbers.join(", ")}` };
     }
@@ -393,10 +473,19 @@ export function checkSupport(claims, chunkTextById, thresholds = THRESHOLDS, que
     // context for the share rule below ("agriculture officer syllabus",
     // SMOKE-01), but never for the neighbouring-item rule: PP-01's question
     // itself says "crop cutting", and exempting it there lets PP-01 through.
-    const decodedQuote = String(c.quote)
-      .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
-      .replace(/\\x[0-9a-fA-F]{2}/g, "");
-    const contextNorm = compact(`${metaById.get(c.source_id) || ""} ${parentHeading(decodedQuote, chunk)}`);
+    const contextNorm = compact(`${metaById.get(c.source_id) || ""} ${parents}`);
+    const glosses = glossesIn(chunk);
+
+    // A name given to a numbered provision must be the source's own. The rule
+    // below lets a claim through on its quote and numbers alone when none of
+    // its words occur in the chunk, which is what an English claim over a
+    // Nepali passage looks like. U-04 got through that way: it quoted the
+    // clause listing "धारा १६" and called it "Article 16 (Right to live with
+    // dignity)", a name the chunk never gives. The name came from the
+    // question's own options, so the question is not context here.
+    const unnamed = unsupportedLabel(c.claim, passage, contextNorm, glosses);
+    if (unnamed) return { ...c, ok: false, quoteMatch: +match.score.toFixed(2), reason: unnamed };
+
     const checkable = keyTerms(c.claim).filter((t) => termPresent(t, chunkNorm) && !termPresent(t, contextNorm));
     if (checkable.length === 0) {
       return {
@@ -425,7 +514,6 @@ export function checkSupport(claims, chunkTextById, thresholds = THRESHOLDS, que
       items.every((it) => checkable.some((t) => termPresent(t, compact(it))));
     const siblings = hasSiblings && !enumeration;
     const candidates = siblings ? segments.map((s) => compact(s)) : [passage];
-    const glosses = glossesIn(chunk);
     let best = null;
     for (const cand of candidates) {
       const stitched = [];

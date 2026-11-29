@@ -3,7 +3,7 @@
 // every rule here is tested (lib/study.test.ts).
 
 import type { OptionId, Paper, Syllabus } from "@/lib/contracts";
-import { addDays } from "@/lib/dates";
+import { addDays, nepalToday } from "@/lib/dates";
 
 // --- Progress, as stored on the device (lib/client/progress.ts) --------------------
 
@@ -25,7 +25,120 @@ export type SyllabusProgress = {
   studied: Record<string, string>;
   lastTopicId: string | null;
   saved: string[];
+  /** When `saved` last changed here, so another device's older list cannot undo it. */
+  savedAt?: string | null;
+  /** Finished mock tests, newest first. Kept on this device; copied when kept (ADR-0017). */
+  mocks?: MockRecord[];
+  /** Nepal days with at least one answer, oldest first, for the streak. */
+  days?: string[];
 };
+
+// --- Mock test history -----------------------------------------------------------------
+
+/** One finished mock test: what was taken, how long it took, and what it scored. */
+export type MockRecord = {
+  id: string;
+  startedAt: string;
+  submittedAt: string;
+  minutesAllowed: number;
+  secondsUsed: number;
+  questionCount: number;
+  /** Questions the real paper has; more than questionCount when the mock was scaled down. */
+  realQuestionCount: number;
+  correct: number;
+  wrong: number;
+  skipped: number;
+  net: number;
+  outOf: number;
+  timedOut: boolean;
+  bySubject: { subjectId: string; right: number; total: number }[];
+  /** True once the account copy has it. Absent for a student who keeps nothing. */
+  synced?: boolean;
+};
+
+/** Mock tests kept per syllabus. The account keeps the same 50 newest. */
+export const MOCK_HISTORY_LIMIT = 50;
+
+export function mockRecord(input: {
+  id: string;
+  startedAt: number;
+  submittedAt: number;
+  minutesAllowed: number;
+  realQuestionCount: number;
+  results: { subjectId: string; outcome: "correct" | "wrong" | "skipped" }[];
+  marksPerQuestion: number;
+  negativePercent: number;
+  timedOut: boolean;
+}): MockRecord {
+  const score = scoreAnswers(
+    input.results.map((r) => r.outcome),
+    input.marksPerQuestion,
+    input.negativePercent,
+  );
+  const bySubject = new Map<string, { subjectId: string; right: number; total: number }>();
+  for (const { subjectId, outcome } of input.results) {
+    const entry = bySubject.get(subjectId) ?? { subjectId, right: 0, total: 0 };
+    entry.total += 1;
+    if (outcome === "correct") entry.right += 1;
+    bySubject.set(subjectId, entry);
+  }
+  // A clock that ran past the end (a closed tab, a sleeping phone) counts as
+  // the time allowed, not as the hours the phone was asleep.
+  const allowed = input.minutesAllowed * 60;
+  const elapsed = Math.max(0, Math.round((input.submittedAt - input.startedAt) / 1000));
+  return {
+    id: input.id,
+    startedAt: new Date(input.startedAt).toISOString(),
+    submittedAt: new Date(Math.max(input.submittedAt, input.startedAt)).toISOString(),
+    minutesAllowed: input.minutesAllowed,
+    secondsUsed: Math.min(elapsed, allowed),
+    questionCount: input.results.length,
+    realQuestionCount: Math.max(input.realQuestionCount, input.results.length),
+    correct: score.correct,
+    wrong: score.wrong,
+    skipped: score.skipped,
+    net: score.net,
+    outOf: score.outOf,
+    timedOut: input.timedOut,
+    bySubject: [...bySubject.values()],
+  };
+}
+
+export function addMock(progress: SyllabusProgress, record: MockRecord): SyllabusProgress {
+  const others = (progress.mocks ?? []).filter((m) => m.id !== record.id);
+  return { ...progress, mocks: sortMocks([record, ...others]).slice(0, MOCK_HISTORY_LIMIT) };
+}
+
+export function sortMocks(mocks: readonly MockRecord[]): MockRecord[] {
+  return [...mocks].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+}
+
+export type MockTrend = {
+  latest: MockRecord;
+  /** The attempt before the latest one, for "up 2 marks since last time". */
+  previous: MockRecord | null;
+  /** Best share of the marks, so mocks of different lengths compare fairly. */
+  bestShare: number;
+  attempts: number;
+};
+
+/** How mock tests are going, or null before the first one. Newest first in, as stored. */
+export function mockTrend(mocks: readonly MockRecord[]): MockTrend | null {
+  const sorted = sortMocks(mocks);
+  const latest = sorted[0];
+  if (!latest) return null;
+  return {
+    latest,
+    previous: sorted[1] ?? null,
+    bestShare: Math.max(...sorted.map((m) => share(m))),
+    attempts: sorted.length,
+  };
+}
+
+/** Net marks as a share of the marks available, between -1 and 1. */
+export function share(record: Pick<MockRecord, "net" | "outOf">): number {
+  return record.outOf > 0 ? record.net / record.outOf : 0;
+}
 
 export const EMPTY_PROGRESS: SyllabusProgress = {
   answers: {},
@@ -376,4 +489,117 @@ export function weakTopics(
   return [...stats.values()]
     .filter((s) => s.attempts >= minAttempts && s.correct / s.attempts < threshold)
     .sort((a, b) => a.correct / a.attempts - b.correct / b.attempts);
+}
+
+// --- Encouragement, from the student's own answers -------------------------------------
+//
+// Every number below is counted from this device's record; nothing is
+// estimated or compared with other students.
+
+/** The daily target the Home card counts towards: two short sessions. */
+export const DAILY_GOAL = 20;
+
+/** Practice days kept, enough for a streak and a month's view. */
+export const DAYS_KEPT = 120;
+
+/** Add today to the days practised: unique, oldest first, the newest DAYS_KEPT. */
+export function withDay(days: readonly string[] | undefined, today: string): string[] {
+  const all = new Set(days ?? []);
+  all.add(today);
+  return [...all].sort().slice(-DAYS_KEPT);
+}
+
+/** Days in a row with practice, ending today, or yesterday when today has none yet. */
+export function streak(days: readonly string[] | undefined, today: string): number {
+  const practised = new Set(days ?? []);
+  let day = practised.has(today) ? today : addDays(today, -1);
+  let count = 0;
+  while (practised.has(day)) {
+    count += 1;
+    day = addDays(day, -1);
+  }
+  return count;
+}
+
+/** Questions answered today (each counted once, however often it was tried). */
+export function answeredToday(progress: SyllabusProgress, today: string): number {
+  return Object.values(progress.answers).filter((r) => nepalToday(new Date(r.lastAt)) === today)
+    .length;
+}
+
+export type MasteryState = "not_started" | "practising" | "strong";
+
+/** Questions a topic must have answered before it can count as strong. */
+export const STRONG_MIN_ANSWERED = 5;
+export const STRONG_SHARE = 0.8;
+
+/**
+ * A topic is strong when at least five of its questions (or all of them, if
+ * it has fewer) were answered and at least 80% of those were right the last
+ * time. One lucky answer never makes a topic strong.
+ */
+export function topicMastery(
+  progress: SyllabusProgress,
+  questionTopic: Record<string, string>,
+): Map<string, MasteryState> {
+  const available = new Map<string, number>();
+  for (const topicId of Object.values(questionTopic)) {
+    available.set(topicId, (available.get(topicId) ?? 0) + 1);
+  }
+  const answered = new Map<string, { n: number; right: number }>();
+  for (const [questionId, record] of Object.entries(progress.answers)) {
+    const topicId = questionTopic[questionId];
+    if (!topicId) continue;
+    const entry = answered.get(topicId) ?? { n: 0, right: 0 };
+    entry.n += 1;
+    if (record.lastCorrect) entry.right += 1;
+    answered.set(topicId, entry);
+  }
+  const states = new Map<string, MasteryState>();
+  for (const [topicId, total] of available) {
+    const entry = answered.get(topicId);
+    const needed = Math.min(STRONG_MIN_ANSWERED, total);
+    states.set(
+      topicId,
+      !entry
+        ? "not_started"
+        : entry.n >= needed && entry.right / entry.n >= STRONG_SHARE
+          ? "strong"
+          : "practising",
+    );
+  }
+  return states;
+}
+
+export function masteryCounts(states: Map<string, MasteryState>): Record<MasteryState, number> {
+  const counts: Record<MasteryState, number> = { not_started: 0, practising: 0, strong: 0 };
+  for (const state of states.values()) counts[state] += 1;
+  return counts;
+}
+
+/**
+ * What to practise next, after a session: the weakest topic the student has
+ * answered enough of to judge (weakTopics' rule: three answers, under 60%),
+ * preferring one met in this session. Null when nothing is weak yet.
+ */
+export function nextFocus(
+  progress: SyllabusProgress,
+  questionTopic: Record<string, string>,
+  sessionTopics: readonly string[] = [],
+): TopicStat | null {
+  const weak = weakTopics(topicStats(progress, questionTopic));
+  const inSession = new Set(sessionTopics);
+  return weak.find((stat) => inSession.has(stat.topicId)) ?? weak[0] ?? null;
+}
+
+/** The subject that lost the most marks in a mock test, by share of its questions. */
+export function weakestSubject(
+  bySubject: readonly { subjectId: string; right: number; total: number }[],
+): { subjectId: string; right: number; total: number } | null {
+  const candidates = bySubject.filter((s) => s.total > 0 && s.right < s.total);
+  if (!candidates.length) return null;
+  return (
+    [...candidates].sort((a, b) => a.right / a.total - b.right / b.total || b.total - a.total)[0] ??
+    null
+  );
 }

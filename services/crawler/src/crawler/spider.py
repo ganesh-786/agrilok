@@ -17,6 +17,7 @@ import scrapy
 from scrapy.http import Response
 
 from crawler.archive import RawArchive
+from crawler.notices import ListedNotice, next_page_urls, parse_listing
 from crawler.whitelist import Source
 
 DOCUMENT_SUFFIXES = (".pdf",)
@@ -93,3 +94,37 @@ class WhitelistedSpider(scrapy.Spider):
         )
         self.results.append({"kind": "fetched", **entry.__dict__})
         return iter(())
+
+
+class NoticeBoardSpider(scrapy.Spider):
+    """Reads a commission's notice listing, page 1 and then up to `notice_pages`.
+
+    Rows are parsed by crawler.notices; nothing else on the site is followed,
+    so a run costs the commission at most `notice_pages` requests.
+    """
+
+    name = "notice-board"
+
+    def __init__(self, source: Source, collected: list[ListedNotice], **kwargs: Any) -> None:
+        super().__init__(name=f"board-{source.id}", **kwargs)
+        if not source.notice_board:
+            raise ValueError(f"{source.id} has no notice board")
+        self.source = source
+        self.collected = collected
+        self.allowed_domains = [source.domain]
+        self.start_urls = [f"https://{source.domain}{source.notice_board}"]
+
+    def parse(self, response: Response, **_: Any) -> Iterator[scrapy.Request]:
+        self.collected.extend(
+            parse_listing(
+                response.text,
+                response.url,
+                source_id=self.source.id,
+                layout=self.source.notice_layout,
+            )
+        )
+        if "page=" in urlsplit(response.url).query:
+            return  # later pages are queued from page 1 only, so none is read twice
+        for url in next_page_urls(response.text, response.url, max_pages=self.source.notice_pages):
+            if self.source.permits(url):
+                yield scrapy.Request(url, callback=self.parse)

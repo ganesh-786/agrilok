@@ -51,6 +51,26 @@ Devanagari as the spike's extractor on the real corpus. PyMuPDF was not used:
 it is fast but **AGPL-3.0**, with real implications for private forks. The
 extraction interface keeps the library swappable. See [NOTICE](../../NOTICE).
 
+## Choosing what to add next
+
+A refusal is the designed result when the library does not hold an answer, and
+the cure is a better library. `agrilok-ingest gaps` lists the questions whose
+latest stored result is a refusal, most asked first, with the closest document
+the search reached. Use it to decide which official document to request next
+([data-governance.md](../../docs/data-governance.md)).
+
+- It records nothing. The pipeline already stores a refused question so that
+  it is not sent to the model twice, and this reads those rows.
+- "Asked" counts servings, not people. Nothing knows who asked.
+- By default it lists what a new document can fix: nothing close was found, or
+  text was found that does not say. `--stage support_check` lists answers that
+  were drafted and withheld, which is a fault to investigate, not a document
+  to add.
+- Level 4 and Level 7 are never merged. `--level` narrows to one.
+- A refusal older than the library's last change is marked. Ask it again
+  before adding a document for it: it may already be answered.
+- It prints question text, so it is for the maintainer's terminal only.
+
 ## Changing anything here
 
 Extraction and chunking changes alter the corpus and therefore every answer.
@@ -72,11 +92,18 @@ uv run agrilok-ingest embed --yes            # vectors for admitted chunks
 uv run agrilok-ingest tokens                 # real token counts against the embedding limit
 uv run agrilok-ingest pregenerate --file data/pregenerate/common-questions.yaml
 uv run agrilok-ingest answers list           # review pre-generated answers
+uv run agrilok-ingest answers recheck        # replay the current support check on cached answers
+uv run agrilok-ingest gaps                   # what the library could not answer
+uv run agrilok-ingest questions plan        # chunks and requests a question run would use
+uv run agrilok-ingest questions generate --topic <key>   # draft, check, keep (ADR-0018)
 ```
 
 `add --manifest F --id D --pdf P` brings in one new document. `review issue`
 drafts a review issue for a document, and `--create` opens it with `gh`.
-Both `embed` and `pregenerate` spend Gemini quota. `embed` only says what it
+`embed`, `pregenerate` and `questions generate` spend Gemini quota; `questions
+plan` shows the chunks and the most requests a run can make, with no model
+call, and a run stopped by the quota resumes where it stopped (ADR-0018).
+`embed` only says what it
 would do until it gets `--yes`; `pregenerate --dry-run` lists the questions
 without calling the model.
 
