@@ -11,7 +11,7 @@ dependencies = [
   # MIT. The Model Context Protocol SDK (ADR-0014). What it brings with it is
   # listed with licences in NOTICE. Held below 2: the server and the in-memory
   # client connection used here are the 1.x API.
-  "mcp>=1.30,<2",
+  "mcp>=1.30,<3",
   "uvicorn[standard]>=0.32",
   # MIT. Verifies the Supabase Auth token a signed-in student carries
   # (ADR-0017); `crypto` brings cryptography (Apache-2.0 or BSD) for the
