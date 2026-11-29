@@ -405,9 +405,9 @@ does not wait for the backend and exposes what the backend will need.
 - Every demo item carries a visible *Demo* label: study notes, questions,
   notices, Ask answers.
 - A band on every study screen saying it is a prototype with demo content is
-  built and switched off while the app runs only on its developers' machines
-  (owner, 2026-10-01). `AGRILOK_DEMO_BANNER=1` switches it on. It must be on,
-  or the demo content gone, before anyone outside the team can reach a build.
+  built. It stays off on localhost and the local network (owner, 2026-10-01)
+  and shows by itself to anyone on a public address (owner, 2026-11-25,
+  `lib/demo-banner.ts`). `AGRILOK_DEMO_BANNER=1` always shows it, `0` never.
 - Exam structure, marks, time, negative marking, approval dates and topic
   titles come from the official Lumbini syllabi, and cite them.
 - A demo item never claims a real passage. Its citation says it is a

@@ -292,9 +292,9 @@ At the owner's direction (2026-10-01), while the app runs only on its
 developers' machines:
 
 - The band that said the content is demo material. Every demo item keeps its
-  own "Demo" label, and review states are untouched. The band is one
-  environment variable away: `AGRILOK_DEMO_BANNER=1`. It must be on, or the
-  demo content gone, before anyone outside the team can reach a build.
+  own "Demo" label, and review states are untouched. Since 2026-11-25 the
+  band returns by itself for anyone on a public address and stays off only on
+  localhost and the local network (`lib/demo-banner.ts`).
 - The "Software and fonts" link in the footer. The page still exists and is
   linked from How it works; the licences themselves are in `NOTICE`.
 - The warning box for an exam that is not the saved one (now the bar's own

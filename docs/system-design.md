@@ -757,6 +757,10 @@ claim withholds the whole answer.**
 - **It is a line-for-line port** of the spike's JavaScript check.
   `test_support_check_parity.py` replays saved spike answers through both
   and requires identical verdicts, so a rule cannot be "tidied" unmeasured.
+- **A stricter check reaches the cache too.** A cached answer is served
+  again without being checked again, so after a change to the check,
+  `agrilok-ingest answers recheck` replays it on every cached answer (no
+  model call) and `--apply` retires those it now withholds.
 - **Withheld text is kept for reviewers.** `withheld_answer` and the
   per-claim results are stored and shown in `agrilok-ingest answers show`,
   never to a student.
@@ -852,7 +856,7 @@ the rate limit (429) use error codes.
 | `GEMINI_MAX_REQUESTS_PER_MINUTE` | 10 | `.env`, `settings.py` | our ceiling; the provider's is not recorded |
 | `GEMINI_MAX_EMBED_REQUESTS_PER_MINUTE` | unset: the same as generation | `.env`, `settings.py` | embeddings have their own window |
 | `PROMPT_VERSION` | `2026-09-24.1` | `prompt.py` | bump on any prompt change |
-| `SUPPORT_CHECK_VERSION` | `2026-09-27.1` | `support_check.py` | bump whenever a verdict can change |
+| `SUPPORT_CHECK_VERSION` | `2026-11-29.1` | `support_check.py` | bump whenever a verdict can change |
 
 Changing any retrieval, chunking, prompt or check value is a measured change:
 run the golden set before and after (docs/evaluation.md).
@@ -1256,9 +1260,10 @@ Files: [docs/privacy.md](privacy.md), [apps/web/proxy.ts](../apps/web/proxy.ts),
  it is reported as an interrupted start (exit status 130), not as a failure.
 ```
 
-**Target: two containers and a hosted database.** This is planned, not
-built. Choosing hosting is still an open roadmap item. The Dockerfiles exist
-and the evaluation runs already used a Supabase database.
+**Vercel is the chosen host** ([deployment](deployment.md)): both parts as
+Services in one project, not deployed yet. The container target below is the
+fallback. The API image was built and run on 2026-11-29, and the evaluation
+runs already used a Supabase database.
 
 ```
  Browser ──HTTPS──► web container (node server.js, :3000, non-root)

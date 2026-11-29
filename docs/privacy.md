@@ -84,8 +84,8 @@ typed and not yet sent is kept the same way.
 
 | Data | Why | Notes |
 |---|---|---|
-| Account identifier (if you create an account) | To save your progress | Only if you choose to create one |
-| Study progress - topics seen, questions attempted | Spaced repetition, so review works | Tied to your account, never sent to the model |
+| Anonymous account identifier (if you turn on "Keep my progress") | To keep a copy of your progress | A random id. The account has no name, phone number or email. Held in two cookies the page's scripts cannot read |
+| Study progress - answers, mistakes due for review, topics opened, saved questions, finished mock tests | Spaced repetition and mock test history | Kept in your browser. A copy is kept with the anonymous account only if you turn that on. Never sent to the model |
 | Error reports | To fix crashes | Scrubbed of identifying data |
 | Aggregate usage counts | To know whether we can stay within the free tier | Not tied to individuals |
 | Questions asked, with the answer given or the web pages found | So a repeated question is not sent to the model or the web search twice | Kept without any account, client or address. Do not write anything about yourself in a question |
@@ -102,7 +102,12 @@ details (there are no payments for core content), or your contacts.
 
 ## Your data, your call
 
-- Use the app without an account where possible.
+- Use the app without an account. Every feature works without one; "Keep my
+  progress" is off until you turn it on.
+- "Delete the kept copy" on the Practice page deletes everything the account
+  saved and signs the browser out at once. Your progress in the browser stays.
+  The account's random id and the time of deletion are kept, so that nothing
+  can be saved to it again.
 - Ask for your data, or for your account and its data to be deleted, at
   ganeshchaudhary4400@gmail.com. Deletion means deletion.
 - Reading study content does not require an account.
@@ -139,7 +144,7 @@ own search instead
 | Google (Gemini API) | Your study question and retrieved public source text - **no personal data** |
 | Tavily (web search) | The words of a new study question - **no personal data**, never a question that looks as if it contains a phone number or an email, and never one the search is stopped for |
 | Wikimedia Foundation (Wikipedia's search) | The subject words of a study question the library could not answer, and only when the web search above cannot run - **no personal data**, under the same two rules as Tavily |
-| Supabase | Account and progress data, if you create an account |
+| Supabase | The anonymous account, and the copy of your progress, only if you turn on "Keep my progress" |
 | Sentry | Error reports, scrubbed |
 | Hosting providers | Standard request logs |
 

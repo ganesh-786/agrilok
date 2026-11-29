@@ -27,6 +27,8 @@ constraint and an accident.
 | [0014](0014-tools-behind-mcp-and-government-web-results.md) | Put tools behind MCP, and show government web results when the library cannot answer | Proposed, decision 3 superseded by ADR-0015 |
 | [0015](0015-open-web-search-behind-a-guard-and-a-floating-ask-panel.md) | Search the open web behind a guard, and ask from a floating panel | Proposed |
 | [0016](0016-ask-wikipedia-when-the-web-search-cannot-run.md) | Ask Wikipedia's search when the web search cannot run | Proposed |
+| [0017](0017-keep-progress-with-an-optional-anonymous-account.md) | Keep progress with an optional anonymous account | Accepted |
+| [0018](0018-draft-practice-questions-only-from-admitted-sources.md) | Draft practice questions only from admitted sources | Accepted |
 
 ## Writing one
 
