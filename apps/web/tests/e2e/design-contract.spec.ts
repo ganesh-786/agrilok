@@ -161,8 +161,7 @@ test("report dialog keeps keyboard focus and honors reduced motion", async ({ pa
   await context.addCookies([{ name: "agrilok_lang", value: "en", url: origin }]);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${exam}/practice/session?mode=quick`);
-  await page.getByRole("radio").first().check();
-  await page.getByRole("button", { name: "Check answer", exact: true }).click();
+  await page.getByTestId("answer-option").first().click();
   const report = page.getByRole("button", { name: "Report a problem", exact: true });
   await report.click();
   const dialog = page.getByRole("dialog");

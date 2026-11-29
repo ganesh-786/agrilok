@@ -59,6 +59,8 @@ async function onTop(locator: Locator) {
 test("the Ask button is on every study page, in the corner, clear of the navigation", async ({
   page,
 }) => {
+  // Eight pages, each waited on until the network is quiet.
+  test.slow();
   for (const path of [
     l4,
     `${l4}/syllabus`,
@@ -448,4 +450,56 @@ test.describe("with JavaScript switched off", () => {
     await expect(page.getByTestId("library-answer")).toBeVisible();
     await expect(page.getByText("From the library", { exact: true })).toBeVisible();
   });
+});
+
+// Reported 2026-11-28: after a few answers the close button was gone until the
+// conversation was cleared. Screen-reader-only labels inside the replies are
+// absolutely positioned; they escaped the conversation's scroller, made the
+// panel itself scrollable, and anything that brought one into view (a tap on a
+// link in an answer, a screen reader) scrolled the header off the top.
+test("the close button stays in view however long the conversation gets", async ({ page }) => {
+  await page.goto(l4);
+  await openPanel(page);
+  for (const question of [QUESTIONS.library, QUESTIONS.web, QUESTIONS.none, QUESTIONS.library]) {
+    await askInPanel(page, question);
+    await expect(panel(page).getByTestId("ask-reply").last()).toBeVisible();
+  }
+  const close = panel(page).getByTestId("ask-close");
+  await page.evaluate(() => {
+    const deep = document.querySelectorAll<HTMLElement>(
+      "[data-testid=ask-log-scroller] .sr-only, [data-testid=ask-log-scroller] a",
+    );
+    for (const element of deep) element.scrollIntoView();
+    deep[0]?.focus();
+  });
+  const measured = await panel(page).evaluate((dialog) => ({
+    scrolled: dialog.scrollTop,
+    overflow: dialog.scrollHeight - dialog.clientHeight,
+  }));
+  expect(measured.scrolled, "the panel itself scrolled").toBe(0);
+  expect(measured.overflow, "the panel holds more than it shows").toBeLessThanOrEqual(1);
+  expect(await onTop(close)).toBe(true);
+  await close.click();
+  await expect(panel(page)).toBeHidden();
+});
+
+test("a deployed site says to try again when the service is down, and keeps the question", async ({
+  page,
+}) => {
+  test.skip(process.env.E2E_DEMO_ANSWERS !== "0", "Run with E2E_DEMO_ANSWERS=0.");
+  await page.goto(`${l4}/practice`);
+  await openPanel(page);
+  // The stand-in does not know this one and answers 503.
+  const question = "What is the capital of France?";
+  const field = panel(page).getByRole("textbox");
+  await field.fill(question);
+  await panel(page).getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(panel(page).getByTestId("ask-error")).toContainText("try again in a minute");
+  await expect(field).toHaveValue(question);
+  await expect(panel(page).getByTestId("ask-turn")).toHaveCount(0);
+  // A prototype switch left in a cookie cannot bring the demo notes back.
+  await page.context().addCookies([{ name: "agrilok_sim", value: "ai", url: origin }]);
+  await panel(page).getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(panel(page).getByTestId("ask-error")).toContainText("try again in a minute");
+  await expect(panel(page).getByTestId("demo-paused")).toHaveCount(0);
 });

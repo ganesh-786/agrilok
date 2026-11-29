@@ -1,0 +1,2645 @@
+{
+ "about": "Practice questions drafted by a model from admitted source text and checked by services/ingestion/src/ingestion/questions.py (ADR-0018). Every one is AI-assisted and pending review; the app shows it so.",
+ "questions": [
+  {
+   "id": "gen-gk-1.6-087f76f050",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ४० को उपधारा (१) अनुसार, राज्यका सबै निकायमा दलितलाई कुन सिद्धान्तको आधारमा सहभागी हुने हक हुनेछ?",
+    "en": "According to Article 40, Clause (1) of the Constitution of Nepal, on the basis of which principle shall Dalits have the right to participate in all bodies of the State?"
+   },
+   "correct": {
+    "ne": "समानुपातिक समावेशी सिद्धान्त",
+    "en": "Principle of proportional inclusion"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "खुला प्रतिस्पर्धाको सिद्धान्त मात्र",
+      "en": "Principle of open competition only"
+     },
+     "why": {
+      "ne": "धारा ४० (१) मा दलितलाई समानुपातिक समावेशी सिद्धान्तको आधारमा सहभागी हुने हक हुने उल्लेख छ।",
+      "en": "Article 40 (1) states that Dalits shall have the right to participate on the basis of the principle of proportional inclusion."
+     }
+    },
+    {
+     "text": {
+      "ne": "ज्येष्ठताको सिद्धान्त",
+      "en": "Principle of seniority"
+     },
+     "why": {
+      "ne": "धारा ४० (१) ले समानुपातिक समावेशी सिद्धान्तको आधार तोकेको छ।",
+      "en": "Article 40 (1) specifies the principle of proportional inclusion."
+     }
+    },
+    {
+     "text": {
+      "ne": "भौगोलिक क्षेत्रको सिद्धान्त",
+      "en": "Principle of geographical region"
+     },
+     "why": {
+      "ne": "धारा ४० (१) अनुसार समानुपातिक समावेशी सिद्धान्तका आधारमा सहभागी हुने हक हुन्छ।",
+      "en": "According to Article 40 (1), there is a right to participate based on the principle of proportional inclusion."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ४० को उपधारा (१) अनुसार राज्यका सबै निकायमा दलितलाई समानुपातिक समावेशी सिद्धान्तको आधारमा सहभागी हुने हक हुनेछ। त्यसैले सही उत्तर समानुपातिक समावेशी सिद्धान्त हो।",
+    "en": "According to Article 40, Clause (1) of the Constitution of Nepal, Dalits have the right to participate in all bodies of the State on the basis of the principle of proportional inclusion. Therefore, the principle of proportional inclusion is the correct answer."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ४० (१)",
+    "en": "Article 40 (1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-021",
+    "claim": "राज्यका सबै निकायमा दलितलाई समानुपातिक समावेशी सिद्धान्तको आधारमा सहभागी हुने हक हुनेछ।",
+    "quote": "४०. दमलिको िकः (१) राज्यका सब ै मनकायमा दमलिलाई समानुपामिक समाि े शी मसद्धान्िको आधारमा सिभागी ि ु न े िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-134c1180c4",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ५० को उपधारा (४) अनुसार, राज्यको अन्तर्राष्ट्रिय सम्बन्ध के-कसको आधारमा कायम गरिनेछ?",
+    "en": "According to Article 50, sub-article (4) of the Constitution of Nepal, on what basis shall the international relations of the State be maintained?"
+   },
+   "correct": {
+    "ne": "सार्वभौमिक समानताका आधारमा",
+    "en": "On the basis of sovereign equality"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "सैनिक शक्ति र हस्तक्षेपका आधारमा",
+      "en": "On the basis of military power and intervention"
+     },
+     "why": {
+      "ne": "धारा ५० को उपधारा (४) मा सार्वभौमिक समानताका आधारमा अन्तर्राष्ट्रिय सम्बन्ध कायम गर्ने उल्लेख छ, सैनिक शक्ति र हस्तक्षेपका आधारमा होइन।",
+      "en": "Sub-article (4) of Article 50 states that international relations shall be maintained on the basis of sovereign equality, not military power and intervention."
+     }
+    },
+    {
+     "text": {
+      "ne": "एकपक्षीय सम्झौता र प्रभुत्वका आधारमा",
+      "en": "On the basis of unilateral treaties and dominance"
+     },
+     "why": {
+      "ne": "धारा ५० को उपधारा (४) मा सार्वभौमिक समानताको आधार उल्लेख गरिएको छ, एकपक्षीय सम्झौता वा प्रभुत्व होइन।",
+      "en": "Sub-article (4) of Article 50 mentions the basis of sovereign equality, not unilateral treaties or dominance."
+     }
+    },
+    {
+     "text": {
+      "ne": "आर्थिक सहायता र सर्तहरूका आधारमा",
+      "en": "On the basis of financial aid and conditions"
+     },
+     "why": {
+      "ne": "धारा ५० को उपधारा (४) अनुसार अन्तर्राष्ट्रिय सम्बन्ध सार्वभौमिक समानताका आधारमा कायम हुनेछ, आर्थिक सहायता र सर्तका आधारमा होइन।",
+      "en": "According to sub-article (4) of Article 50, international relations shall be maintained on the basis of sovereign equality, not financial aid and conditions."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ५० को उपधारा (४) अनुसार नेपालको स्वतन्त्रता, सार्वभौमसत्ता, भौगोलिक अखण्डता, स्वाधीनता र राष्ट्रिय हितको रक्षा गर्दै सार्वभौमिक समानताका आधारमा अन्तर्राष्ट्रिय सम्बन्ध कायम गरिनेछ। यसले विश्व समुदायमा राष्ट्रिय सम्मानको अभिवृद्धि गर्नेतर्फ राज्यको अन्तर्राष्ट्रिय सम्बन्ध निर्देशित हुने व्यवस्था गरेको छ।",
+    "en": "According to Article 50, sub-article (4) of the Constitution of Nepal, international relations shall be maintained on the basis of sovereign equality while protecting Nepal's independence, sovereignty, geographical integrity, autonomy, and national interest. It provides that the international relations of the State shall be directed towards enhancing national prestige in the international community."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ५० (४)",
+    "en": "Article 50 (4)"
+   },
+   "basis": {
+    "chunkId": "REF-04-026",
+    "claim": "नेपालको संविधानको धारा ५० को उपधारा (४) अनुसार नेपालको अन्तर्राष्ट्रिय सम्बन्ध सार्वभौमिक समानताका आधारमा कायम गरिनेछ।",
+    "quote": "न े पालको स्ििन्त्रिा, सािवभौमसत्ता, भौगोमलक अखण्डिा, स्िाधीनिा र राविय वििको रक्षा गदै सािवभौममक समानिाका आधारमा अन्िरावविय सम्बन्ध कायम गरी वि‍ ि समुदायमा राविय सम्मानको अमभिृवद्ध गनेिफव राज्यको अन्िरावविय सम्बन्ध मनदेजशि ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-26d461e372",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ३४ को स्पष्टीकरण बमोजिम \"श्रमिक\" भन्नाले कसलाई सम्झनु पर्छ?",
+    "en": "According to the Explanation of Article 34 of the Constitution of Nepal, who is defined as a \"worker\"?"
+   },
+   "correct": {
+    "ne": "पारिश्रमिक लिई रोजगारदाताका लागि शारीरिक वा बौद्धिक कार्य गर्ने कामदार वा मजदुर",
+    "en": "A worker or laborer who performs physical or intellectual work for an employer for remuneration"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "सरकारी सेवामा स्थायी नियुक्ति पाई कार्य गर्ने कर्मचारी",
+      "en": "An employee permanently appointed in government service"
+     },
+     "why": {
+      "ne": "धारा ३४ को स्पष्टीकरणमा श्रमिक भन्नाले पारिश्रमिक लिई रोजगारदाताका लागि शारीरिक वा बौद्धिक कार्य गर्ने कामदार वा मजदुरलाई सम्झनु पर्छ भनिएको छ।",
+      "en": "The Explanation to Article 34 defines a worker as one who performs physical or intellectual work for an employer for remuneration."
+     }
+    },
+    {
+     "text": {
+      "ne": "ज्याला नलिई ऐच्छिक रूपमा श्रमदान गर्ने व्यक्ति",
+      "en": "A person who voluntarily donates labor without taking wages"
+     },
+     "why": {
+      "ne": "स्पष्टीकरण अनुसार श्रमिकले पारिश्रमिक लिई कामदार वा मजदुरको रूपमा कार्य गरेको हुनुपर्छ।",
+      "en": "According to the explanation, a worker must perform work for remuneration."
+     }
+    },
+    {
+     "text": {
+      "ne": "केवल शारीरिक श्रम मात्र गर्ने र बौद्धिक कार्य नगर्ने मजदुर",
+      "en": "A laborer who performs only physical labor and no intellectual work"
+     },
+     "why": {
+      "ne": "धारा ३४ को स्पष्टीकरण अनुसार शारीरिक वा बौद्धिक दुवै किसिमको कार्य गर्ने कामदार वा मजदुर श्रमिक मानिन्छन्।",
+      "en": "According to the Explanation to Article 34, workers performing physical or intellectual work are included."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ३४ को स्पष्टीकरण अनुसार यस धाराको प्रयोजनका लागि “श्रमिक” भन्नाले पारिश्रमिक लिई रोजगारदाताका लागि शारीरिक वा बौद्धिक कार्य गर्ने कामदार वा मजदुर सम्झनु पर्छ।",
+    "en": "According to the Explanation of Article 34 of the Constitution of Nepal, for the purpose of this Article, \"worker\" means a worker or laborer who performs physical or intellectual work for an employer for remuneration."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ३४(१)",
+    "en": "Article 34(1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-018",
+    "claim": "नेपालको संविधानको धारा ३४ को स्पष्टीकरण बमोजिम श्रमिक भन्नाले पारिश्रमिक लिई रोजगारदाताका लागि शारीरिक वा बौद्धिक कार्य गर्ने कामदार वा मजदुरलाई सम्झनु पर्छ।",
+    "quote": "स्पिीकरणः यस धाराको प्रयोजनका लामग “श्रममक” भन् नाल े पाररश्रममक मलई रोजगारदािाका लामग शारीररक िा बौवद्धक कायव गने कामदार िा मजदूर सम्िनु पछव ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-32ae53307c",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ४० को उपधारा (२) अनुसार दलित विद्यार्थीलाई कुन तहसम्म छात्रवृत्ति सहित निःशुल्क शिक्षाको व्यवस्था गरिनेछ?",
+    "en": "According to Article 40, Clause (2) of the Constitution of Nepal, up to which level of education shall Dalit students be provided with free education along with scholarships in accordance with law?"
+   },
+   "correct": {
+    "ne": "प्राथमिकदेखि उच्च शिक्षासम्म",
+    "en": "From primary to higher education"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "प्राथमिक तहसम्म मात्र",
+      "en": "Up to primary level only"
+     },
+     "why": {
+      "ne": "धारा ४० (२) मा प्राथमिकदेखि उच्च शिक्षासम्म छात्रवृत्ति सहित निःशुल्क शिक्षाको व्यवस्था गरिने भनिएको छ।",
+      "en": "Article 40(2) states that free education along with scholarships shall be provided from primary to higher education."
+     }
+    },
+    {
+     "text": {
+      "ne": "माध्यमिक तहसम्म मात्र",
+      "en": "Up to secondary level only"
+     },
+     "why": {
+      "ne": "संविधानमा केवल माध्यमिक तहसम्म नभई 'प्राथमिकदेखि उच्च शिक्षासम्म' छात्रवृत्ति सहित निःशुल्क शिक्षाको व्यवस्था गरिने उल्लेख छ।",
+      "en": "The Constitution specifies provision from 'primary to higher education', not just up to secondary level."
+     }
+    },
+    {
+     "text": {
+      "ne": "आधारभूत तहसम्म मात्र",
+      "en": "Up to basic level only"
+     },
+     "why": {
+      "ne": "धारा ४० (२) अनुसार दलित विद्यार्थीका लागि प्राथमिकदेखि उच्च शिक्षासम्म छात्रवृत्ति सहित निःशुल्क शिक्षाको कानूनी व्यवस्था गरिनेछ।",
+      "en": "According to Article 40(2), legal provision of free education with scholarships for Dalit students shall be made from primary to higher education."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ४० को उपधारा (२) अनुसार दलित विद्यार्थीलाई प्राथमिकदेखि उच्च शिक्षासम्म कानून बमोजिम छात्रवृत्ति सहित निःशुल्क शिक्षाको व्यवस्था गरिनेछ।",
+    "en": "According to Article 40, Clause (2) of the Constitution of Nepal, Dalit students shall be provided with free education along with scholarships from primary to higher education in accordance with law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ४० (२)",
+    "en": "Article 40 (2)"
+   },
+   "basis": {
+    "chunkId": "REF-04-022",
+    "claim": "नेपालको संविधानको धारा ४० को उपधारा (२) अनुसार दलित विद्यार्थीलाई प्राथमिकदेखि उच्च शिक्षासम्म कानून बमोजिम छात्रवृत्ति सहित निःशुल्क शिक्षाको व्यवस्था गरिनेछ।",
+    "quote": "(२) दमलि विद्याथीलाई प्राथममकद े जख उच्च जशक्षासम्म कानून बमोजजम छात्रिृजत्त सविि मनःशुल्क जशक्षाको व्यिस्था गररन े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-33e4b7ed85",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ७ को उपधारा (१) अनुसार नेपालको सरकारी कामकाजको भाषा कुन हुनेछ?",
+    "en": "According to Article 7, Clause (1) of the Constitution of Nepal, which language shall be the official language of Nepal?"
+   },
+   "correct": {
+    "ne": "देवनागरी लिपिमा लेखिने नेपाली भाषा",
+    "en": "Nepali language written in Devanagari script"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "नेपालमा बोलिने कुनै पनि मातृभाषा",
+      "en": "Any mother tongue spoken in Nepal"
+     },
+     "why": {
+      "ne": "धारा ७ (१) अनुसार नेपालको सरकारी कामकाजको भाषा देवनागरी लिपिमा लेखिने नेपाली भाषा हुनेछ।",
+      "en": "According to Article 7(1), the language of official business of Nepal shall be the Nepali language written in Devanagari script."
+     }
+    },
+    {
+     "text": {
+      "ne": "अंग्रेजी भाषा मात्र",
+      "en": "English language only"
+     },
+     "why": {
+      "ne": "धारा ७ (१) अनुसार नेपालको सरकारी कामकाजको भाषा देवनागरी लिपिमा लेखिने नेपाली भाषा हुनेछ।",
+      "en": "According to Article 7(1), the language of official business of Nepal shall be the Nepali language written in Devanagari script."
+     }
+    },
+    {
+     "text": {
+      "ne": "बहुसंख्यक जनताले बोल्ने राष्ट्रभाषा मात्र",
+      "en": "Only the national language spoken by the majority population"
+     },
+     "why": {
+      "ne": "धारा ७ (१) अनुसार देवनागरी लिपिमा लेखिने नेपाली भाषा नेपालको सरकारी कामकाजको भाषा हुनेछ।",
+      "en": "According to Article 7(1), the Nepali language written in Devanagari script shall be the official language of Nepal."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ७ को उपधारा (१) अनुसार देवनागरी लिपिमा लेखिने नेपाली भाषा नेपालको सरकारी कामकाजको भाषा हुनेछ। त्यसैले सही उत्तर 'देवनागरी लिपिमा लेखिने नेपाली भाषा' हो।",
+    "en": "According to Article 7, Clause (1) of the Constitution of Nepal, the Nepali language written in Devanagari script shall be the language of official business of Nepal. Thus, the correct option is the Nepali language written in Devanagari script."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ७ को उपधारा (१)",
+    "en": "Article 7 को उपधारा (1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-002",
+    "claim": "देवनागरी लिपिमा लेखिने नेपाली भाषा नेपालको सरकारी कामकाजको भाषा हुनेछ।",
+    "quote": "७. सरकारी कामकाजको भार्ाः (१) द े िनागरी मलवपमा ल े जखन े न े पाली भार्ा न े पालको सरकारी कामकाजको भार्ा ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-3e766b008e",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ४५ मा देश निकाला विरुद्धको हक सम्बन्धमा कुन व्यवस्था गरिएको छ?",
+    "en": "What provision is made in Article 45 of the Constitution of Nepal regarding the right against exile?"
+   },
+   "correct": {
+    "ne": "कुनै पनि नागरिकलाई देश निकाला गरिने छैन",
+    "en": "No citizen shall be deported"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "गम्भीर अपराधमा संलग्न नागरिकलाई देश निकाला गर्न सकिनेछ",
+      "en": "Citizens involved in serious crimes may be deported"
+     },
+     "why": {
+      "ne": "धारा ४५ अनुसार कुनै पनि नागरिकलाई देश निकाला नगरिने स्पष्ट व्यवस्था छ।",
+      "en": "Article 45 clearly states that no citizen shall be deported."
+     }
+    },
+    {
+     "text": {
+      "ne": "संसद्को बहुमतबाट निर्णय गरी देश निकाला गर्न सकिनेछ",
+      "en": "Deportation can be done by a majority decision of Parliament"
+     },
+     "why": {
+      "ne": "धारा ४५ मा संसद्को बहुमतबाट देश निकाला गर्न सकिने कुनै व्यवस्था छैन।",
+      "en": "Article 45 contains no provision allowing deportation by a majority of parliament."
+     }
+    },
+    {
+     "text": {
+      "ne": "अदालतको आदेश अनुसार मात्र देश निकाला गर्न पाइनेछ",
+      "en": "Deportation is allowed only upon court order"
+     },
+     "why": {
+      "ne": "धारा ४५ अनुसार कुनै पनि नागरिकलाई देश निकाला गरिने छैन भनिएको छ, अदालतको आदेशबाट पनि देश निकाला गर्न पाइने छूट दिइएको छैन।",
+      "en": "Article 45 states no citizen shall be deported, without any exception for court orders."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ४५ (देश निकाला विरुद्धको हक) मा 'कुनै पनि नागरिकलाई देश निकाला गरिने छैन' भनी स्पष्ट व्यवस्था गरिएको छ। त्यसैले कुनै पनि नागरिकलाई देश निकाला गर्न मिल्दैन।",
+    "en": "Article 45 of the Constitution of Nepal (Right against exile) explicitly states that 'No citizen shall be deported'. Therefore, no citizen can be exiled."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ४५",
+    "en": "Article 45"
+   },
+   "basis": {
+    "chunkId": "REF-04-024",
+    "claim": "नेपालको संविधानको धारा ४५ अनुसार कुनै पनि नागरिकलाई देश निकाला गरिने छैन।",
+    "quote": "४५. द े श मनकाला विरुद्धको िकः कुन ै पमन नागररकलाई द े श मनकाला गररन े छ ै न ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-424393a43f",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा १ को उपधारा (२) अनुसार यस संविधानको पालना गर्नु कसको कर्तव्य हुनेछ?",
+    "en": "According to Article 1, Clause (2) of the Constitution of Nepal, whose duty shall it be to abide by this Constitution?"
+   },
+   "correct": {
+    "ne": "प्रत्येक व्यक्तिको",
+    "en": "Every person"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "केवल नेपाली नागरिकको मात्र",
+      "en": "Only Nepali citizens"
+     },
+     "why": {
+      "ne": "धारा १ (२) मा प्रत्येक व्यक्तिको कर्तव्य हुनेछ भनिएको छ, नागरिकको मात्र भनिएको छैन।",
+      "en": "Article 1(2) states it shall be the duty of every person, not strictly citizens only."
+     }
+    },
+    {
+     "text": {
+      "ne": "केवल सरकारी कर्मचारीको मात्र",
+      "en": "Only government employees"
+     },
+     "why": {
+      "ne": "धारा १ (२) अनुसार संविधानको पालना गर्नु प्रत्येक व्यक्तिको कर्तव्य हुनेछ।",
+      "en": "According to Article 1(2), it shall be the duty of every person to abide by the Constitution."
+     }
+    },
+    {
+     "text": {
+      "ne": "केवल जनप्रतिनिधिको मात्र",
+      "en": "Only elected representatives"
+     },
+     "why": {
+      "ne": "धारा १ (२) ले संविधानको पालना गर्नु प्रत्येक व्यक्तिको कर्तव्य हुने स्पष्ट पारेको छ।",
+      "en": "Article 1(2) clarifies that it shall be the duty of every person to abide by this Constitution."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा १ को उपधारा (२) मा \"यस संविधानको पालना गर्नु प्रत्येक व्यक्तिको कर्तव्य हुनेछ\" भन्ने संवैधानिक व्यवस्था छ। त्यसैले यो दायित्व कुनै निश्चित वर्ग वा नागरिकमा मात्र सीमित नभई प्रत्येक व्यक्तिमा रहन्छ।",
+    "en": "Article 1, Clause (2) of the Constitution of Nepal provides that \"It shall be the duty of every person to abide by this Constitution.\" Therefore, this obligation applies to every person."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा १ (२)",
+    "en": "Article 1 (2)"
+   },
+   "basis": {
+    "chunkId": "REF-04-001",
+    "claim": "नेपालको संविधानको धारा १ को उपधारा (२) अनुसार संविधानको पालना गर्नु प्रत्येक व्यक्तिको कर्तव्य हुनेछ।",
+    "quote": "(२) यस स ं विधानको पालना गनुव प्रत्य े क व्यजक्तको किवव्य ि ुन े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-435fc434b4",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ४ को उपधारा (१) को स्पष्टीकरण अनुसार \"धर्मनिरपेक्ष\" भन्नाले के सम्झनु पर्छ?",
+    "en": "According to the Explanation to Article 4, Clause (1) of the Constitution of Nepal, what does \"secular\" mean?"
+   },
+   "correct": {
+    "ne": "सनातनदेखि चलिआएको धर्म संस्कृतिको संरक्षण लगायत धार्मिक, सांस्कृतिक स्वतन्त्रता",
+    "en": "Protection of religion and culture handed down from ancient times, as well as religious and cultural freedom"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "धर्मको पूर्ण उन्मूलन र निषेध",
+      "en": "Complete abolition and prohibition of religion"
+     },
+     "why": {
+      "ne": "स्पष्टीकरण अनुसार धर्मनिरपेक्ष भन्नाले सनातनदेखि चलिआएको धर्म संस्कृतिको संरक्षण लगायत धार्मिक, सांस्कृतिक स्वतन्त्रता सम्झनु पर्छ।",
+      "en": "According to the Explanation, secularism means protection of religion and culture handed down from ancient times as well as religious and cultural freedom."
+     }
+    },
+    {
+     "text": {
+      "ne": "कुनै एक विशेष धर्मलाई मात्र राज्यको आधिकारिक धर्म घोषित गर्नु",
+      "en": "Declaring only one specific religion as the official state religion"
+     },
+     "why": {
+      "ne": "धारा ४ को स्पष्टीकरणमा सनातनदेखि चलिआएको धर्म संस्कृतिको संरक्षण लगायत धार्मिक, सांस्कृतिक स्वतन्त्रता उल्लेख गरिएको छ।",
+      "en": "The Explanation to Article 4 states protection of religion and culture handed down from ancient times as well as religious and cultural freedom."
+     }
+    },
+    {
+     "text": {
+      "ne": "विदेशी संस्कृति र धर्मको मात्र संरक्षण गर्नु",
+      "en": "Protecting only foreign culture and religion"
+     },
+     "why": {
+      "ne": "स्पष्टीकरणमा सनातनदेखि चलिआएको धर्म संस्कृतिको संरक्षण र धार्मिक/सांस्कृतिक स्वतन्त्रता भनिएको छ।",
+      "en": "The Explanation specifies protection of religion and culture handed down from ancient times, along with religious and cultural freedom."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ४ को उपधारा (१) को स्पष्टीकरण अनुसार \"धर्मनिरपेक्ष\" भन्नाले सनातनदेखि चलिआएको धर्म संस्कृतिको संरक्षण लगायत धार्मिक, सांस्कृतिक स्वतन्त्रता सम्झनु पर्छ।",
+    "en": "According to the Explanation to Article 4, Clause (1) of the Constitution of Nepal, \"secular\" means protection of religion and culture handed down from ancient times, as well as religious and cultural freedom."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ४ (१)",
+    "en": "Article 4 (1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-001",
+    "claim": "नेपालको संविधानको धारा ४ को उपधारा (१) को स्पष्टीकरण अनुसार धर्मनिरपेक्ष भन्नाले सनातनदेखि चलिआएको धर्म संस्कृतिको संरक्षण लगायत धार्मिक, सांस्कृतिक स्वतन्त्रता सम्झनु पर्छ।",
+    "quote": "स्पिीकरणः यस धाराको प्रयोजनको लामग “धमवमनरप े क्ष” भन् नाल े सनािनद े जख चमलआएको धमव स ं स्कृमिको स ं रक्षण लगायि धाममवक, सांस्कृ मिक स्ििन्त्रिा सम्िनु पछव।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-4fafc15ab1",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा १२ बमोजिम वंशजको आधारमा नागरिकता प्राप्त गर्ने व्यक्तिले कसको नामबाट लैङ्गिक पहिचान सहितको नागरिकता प्रमाणपत्र पाउन सक्ने व्यवस्था छ?",
+    "en": "According to Article 12 of the Constitution of Nepal, a person acquiring citizenship by descent can obtain a citizenship certificate with gender identity from whose name?"
+   },
+   "correct": {
+    "ne": "निजको आमा वा बाबुको नामबाट",
+    "en": "From his/her mother's or father's name"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "केवल बाबुको नामबाट मात्र",
+      "en": "Only from father's name"
+     },
+     "why": {
+      "ne": "धारा १२ ले आमा वा बाबु दुवैमध्ये कुनै एकको नामबाट नागरिकता पाउन सकिने व्यवस्था गरेको छ, बाबुको नामबाट मात्र होइन।",
+      "en": "Article 12 allows acquiring citizenship from either the mother's or father's name, not exclusively the father's."
+     }
+    },
+    {
+     "text": {
+      "ne": "केवल आमाको नामबाट मात्र",
+      "en": "Only from mother's name"
+     },
+     "why": {
+      "ne": "धारा १२ अनुसार नागरिकता प्रमाणपत्र आमा वा बाबु दुवैमध्ये जसको नामबाट पनि लिन सकिने व्यवस्था छ।",
+      "en": "According to Article 12, citizenship certificate can be obtained from either the mother's or father's name."
+     }
+    },
+    {
+     "text": {
+      "ne": "बाजे वा बज्यैको नामबाट मात्र",
+      "en": "Only from grandfather's or grandmother's name"
+     },
+     "why": {
+      "ne": "धारा १२ मा आमा वा बाबुको नामबाट लैङ्गिक पहिचान सहितको नागरिकता प्रमाणपत्र पाउने उल्लेख छ, बाजे वा बज्यैको नामबाट होइन।",
+      "en": "Article 12 specifies obtaining the citizenship certificate with gender identity from the mother's or father's name, not from grandparents."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा १२ मा वंशजको आधार तथा लैङ्गिक पहिचान सहितको नागरिकता सम्बन्धी व्यवस्था छ। सो अनुसार संविधान बमोजिम वंशजको आधारमा नेपालको नागरिकता प्राप्त गर्ने व्यक्तिले निजको आमा वा बाबुको नामबाट लैङ्गिक पहिचान सहितको नेपालको नागरिकताको प्रमाणपत्र पाउन सक्नेछ।",
+    "en": "Article 12 of the Constitution of Nepal contains provisions regarding citizenship based on lineage and gender identity. According to it, a person acquiring citizenship of Nepal by descent may obtain a citizenship certificate with gender identity from the name of his/her mother or father."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा १२",
+    "en": "Article 12"
+   },
+   "basis": {
+    "chunkId": "REF-04-006",
+    "claim": "नेपालको संविधानको धारा १२ अनुसार वंशजको आधारमा नेपालको नागरिकता प्राप्त गर्ने व्यक्तिले निजको आमा वा बाबुको नामबाट लैङ्गिक पहिचान सहितको नागरिकताको प्रमाणपत्र पाउन सक्नेछ।",
+    "quote": "१२. ि ं शीय आधार िथा लैंविक पविचान सवििको नागररकिाः यो स ं विधान बमोजजम ि ं शजको आधारमा न े पालको नागररकिा प्राप् ि गने व्यजक्तल े मनजको आमा िा बाबुको नामबाट लैंविक पविचान सवििको न े पालको नागररकिाको प्रमाणपत्र पाउन सक्न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-5163253062",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा २४ को उपधारा (५) बमोजिम छुवाछूत तथा भेदभावजन्य कार्यबाट पीडित व्यक्तिलाई के पाउने हक हुनेछ?",
+    "en": "According to Article 24, Clause (5) of the Constitution of Nepal, what right does a victim of untouchability and discrimination have?"
+   },
+   "correct": {
+    "ne": "कानून बमोजिम क्षतिपूर्ति",
+    "en": "Compensation in accordance with law"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "कानून बमोजिम निःशुल्क कानूनी सहायता",
+      "en": "Free legal aid in accordance with law"
+     },
+     "why": {
+      "ne": "संविधानको धारा २४(५) ले पीडितलाई निःशुल्क कानूनी सहायता नभई कानून बमोजिम क्षतिपूर्ति पाउने हकको व्यवस्था गरेको छ।",
+      "en": "Article 24(5) of the Constitution provides for the right to compensation in accordance with law, not free legal aid."
+     }
+    },
+    {
+     "text": {
+      "ne": "राज्यको तर्फबाट पूर्ण रोजगारी",
+      "en": "Full employment from the State"
+     },
+     "why": {
+      "ne": "संविधानको धारा २४(५) मा पीडितलाई क्षतिपूर्ति पाउने हकको व्यवस्था छ, रोजगारीको होइन।",
+      "en": "Article 24(5) of the Constitution guarantees the right to compensation to the victim, not employment."
+     }
+    },
+    {
+     "text": {
+      "ne": "विशेष नागरिकताको अधिकार",
+      "en": "Right to special citizenship"
+     },
+     "why": {
+      "ne": "संविधानको धारा २४(५) ले पीडित व्यक्तिलाई कानून बमोजिम क्षतिपूर्ति पाउने हक हुने स्पष्ट गरेको छ।",
+      "en": "Article 24(5) of the Constitution explicitly states that the victim shall have the right to compensation in accordance with law."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा २४ को उपधारा (५) अनुसार छुवाछूत तथा भेदभावजन्य कार्यबाट पीडित व्यक्तिलाई कानून बमोजिम क्षतिपूर्ति पाउने हक हुनेछ। यसैले क्षतिपूर्ति पाउने विकल्प सही हो।",
+    "en": "According to Article 24, Clause (5) of the Constitution of Nepal, a victim of untouchability and discrimination has the right to get compensation in accordance with law. Therefore, compensation in accordance with law is the correct option."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा २४ (५)",
+    "en": "Article 24 (5)"
+   },
+   "basis": {
+    "chunkId": "REF-04-014",
+    "claim": "नेपालको संविधानको धारा २४ (५) अनुसार छुवाछूत तथा भेदभावजन्य कार्यबाट पीडित व्यक्तिलाई कानून बमोजिम क्षतिपूर्ति पाउने हक हुनेछ।",
+    "quote": "यस धाराको प्रमिकू ल ि ु न े गरी भएका सब ै प्रकारका छुिाछूि िथा भ े दभािजन्य कायव गम्भीर सामाजजक अपराधका रूपमा कानून बमोजजम दण्डनीय ि ु न े छन् र त्यस्िो कायवबाट पीमडि व्यजक्तलाई कानून बमोजजम क्षमिपूमिव पाउन े िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-5372968d08",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा २६ को उपधारा (१) बमोजिम धर्ममा आस्था राख्ने प्रत्येक व्यक्तिलाई के गर्ने स्वतन्त्रता प्रदान गरिएको छ?",
+    "en": "According to Article 26, Clause (1) of the Constitution of Nepal, what freedom is guaranteed to every person who has faith in religion?"
+   },
+   "correct": {
+    "ne": "आफ्नो आस्था अनुसार धर्मको अवलम्बन, अभ्यास र संरक्षण गर्ने",
+    "en": "To profess, practice, and protect religion according to one's faith"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "अर्काको धर्म परिवर्तन गराउने",
+      "en": "To convert another person's religion"
+     },
+     "why": {
+      "ne": "धारा २६(१) मा आफ्नो आस्था अनुसार धर्मको अवलम्बन, अभ्यास र संरक्षण गर्ने स्वतन्त्रताको व्यवस्था छ।",
+      "en": "Article 26(1) provides freedom to profess, practice, and protect religion according to one's faith."
+     }
+    },
+    {
+     "text": {
+      "ne": "राज्यबाट नयाँ धर्म घोषणा गराउने",
+      "en": "To declare a new religion by the State"
+     },
+     "why": {
+      "ne": "धारा २६(१) ले धर्ममा आस्था राख्ने व्यक्तिलाई आफ्नो आस्था अनुसार धर्मको अवलम्बन, अभ्यास र संरक्षण गर्ने अधिकार दिएको छ।",
+      "en": "Article 26(1) grants the person who has faith in religion the right to profess, practice, and protect religion according to their faith."
+     }
+    },
+    {
+     "text": {
+      "ne": "कुनै पनि धर्म नमानी अरूको धार्मिक स्थल कब्जा गर्ने",
+      "en": "To occupy others' religious places without following any religion"
+     },
+     "why": {
+      "ne": "धारा २६(१) मा आफ्नो आस्था अनुसार धर्मको अवलम्बन, अभ्यास र संरक्षण गर्ने स्वतन्त्रता हुने स्पष्ट छ।",
+      "en": "Article 26(1) clearly guarantees the freedom to profess, practice, and protect religion according to one's faith."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा २६ को उपधारा (१) अनुसार धर्ममा आस्था राख्ने प्रत्येक व्यक्तिलाई आफ्नो आस्था अनुसार धर्मको अवलम्बन, अभ्यास र संरक्षण गर्ने स्वतन्त्रता हुनेछ।",
+    "en": "According to Article 26, Clause (1) of the Constitution of Nepal, every person who has faith in religion shall have the freedom to profess, practice, and protect religion according to their faith."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा २६ (१)",
+    "en": "Article 26 (1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-015",
+    "claim": "नेपालको संविधानको धारा २६ को उपधारा (१) अनुसार धर्ममा आस्था राख्ने प्रत्येक व्यक्तिलाई आफ्नो आस्था अनुसार धर्मको अवलम्बन, अभ्यास र संरक्षण गर्ने स्वतन्त्रता हुनेछ।",
+    "quote": "धाममवक स्ििन्त्रिाको िकः (१) धमवमा आस्था राख् न े प्रत्य े क व्यजक्तलाई आफ्नोेे आस्था अनुसार धमवको अिलम्बन, अभ्यास र स ंस रक्षण गने स्ििन्त्रिा ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-5cf539eb6f",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा २५ को उपधारा (१) को स्पष्टीकरण अनुसार \"सम्पत्ति\" भन्नाले चल अचल लगायतका सम्पत्तिका साथै अरू के समेतलाई जनाउँछ?",
+    "en": "According to the Explanation to Article 25, Clause (1) of the Constitution of Nepal, what does the word \"property\" include besides movable and immovable property?"
+   },
+   "correct": {
+    "ne": "बौद्धिक सम्पत्ति",
+    "en": "Intellectual property"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "केवल सरकारी घरजग्गा",
+      "en": "Only government real estate"
+     },
+     "why": {
+      "ne": "स्पष्टीकरण अनुसार सम्पत्ति शब्दले चल अचल लगायत सबै प्रकारको सम्पत्ति र सो शब्दले बौद्धिक सम्पत्ति समेतलाई जनाउँछ।",
+      "en": "According to the Explanation, the word property means all forms of property including movable and immovable property, and includes intellectual property as well."
+     }
+    },
+    {
+     "text": {
+      "ne": "वैदेशिक अनुदान मात्र",
+      "en": "Foreign grants only"
+     },
+     "why": {
+      "ne": "धारा २५(१) को स्पष्टीकरणमा बौद्धिक सम्पत्ति समेतलाई सम्पत्ति शब्दले जनाउने भनिएको छ।",
+      "en": "The Explanation to Article 25(1) states that the word property includes intellectual property."
+     }
+    },
+    {
+     "text": {
+      "ne": "वातावरणीय कोष",
+      "en": "Environmental fund"
+     },
+     "why": {
+      "ne": "धारा २५(१) को स्पष्टीकरणमा बौद्धिक सम्पत्तिको उल्लेख छ, वातावरणीय कोषको होइन।",
+      "en": "The Explanation to Article 25(1) mentions intellectual property, not environmental fund."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा २५ को उपधारा (१) को स्पष्टीकरण अनुसार \"सम्पत्ति\" भन्नाले चल अचल लगायत सबै प्रकारको सम्पत्ति सम्झनु पर्छ र सो शब्दले बौद्धिक सम्पत्ति समेतलाई जनाउँछ।",
+    "en": "According to the Explanation to Article 25, Clause (1) of the Constitution of Nepal, \"property\" means all forms of property including movable and immovable property, and the word also includes intellectual property."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा २५ (१)",
+    "en": "Article 25 (1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-015",
+    "claim": "नेपालको संविधानको धारा २५ को उपधारा (१) को स्पष्टीकरण अनुसार सम्पत्ति शब्दले बौद्धिक सम्पत्ति समेतलाई जनाउँछ।",
+    "quote": "स्पिीकरणः यस धाराको प्रयोजनका लामग “सम्पजत्त” भन् नाल े चल अचल लगायि सब ै प्रकारको सम्पजत्त सम्िनु पछव र सो शब्दल े बौद्धिक सम्पजत्त सम े लाई जनाउ ँग छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-5efa3ce613",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ४१ अनुसार ज्येष्ठ नागरिकलाई राज्यबाट के को हक हुनेछ?",
+    "en": "According to Article 41 of the Constitution of Nepal, what right shall senior citizens have from the State?"
+   },
+   "correct": {
+    "ne": "विशेष संरक्षण तथा सामाजिक सुरक्षाको हक",
+    "en": "Right to special protection and social security"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "निःशुल्क उच्च शिक्षाको मात्र हक",
+      "en": "Right to free higher education only"
+     },
+     "why": {
+      "ne": "धारा ४१ मा ज्येष्ठ नागरिकका लागि विशेष संरक्षण तथा सामाजिक सुरक्षाको हक तोकिएको छ, निःशुल्क उच्च शिक्षाको मात्र हक होइन।",
+      "en": "Article 41 specifies the right to special protection and social security for senior citizens, not free higher education only."
+     }
+    },
+    {
+     "text": {
+      "ne": "निःशुल्क जमीन प्राप्त गर्ने हक",
+      "en": "Right to receive free land"
+     },
+     "why": {
+      "ne": "धारा ४१ मा ज्येष्ठ नागरिकका लागि जमीन उपलब्ध गराउने नभई विशेष संरक्षण र सामाजिक सुरक्षाको हकको व्यवस्था गरिएको छ।",
+      "en": "Article 41 guarantees special protection and social security for senior citizens, not the right to receive land."
+     }
+    },
+    {
+     "text": {
+      "ne": "रोजगारीको संवैधानिक ग्यारेन्टीको मात्र हक",
+      "en": "Right to constitutional guarantee of employment only"
+     },
+     "why": {
+      "ne": "धारा ४१ मा ज्येष्ठ नागरिकको हकका सम्बन्धमा विशेष संरक्षण तथा सामाजिक सुरक्षा उल्लेख छ।",
+      "en": "Article 41 mentions special protection and social security regarding the rights of senior citizens."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ४१ मा ज्येष्ठ नागरिकको हक सम्बन्धी व्यवस्था छ, जस अनुसार ज्येष्ठ नागरिकलाई राज्यबाट विशेष संरक्षण तथा सामाजिक सुरक्षाको हक हुनेछ।",
+    "en": "Article 41 of the Constitution of Nepal deals with the right of senior citizens, stating that senior citizens shall have the right to special protection and social security from the State."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ४१",
+    "en": "Article 41"
+   },
+   "basis": {
+    "chunkId": "REF-04-022",
+    "claim": "नेपालको संविधानको धारा ४१ अनुसार ज्येष्ठ नागरिकलाई राज्यबाट विशेष संरक्षण तथा सामाजिक सुरक्षाको हक हुनेछ।",
+    "quote": "४१. ज्य े ष्ठ नागररकको िकः ज्य े ष्ठ नागररकलाई राज्यबाट विश े र् स ं रक्षण िथा सामाजजक सुरक्षाको िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-6068b7f01e",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपाली नागरिकसँग वैवाहिक सम्बन्ध कायम गरेकी विदेशी महिलाले चाहेमा संविधानको धारा ११(६) बमोजिम कुन नागरिकता लिन सक्नेछ?",
+    "en": "According to Article 11(6) of the Constitution, what citizenship may a foreign woman who has entered into a matrimonial relationship with a Nepali citizen acquire if she so wishes?"
+   },
+   "correct": {
+    "ne": "संघीय कानून बमोजिम नेपालको अंगीकृत नागरिकता",
+    "en": "Naturalized citizenship of Nepal in accordance with federal law"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "वंशजको आधारमा नेपालको नागरिकता",
+      "en": "Citizenship of Nepal by descent"
+     },
+     "why": {
+      "ne": "धारा ११(६) अनुसार नेपाली नागरिकसँग वैवाहिक सम्बन्ध कायम गरेकी विदेशी महिलाले अंगीकृत नागरिकता लिन सक्नेछ, वंशजको नागरिकता होइन।",
+      "en": "According to Article 11(6), a foreign woman married to a Nepali citizen may acquire naturalized citizenship, not citizenship by descent."
+     }
+    },
+    {
+     "text": {
+      "ne": "नेपालको सम्मानार्थ नागरिकता",
+      "en": "Honorary citizenship of Nepal"
+     },
+     "why": {
+      "ne": "धारा ११(६) मा वैवाहिक सम्बन्ध कायम गरेकी विदेशी महिलाले अंगीकृत नागरिकता लिन सक्ने उल्लेख छ, सम्मानार्थ नागरिकता होइन।",
+      "en": "Article 11(6) states that a foreign woman in a marital relationship may obtain naturalized citizenship, not honorary citizenship."
+     }
+    },
+    {
+     "text": {
+      "ne": "प्रादेशिक गैर-आवासीय नागरिकता",
+      "en": "Provincial non-resident citizenship"
+     },
+     "why": {
+      "ne": "धारा ११(६) ले यस्तो महिलाका लागि संघीय कानून बमोजिम अंगीकृत नागरिकताको व्यवस्था गरेको छ।",
+      "en": "Article 11(6) provides for naturalized citizenship in accordance with federal law for such women."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ११ को उपधारा (६) बमोजिम नेपाली नागरिकसँग वैवाहिक सम्बन्ध कायम गरेकी विदेशी महिलाले चाहेमा संघीय कानून बमोजिम नेपालको अंगीकृत नागरिकता लिन सक्नेछ।",
+    "en": "According to Article 11, Clause (6) of the Constitution of Nepal, a foreign woman who has entered into a matrimonial relationship with a Nepali citizen may, if she so wishes, acquire naturalized citizenship of Nepal in accordance with federal law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ११(६)",
+    "en": "Article 11(6)"
+   },
+   "basis": {
+    "chunkId": "REF-04-005",
+    "claim": "नेपाली नागरिकसँग वैवाहिक सम्बन्ध कायम गरेकी विदेशी महिलाले चाहेमा संघीय कानून बमोजिम नेपालको अंगीकृत नागरिकता लिन सक्नेछ।",
+    "quote": "न े पाली नागररकस ँ ग ि ै िाविक सम्बन्ध कायम गर े की विद े शी मविलाल े चाि े मा स ं घीय कानून बमोजजम न े पालको अंगीकृ ि नागररकिा मलन सक्न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-630aeac153",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधान अनुसार नेपालभित्र फेला परेको पितृत्व र मातृत्वको ठेगाना नभएको प्रत्येक नाबालक निजको बाबु वा आमा फेला नपरेसम्म के को आधारमा नेपालको नागरिक ठरिनेछ?",
+    "en": "According to the Constitution of Nepal, on what basis shall every minor found within Nepal, whose paternity and maternity are not known, be deemed a citizen of Nepal until his/her father or mother is traced?"
+   },
+   "correct": {
+    "ne": "वंशजको आधारमा",
+    "en": "On the basis of descent"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "जन्मको आधारमा",
+      "en": "On the basis of birth"
+     },
+     "why": {
+      "ne": "धारा ११(४) अनुसार यस्तो नाबालक बाबु वा आमा फेला नपरेसम्म वंशजको आधारमा नागरिक ठरिनेछ, जन्मको आधारमा होइन।",
+      "en": "According to Article 11(4), such a minor shall be deemed a citizen by descent until father or mother is found, not on the basis of birth."
+     }
+    },
+    {
+     "text": {
+      "ne": "अंगीकृत नागरिकताको आधारमा",
+      "en": "On the basis of naturalized citizenship"
+     },
+     "why": {
+      "ne": "धारा ११(४) ले यस्तो अवस्थामा नाबालकलाई वंशजको आधारमा नागरिक ठहरिने व्यवस्था गरेको छ।",
+      "en": "Article 11(4) provides that the minor shall be deemed a citizen by descent in such cases."
+     }
+    },
+    {
+     "text": {
+      "ne": "सम्मानार्थ नागरिकताको आधारमा",
+      "en": "On the basis of honorary citizenship"
+     },
+     "why": {
+      "ne": "धारा ११(४) मा पितृत्व र मातृत्वको ठेगाना नभएको नाबालकलाई वंशजको आधारमा नेपालको नागरिक ठहरिने उल्लेख छ।",
+      "en": "Article 11(4) states that a minor whose paternity and maternity are unknown shall be deemed a citizen of Nepal by descent."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ११ को उपधारा (४) अनुसार नेपालभित्र फेला परेको पितृत्व र मातृत्वको ठेगाना नभएको प्रत्येक नाबालक निजको बाबु वा आमा फेला नपरेसम्म वंशजको आधारमा नेपालको नागरिक ठरिनेछ।",
+    "en": "According to Article 11, Clause (4) of the Constitution of Nepal, every minor found within Nepal whose paternity and maternity are not known shall be deemed a citizen of Nepal by descent until his/her father or mother is traced."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ११(४)",
+    "en": "Article 11(4)"
+   },
+   "basis": {
+    "chunkId": "REF-04-004",
+    "claim": "नेपालभित्र फेला परेको पितृत्व र मातृत्वको ठेगाना नभएको प्रत्येक नाबालक निजको बाबु वा आमा फेला नपरेसम्म वंशजको आधारमा नेपालको नागरिक ठरिनेछ।",
+    "quote": "न े पालमभत्र फ े ला पर े को वपिृत्ि र मािृत्िको ठ े गान नभएको प्रत्य े क नाबालक मनजको बाबु िा आमा फ े ला नपर े सम्म ि ं शजको आधारमा न े पालको नागररक ठिनेछ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-6495417f02",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ४८ अनुसार नागरिकका कर्तव्यहरू अन्तर्गत खण्ड (ग) मा कुन व्यवस्था गरिएको छ?",
+    "en": "According to Article 48 of the Constitution of Nepal, what provision is made under clause (c) regarding duties of citizens?"
+   },
+   "correct": {
+    "ne": "राज्यले चाहेका बखत अनिवार्य सेवा गर्नु",
+    "en": "To render compulsory service as and when required by the State"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "राज्यलाई बुझाउनुपर्ने कर समयमै तिर्नु",
+      "en": "To pay taxes owed to the State on time"
+     },
+     "why": {
+      "ne": "धारा ४८ (ग) मा कर तिर्ने नभई राज्यले चाहेका बखत अनिवार्य सेवा गर्ने कर्तव्य उल्लेख छ।",
+      "en": "Article 48(c) states the duty to render compulsory service when required by the State, not paying taxes."
+     }
+    },
+    {
+     "text": {
+      "ne": "सरकारी काममा सधैँ स्वयंसेवा गर्नु",
+      "en": "To always volunteer in government work"
+     },
+     "why": {
+      "ne": "धारा ४८ (ग) मा 'राज्यले चाहेका बखत अनिवार्य सेवा गर्नु' भनिएको छ, सधैँ स्वयंसेवा गर्ने भनिएको छैन।",
+      "en": "Article 48(c) states 'to render compulsory service as and when required by the State', not to always volunteer."
+     }
+    },
+    {
+     "text": {
+      "ne": "नेपाल बाहिर वैदेशिक रोजगारीमा नजानु",
+      "en": "Not to go for foreign employment outside Nepal"
+     },
+     "why": {
+      "ne": "धारा ४८ (ग) मा वैदेशिक रोजगारीमा नजाने सम्बन्धी कुनै कर्तव्य उल्लेख छैन।",
+      "en": "Article 48(c) makes no mention of a duty regarding not going for foreign employment."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ४८ (ग) अनुसार नागरिकको कर्तव्य अन्तर्गत 'राज्यले चाहेका बखत अनिवार्य सेवा गर्नु' पर्ने व्यवस्था छ। त्यसैले सही विकल्प 'राज्यले चाहेका बखत अनिवार्य सेवा गर्नु' हो।",
+    "en": "According to Article 48 (c) of the Constitution of Nepal, one of the duties of citizens is 'To render compulsory service as and when required by the State'. Hence, this option is correct."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ४८ (ग)",
+    "en": "Article 48 (ग)"
+   },
+   "basis": {
+    "chunkId": "REF-04-024",
+    "claim": "नेपालको संविधानको धारा ४८ अनुसार राज्यले चाहेका बखत अनिवार्य सेवा गर्नु प्रत्येक नागरिकको कर्तव्य हो।",
+    "quote": "(ग) राज्यल े चाि े का बखि अमनिायव स े िा गनुव,"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-68c2ec54aa",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ५१ को उपधारा (क) को देहाय (७) अनुसार पूर्व कर्मचारी, सैनिक र प्रहरी लगायतका पूर्व राष्ट्रसेवकहरूमा रहेको ज्ञान, सीप र अनुभवलाई राज्यले केमा समुचित उपयोग गर्ने नीति लिनेछ?",
+    "en": "According to Article 51, clause (a), sub-clause (7) of the Constitution of Nepal, in what shall the State adopt a policy to properly utilize the knowledge, skill, and experience of former employees, soldiers, police, and other former public servants?"
+   },
+   "correct": {
+    "ne": "राष्ट्र हितमा",
+    "en": "In the national interest"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "निजी व्यापारिक प्रयोजनमा",
+      "en": "In private commercial purposes"
+     },
+     "why": {
+      "ne": "धारा ५१ (क) (७) मा पूर्व राष्ट्रसेवकहरूको ज्ञान, सीप र अनुभवलाई राष्ट्र हितमा समुचित उपयोग गर्ने उल्लेख छ, निजी व्यापारिक प्रयोजनमा होइन।",
+      "en": "Sub-clause (7) of Article 51 (a) states proper utilization of former public servants' knowledge, skill, and experience in the national interest, not for private commercial purposes."
+     }
+    },
+    {
+     "text": {
+      "ne": "वैदेशिक रोजगारी प्रवर्धनमा",
+      "en": "In promoting foreign employment"
+     },
+     "why": {
+      "ne": "धारा ५१ (क) (७) अनुसार पूर्व राष्ट्रसेवकहरूको अनुभव र ज्ञानलाई राष्ट्र हितमा उपयोग गर्ने नीति छ, वैदेशिक रोजगारी प्रवर्धनमा होइन।",
+      "en": "According to sub-clause (7) of Article 51 (a), the policy is to utilize the experience and knowledge of former public servants in the national interest, not in promoting foreign employment."
+     }
+    },
+    {
+     "text": {
+      "ne": "राजनीतिक दलको प्रचारप्रसारमा",
+      "en": "In political party campaigning"
+     },
+     "why": {
+      "ne": "धारा ५१ (क) (७) मा राष्ट्र हितमा समुचित उपयोग गर्ने भनिएको छ, राजनीतिक दलको प्रचारमा होइन।",
+      "en": "Sub-clause (7) of Article 51 (a) mentions proper utilization in the national interest, not in political party campaigning."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ५१ को उपधारा (क) मा राष्ट्रिय एकता र राष्ट्रिय सुरक्षा सम्बन्धी नीति व्यवस्था गरिएको छ। जसको देहाय (७) अनुसार पूर्व कर्मचारी, सैनिक र प्रहरी लगायतका पूर्व राष्ट्रसेवकहरूमा रहेको ज्ञान, सीप र अनुभवलाई राष्ट्र हितमा समुचित उपयोग गर्ने नीति राज्यले अवलम्बन गर्नेछ।",
+    "en": "Policy relating to national unity and national security is provided in Article 51, clause (a) of the Constitution of Nepal. According to sub-clause (7) thereof, the State shall adopt a policy to properly utilize the knowledge, skills, and experience of former employees, soldiers, police, and other former public servants in the national interest."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ५१ (क) (७)",
+    "en": "Article 51 (क) (7)"
+   },
+   "basis": {
+    "chunkId": "REF-04-026",
+    "claim": "नेपालको संविधानको धारा ५१ को उपधारा (क) को देहाय (७) अनुसार पूर्व राष्ट्रसेवकहरूको ज्ञान, सीप र अनुभवलाई राष्ट्र हितमा समुचित उपयोग गरिनेछ।",
+    "quote": "(७) पूिव कमवचारी, स ै मनक र प्रिरी लगायिका पूिव रािस े िकिरूमा रि े को ज्ञान, सीप र अनुभिलाई राि वििमा समुजचि उपयोग गने ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-71234ba22b",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा २१ को उपधारा (२) अनुसार, अपराध पीडितलाई कुन कुरासहितको न्याय पाउने हक हुनेछ?",
+    "en": "According to Article 21, Clause (2) of the Constitution of Nepal, an offense victim has the right to justice along with what?"
+   },
+   "correct": {
+    "ne": "सामाजिक पुनःस्थापना र क्षतिपूर्तिसहितको न्याय",
+    "en": "Justice with social rehabilitation and compensation"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "निःशुल्क आवास र रोजगारीसहितको न्याय",
+      "en": "Justice with free housing and employment"
+     },
+     "why": {
+      "ne": "धारा २१(२) मा अपराध पीडितलाई सामाजिक पुनःस्थापना र क्षतिपूर्तिसहितको न्याय पाउने हक हुने उल्लेख छ, आवास वा रोजगारी होइन।",
+      "en": "Article 21(2) states that crime victims have the right to justice with social rehabilitation and compensation, not housing or employment."
+     }
+    },
+    {
+     "text": {
+      "ne": "वैदेशिक रोजगारको विशेष अवसरसहितको न्याय",
+      "en": "Justice with special foreign employment opportunities"
+     },
+     "why": {
+      "ne": "स्रोतमा अपराध पीडितलाई सामाजिक पुनःस्थापना र क्षतिपूर्तिसहितको न्याय पाउने हक तोकिएको छ।",
+      "en": "The source specifies the right to justice with social rehabilitation and compensation for crime victims."
+     }
+    },
+    {
+     "text": {
+      "ne": "निःशुल्क उच्च शिक्षासहितको न्याय",
+      "en": "Justice with free higher education"
+     },
+     "why": {
+      "ne": "धारा २१(२) अनुसार क्षतिपूर्ति र सामाजिक पुनःस्थापनासहितको न्यायको हक दिइएको छ, उच्च शिक्षा होइन।",
+      "en": "According to Article 21(2), the right to justice with compensation and social rehabilitation is provided, not higher education."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा २१(२) अनुसार अपराध पीडितलाई कानून बमोजिम सामाजिक पुनःस्थापना र क्षतिपूर्तिसहितको न्याय पाउने हक हुन्छ।",
+    "en": "According to Article 21(2) of the Constitution of Nepal, a victim of crime shall have the right to justice along with social rehabilitation and compensation in accordance with law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा २१ (२)",
+    "en": "Article 21 (2)"
+   },
+   "basis": {
+    "chunkId": "REF-04-013",
+    "claim": "अपराध पीडितलाई कानून बमोजिम सामाजिक पुनःस्थापना र क्षतिपूर्तिसहितको न्याय पाउने हक हुनेछ।",
+    "quote": "(२) अपराध पीमडिलाई कानून बमोजजम सामाजजक पुनःस्थापना र क्षमिपूमिव सवििको न्याय पाउने िक िुने छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-76e48ba184",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ३१ को उपधारा (४) बमोजिम बहिरा र स्वर वा बोलाइ सम्बन्धी अपाङ्गता भएका नागरिकलाई के को माध्यमबाट कानून बमोजिम निःशुल्क शिक्षा पाउने हक हुनेछ?",
+    "en": "According to Article 31, Clause (4) of the Constitution of Nepal, through what medium shall citizens with hearing or speech impairment have the right to get free education in accordance with law?"
+   },
+   "correct": {
+    "ne": "सांकेतिक भाषाको माध्यमबाट",
+    "en": "Through the medium of sign language"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "ब्रेै ल लिपिको माध्यमबाट",
+      "en": "Through the medium of Braille script"
+     },
+     "why": {
+      "ne": "धारा ३१(४) अनुसार ब्रेल लिपि दृष्टिविहीन नागरिकका लागि र सांकेतिक भाषा बहिरा तथा स्वर/बोलाइ सम्बन्धी अपाङ्गता भएका नागरिकका लागि तोकिएको छ।",
+      "en": "Article 31(4) specifies Braille script for visually impaired citizens and sign language for hearing or speech impaired citizens."
+     }
+    },
+    {
+     "text": {
+      "ne": "मातृभाषाको माध्यमबाट",
+      "en": "Through the medium of mother tongue"
+     },
+     "why": {
+      "ne": "धारा ३१ को उपधारा (४) मा बहिरा र स्वर वा बोलाइ सम्बन्धी अपाङ्गता भएका नागरिकका लागि सांकेतिक भाषाको माध्यमबाट निःशुल्क शिक्षाको हक तोकिएको छ।",
+      "en": "Article 31, Clause (4) explicitly provides the right to free education through sign language for citizens with hearing or speech impairment."
+     }
+    },
+    {
+     "text": {
+      "ne": "अंग्रेजी भाषाको माध्यमबाट",
+      "en": "Through the medium of English language"
+     },
+     "why": {
+      "ne": "धारा ३१(४) मा सांकेतिक भाषाको माध्यमबाट शिक्षा पाउने हकको स्पष्ट व्यवस्था छ।",
+      "en": "Article 31(4) explicitly specifies education through the medium of sign language."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ३१ को उपधारा (४) मा बहिरा र स्वर वा बोलाइ सम्बन्धी अपाङ्गता भएका नागरिकलाई सांकेतिक भाषाको माध्यमबाट कानून बमोजिम निःशुल्क शिक्षा पाउने हक हुने व्यवस्था छ।",
+    "en": "Article 31, Clause (4) of the Constitution of Nepal guarantees that citizens with hearing or speech impairment shall have the right to get free education through sign language in accordance with law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ३१(४)",
+    "en": "Article 31(4)"
+   },
+   "basis": {
+    "chunkId": "REF-04-017",
+    "claim": "नेपालको संविधानको धारा ३१ को उपधारा (४) बमोजिम बहिरा र स्वर वा बोलाइ सम्बन्धी अपाङ्गता भएका नागरिकलाई सांकेतिक भाषाको माध्यमबाट कानून बमोजिम निःशुल्क शिक्षा पाउने हक हुनेछ।",
+    "quote": "(४) दृविवििीन नागररकलाई ब्र े लमलवप िथा बविरा र स्िर िा बोलाइ सम्बन्धी अपाििा भएका नागररकलाई सांक े मिक भार्ाको माध्यमबाट कानून बमोजजम मनःशुल्क जशक्षा पाउन े िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-7899b521f3",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ३१ को उपधारा (२) अनुसार प्रत्येक नागरिकलाई राज्यबाट आधारभूत तहसम्मको शिक्षा कस्तो पाउने हक हुनेछ?",
+    "en": "According to Article 31, Clause (2) of the Constitution of Nepal, what right does every citizen have regarding education up to the basic level from the State?"
+   },
+   "correct": {
+    "ne": "अनिवार्य र निःशुल्क",
+    "en": "Compulsory and free"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "ऐच्छिक र शुल्कसहित",
+      "en": "Optional and paid"
+     },
+     "why": {
+      "ne": "धारा ३१ (२) मा आधारभूत तहसम्मको शिक्षा अनिवार्य र निःशुल्क पाउने हक हुने उल्लेख छ।",
+      "en": "Article 31(2) states that education up to the basic level shall be compulsory and free."
+     }
+    },
+    {
+     "text": {
+      "ne": "केवल विशेष शुल्क तिरेर मात्र पाउने",
+      "en": "Obtainable only by paying a special fee"
+     },
+     "why": {
+      "ne": "धारा ३१ को उपधारा (२) ले आधारभूत तहसम्मको शिक्षा अनिवार्य र निःशुल्क पाउने हकको व्यवस्था गरेको छ।",
+      "en": "Article 31(2) guarantees compulsory and free education up to the basic level."
+     }
+    },
+    {
+     "text": {
+      "ne": "अंशदानमा आधारित व्यावसायिक तहको",
+      "en": "Contribution-based vocational level"
+     },
+     "why": {
+      "ne": "धारा ३१ (२) अनुसार आधारभूत तहसम्मको शिक्षा अनिवार्य र निःशुल्क हुने व्यवस्था छ।",
+      "en": "According to Article 31(2), education up to the basic level is compulsory and free."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ३१ को उपधारा (२) अनुसार प्रत्येक नागरिकलाई राज्यबाट आधारभूत तहसम्मको शिक्षा अनिवार्य र निःशुल्क तथा माध्यमिक तहसम्मको शिक्षा निःशुल्क पाउने हक हुनेछ।",
+    "en": "According to Article 31, Clause (2) of the Constitution of Nepal, every citizen has the right to get compulsory and free education up to the basic level, and free education up to the secondary level from the State."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ३१",
+    "en": "Article 31"
+   },
+   "basis": {
+    "chunkId": "REF-04-017",
+    "claim": "नेपालको संविधानको धारा ३१ को उपधारा (२) अनुसार प्रत्येक नागरिकलाई राज्यबाट आधारभूत तहसम्मको शिक्षा अनिवार्य र निःशुल्क पाउने हक हुनेछ।",
+    "quote": "(२) प्रत्य ेक नागररकलाई राज्यबाट आधारभूि ििसम्मको जशक्षा अमनिायव र मनःशुल्क िथा माध्यममक ििसम्मको जशक्षा मनःशुल्क पाउन े िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-79a9352f20",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ३६ को उपधारा (३) बमोजिम प्रत्येक नागरिकलाई के को हक हुनेछ?",
+    "en": "According to Article 36, Clause (3) of the Constitution of Nepal, what right shall every citizen have?"
+   },
+   "correct": {
+    "ne": "कानून बमोजिम खाद्य सम्प्रभुताको हक",
+    "en": "Right to food sovereignty in accordance with law"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "निःशुल्क खाद्य सामग्री प्राप्त गर्ने हक",
+      "en": "Right to receive free food materials"
+     },
+     "why": {
+      "ne": "धारा ३६ को उपधारा (३) मा कानून बमोजिम खाद्य सम्प्रभुताको हक हुने व्यवस्था छ, निःशुल्क खाद्य सामग्री प्राप्त गर्ने हक भनी उल्लेख गरिएको छैन।",
+      "en": "Article 36, Clause (3) provides for the right to food sovereignty in accordance with law, not the right to receive free food materials."
+     }
+    },
+    {
+     "text": {
+      "ne": "प्रत्येक जिल्लामा खाद्यान्न भण्डारण केन्द्र स्थापना गर्ने हक",
+      "en": "Right to establish food storage centers in every district"
+     },
+     "why": {
+      "ne": "धारा ३६(३) मा प्रत्येक नागरिकलाई कानून बमोजिम खाद्य सम्प्रभुताको हक हुने स्पष्ट छ, भण्डारण केन्द्र स्थापना गर्ने हक भनिएको छैन।",
+      "en": "Article 36(3) clearly guarantees the right to food sovereignty in accordance with law, not the right to establish storage centers."
+     }
+    },
+    {
+     "text": {
+      "ne": "कृषि भूमिको अनिवार्य स्वामित्व पाउने हक",
+      "en": "Right to mandatory ownership of agricultural land"
+     },
+     "why": {
+      "ne": "धारा ३६(३) ले खाद्य सम्प्रभुताको हकको व्यवस्था गरेको छ, कृषि भूमिको अनिवार्य स्वामित्व पाउने हक उल्लेख गर्दैन।",
+      "en": "Article 36(3) provides for the right to food sovereignty, not mandatory ownership of agricultural land."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ३६ को उपधारा (३) मा प्रत्येक नागरिकलाई कानून बमोजिम खाद्य सम्प्रभुताको हक हुनेछ भनी स्पष्ट व्यवस्था गरिएको छ।",
+    "en": "Article 36, Clause (3) of the Constitution of Nepal explicitly states that every citizen shall have the right to food sovereignty in accordance with law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ३६(३)",
+    "en": "Article 36(3)"
+   },
+   "basis": {
+    "chunkId": "REF-04-019",
+    "claim": "नेपालको संविधानको धारा ३६ को उपधारा (३) बमोजिम प्रत्येक नागरिकलाई कानून बमोजिम खाद्य सम्प्रभुताको हक हुनेछ।",
+    "quote": "(३) प्रत्य े क नागररकलाई कानून बमोजजम खाद्य सम्प्रभुिाको िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-7bdf4c5df7",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ३५ को उपधारा (४) बमोजिम प्रत्येक नागरिकलाई कुन विषयमा पहुँचको हक हुनेछ?",
+    "en": "According to Article 35, Clause (4) of the Constitution of Nepal, what access right shall every citizen have?"
+   },
+   "correct": {
+    "ne": "स्वच्छ खानेपानी तथा सरसफाइमा पहुँचको हक",
+    "en": "Right to access to clean drinking water and sanitation"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "निःशुल्क खानेपानी धारा जडानमा पहुँचको हक",
+      "en": "Right to access to free drinking water tap connection"
+     },
+     "why": {
+      "ne": "धारा ३५(४) मा स्वच्छ खानेपानी तथा सरसफाइमा पहुँचको हक हुने उल्लेख छ, निःशुल्क धारा जडानको हक भनिएको छैन।",
+      "en": "Article 35(4) mentions access to clean drinking water and sanitation, not free tap connection."
+     }
+    },
+    {
+     "text": {
+      "ne": "सम्पूर्ण स्वास्थ्य उपचार निःशुल्क पाउने पहुँचको हक",
+      "en": "Right to access to completely free medical treatment"
+     },
+     "why": {
+      "ne": "धारा ३५(४) मा स्वच्छ खानेपानी तथा सरसफाइमा पहुँचको हक तोकिएको छ, सम्पूर्ण उपचार निःशुल्क पाउने विषय यस उपधारामा छैन।",
+      "en": "Article 35(4) specifies access to clean drinking water and sanitation, not completely free treatment."
+     }
+    },
+    {
+     "text": {
+      "ne": "निजी ढल प्रणाली निर्माण गर्ने पहुँचको हक",
+      "en": "Right to access to construct private sewage systems"
+     },
+     "why": {
+      "ne": "संविधानको धारा ३५ को उपधारा (४) मा स्वच्छ खानेपानी तथा सरसफाइमा पहुँचको हक हुने उल्लेख गरिएको छ।",
+      "en": "Article 35, Clause (4) of the Constitution states the right to access to clean drinking water and sanitation."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ३५ को उपधारा (४) मा प्रत्येक नागरिकलाई स्वच्छ खानेपानी तथा सरसफाइमा पहुँचको हक हुने व्यवस्था गरिएको छ।",
+    "en": "Article 35, Clause (4) of the Constitution of Nepal provides that every citizen shall have the right to access to clean drinking water and sanitation."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ३५(४)",
+    "en": "Article 35(4)"
+   },
+   "basis": {
+    "chunkId": "REF-04-019",
+    "claim": "नेपालको संविधानको धारा ३५ को उपधारा (४) बमोजिम प्रत्येक नागरिकलाई स्वच्छ खानेपानी तथा सरसफाइमा पहुँचको हक हुनेछ।",
+    "quote": "(४) प्रत्य े क नागररकलाई स्िच्छ खान े पानी िथा सरसफाइमा पि ु ँ चको िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-8f572ffc45",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ३० (२) अनुसार वातावरणीय प्रदूषण वा ह्रासबाट हुने क्षतिबापत पीडितलाई कसबाट कानून बमोजिम क्षतिपूर्ति पाउने हक हुनेछ?",
+    "en": "According to Article 30(2) of the Constitution of Nepal, from whom does a victim have the right to receive compensation in accordance with law for damage caused by environmental pollution or degradation?"
+   },
+   "correct": {
+    "ne": "प्रदूषकबाट",
+    "en": "From the polluter"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "स्थानीय वडा समितिबाट",
+      "en": "From the local ward committee"
+     },
+     "why": {
+      "ne": "धारा ३० को उपधारा (२) मा क्षतिबापत पीडितलाई प्रदूषकबाट क्षतिपूर्ति पाउने हक हुने स्पष्ट उल्लेख छ।",
+      "en": "Article 30(2) explicitly states that the victim has the right to receive compensation from the polluter."
+     }
+    },
+    {
+     "text": {
+      "ne": "छिमेकी देशको सरकारबाट",
+      "en": "From the government of a neighboring country"
+     },
+     "why": {
+      "ne": "संविधानको धारा ३०(२) अनुसार क्षतिबापत पीडितले प्रदूषकबाट क्षतिपूर्ति पाउने हक हुन्छ।",
+      "en": "According to Article 30(2) of the Constitution, the victim has the right to compensation from the polluter."
+     }
+    },
+    {
+     "text": {
+      "ne": "अन्तर्राष्ट्रिय वातावरणीय कोषबाट",
+      "en": "From the international environmental fund"
+     },
+     "why": {
+      "ne": "धारा ३०(२) ले वातावरणीय प्रदूषण वा ह्रासबाट हुने क्षतिबापत पीडितलाई प्रदूषकबाटै क्षतिपूर्ति पाउने हक प्रदान गरेको छ।",
+      "en": "Article 30(2) grants the victim the right to receive compensation for environmental pollution or degradation damage directly from the polluter."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ३० को उपधारा (२) अनुसार वातावरणीय प्रदूषण वा ह्रासबाट हुने क्षतिबापत पीडितलाई प्रदूषकबाट कानून बमोजिम क्षतिपूर्ति पाउने हक हुनेछ। यसै धाराको उपधारा (१) ले प्रत्येक नागरिकलाई स्वच्छ र स्वस्थ वातावरणमा बाँच्न पाउने हक प्रदान गरेको छ।",
+    "en": "According to Article 30, Clause (2) of the Constitution of Nepal, a victim of damage resulting from environmental pollution or degradation has the right to obtain compensation from the polluter in accordance with law. Clause (1) of the same article guarantees every citizen the right to live in a clean and healthy environment."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ३०",
+    "en": "Article 30"
+   },
+   "basis": {
+    "chunkId": "REF-04-017",
+    "claim": "नेपालको संविधानको धारा ३० को उपधारा (२) अनुसार वातावरणीय प्रदूषण वा ह्रासबाट हुने क्षतिबापत पीडितलाई प्रदूषकबाट कानून बमोजिम क्षतिपूर्ति पाउने हक हुनेछ।",
+    "quote": "(२) िािािरणीय प्रदूर्ण िा ह्रासबाट ि ु न े क्षमिबापि पीमडिलाई प्रदूर्कबाट कानून बमोजजम क्षमिपूमिव पाउन े िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-8fac4d590d",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ५१ को उपधारा (ग) को देहाय (७) अनुसार सामाजिक र सांस्कृतिक रूपान्तरण सम्बन्धी नीति अन्तर्गत राज्यले कुन नीति अवलम्बन गर्नेछ?",
+    "en": "According to Article 51, clause (c), sub-clause (7) of the Constitution of Nepal, under the policy relating to social and cultural transformation, which policy shall the State adopt?"
+   },
+   "correct": {
+    "ne": "बहुभाषिक नीति",
+    "en": "Multilingual policy"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "एकभाषिक नीति",
+      "en": "Monolingual policy"
+     },
+     "why": {
+      "ne": "धारा ५१ (ग) (७) मा स्पष्ट रूपमा बहुभाषिक नीति अवलम्बन गर्ने उल्लेख छ, एकभाषिक नीति होइन।",
+      "en": "Sub-clause (7) of Article 51 (c) explicitly mentions adopting a multilingual policy, not a monolingual policy."
+     }
+    },
+    {
+     "text": {
+      "ne": "विदेशी भाषा अनिवार्य गर्ने नीति",
+      "en": "Policy of making foreign languages mandatory"
+     },
+     "why": {
+      "ne": "धारा ५१ (ग) (७) मा बहुभाषिक नीति अवलम्बन गर्ने भनिएको छ, विदेशी भाषा अनिवार्य गर्ने नीति होइन।",
+      "en": "Sub-clause (7) of Article 51 (c) states adopting a multilingual policy, not a policy of making foreign languages mandatory."
+     }
+    },
+    {
+     "text": {
+      "ne": "स्थानीय भाषा निषेध गर्ने नीति",
+      "en": "Policy of prohibiting local languages"
+     },
+     "why": {
+      "ne": "धारा ५१ (ग) (७) अनुसार राज्यले बहुभाषिक नीति अवलम्बन गर्नेछ, स्थानीय भाषा निषेध गर्ने नीति होइन।",
+      "en": "According to sub-clause (7) of Article 51 (c), the State shall adopt a multilingual policy, not a policy of prohibiting local languages."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ५१ को उपधारा (ग) अनुसार सामाजिक र सांस्कृतिक रूपान्तरण सम्बन्धी नीति तोकिएको छ। सोही उपधाराको देहाय (७) मा राज्यले बहुभाषिक नीति अवलम्बन गर्ने व्यवस्था गरिएको छ।",
+    "en": "Policy relating to social and cultural transformation is specified under Article 51, clause (c) of the Constitution of Nepal. Sub-clause (7) of the same clause provides that the State shall adopt a multilingual policy."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ५१ (ग) (७)",
+    "en": "Article 51 (ग) (7)"
+   },
+   "basis": {
+    "chunkId": "REF-04-027",
+    "claim": "नेपालको संविधानको धारा ५१ को उपधारा (ग) को देहाय (७) अनुसार राज्यले बहुभाषिक नीति अवलम्बन गर्नेछ।",
+    "quote": "(७) बि ु भावर्क नीमि अिलम्बन गने ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-9be4cfdf63",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ५१ को उपधारा (घ) को देहाय (१) अनुसार, राज्यले कुन-कुन क्षेत्रको सहभागिता र स्वतन्त्र विकास मार्फत राष्ट्रिय अर्थतन्त्र सुदृढ गर्ने नीति लिनेछ?",
+    "en": "According to Article 51, clause (d), sub-clause (1) of the Constitution of Nepal, through the participation and independent development of which sectors shall the State adopt a policy to strengthen the national economy?"
+   },
+   "correct": {
+    "ne": "सार्वजनिक, निजी र सहकारी क्षेत्र",
+    "en": "Public, private, and cooperative sectors"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "सार्वजनिक र वैदेशिक क्षेत्र मात्र",
+      "en": "Only public and foreign sectors"
+     },
+     "why": {
+      "ne": "धारा ५१ (घ) (१) मा सार्वजनिक, निजी र सहकारी क्षेत्र गरी तीनवटै क्षेत्रको सहभागिता र विकासबाट अर्थतन्त्र सुदृढ गर्ने उल्लेख छ।",
+      "en": "Sub-clause (1) of Article 51 (d) mentions strengthening the economy through the participation and development of public, private, and cooperative sectors."
+     }
+    },
+    {
+     "text": {
+      "ne": "निजी र बहुराष्ट्रिय कम्पनी क्षेत्र मात्र",
+      "en": "Only private and multinational company sectors"
+     },
+     "why": {
+      "ne": "संविधानको धारा ५१ (घ) (१) अनुसार सार्वजनिक, निजी र सहकारी क्षेत्रको सहभागिता मार्फत अर्थतन्त्र सुदृढ गरिनेछ, बहुराष्ट्रिय कम्पनी मात्र होइन।",
+      "en": "According to Article 51 (d) (1) of the Constitution, the economy shall be strengthened through the participation of public, private, and cooperative sectors, not multinational companies only."
+     }
+    },
+    {
+     "text": {
+      "ne": "सरकारी र गैरसरकारी संस्था क्षेत्र मात्र",
+      "en": "Only government and non-governmental organization sectors"
+     },
+     "why": {
+      "ne": "धारा ५१ (घ) (१) मा अर्थ, उद्योग र वाणिज्य सम्बन्धी नीति अन्तर्गत सार्वजनिक, निजी र सहकारी क्षेत्रको सहभागिता तोकिएको छ।",
+      "en": "Under the policy relating to economy, industry, and commerce in Article 51 (d) (1), participation of public, private, and cooperative sectors is specified."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ५१ को उपधारा (घ) अन्तर्गत अर्थ, उद्योग र वाणिज्य सम्बन्धी नीति तोकिएको छ। जसको देहाय (१) अनुसार सार्वजनिक, निजी र सहकारी क्षेत्रको सहभागिता र स्वतन्त्र विकास मार्फत राष्ट्रिय अर्थतन्त्र सुदृढ गर्ने नीति राज्यले अवलम्बन गर्नेछ।",
+    "en": "Policy relating to economy, industry, and commerce is specified under Article 51, clause (d) of the Constitution of Nepal. According to sub-clause (1) thereof, the State shall adopt a policy to strengthen the national economy through the participation and independent development of public, private, and cooperative sectors."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ५१ (घ) (१)",
+    "en": "Article 51 (घ) (1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-027",
+    "claim": "नेपालको संविधानको धारा ५१ को उपधारा (घ) को देहाय (१) अनुसार सार्वजनिक, निजी र सहकारी क्षेत्रको सहभागिता र स्वतन्त्र विकास मार्फत राष्ट्रिय अर्थतन्त्र सुदृढ गरिनेछ।",
+    "quote": "(१) सािवजमनक, मनजी र सिकारी क्षेत्रको सिभामगिा र स्ििन्त्र विकास माफव ि राविय अथविन्त्र सुदृढ गने,"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-9c79b19d95",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधान अनुसार प्रत्येक नागरिकलाई कुन विषयको सूचना माग्ने र पाउने हक हुनेछ?",
+    "en": "According to the Constitution of Nepal, every citizen has the right to demand and receive information on which of the following subjects?"
+   },
+   "correct": {
+    "ne": "आफ्नो वा सार्वजनिक सरोकारको कुनै पनि विषयको सूचना",
+    "en": "Information on any subject of their own or of public concern"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "व्यक्तिगत वा घरायसी सरोकारको सूचना मात्र",
+      "en": "Only information of personal or household concern"
+     },
+     "why": {
+      "ne": "संविधानको धारा २७ मा आफ्नो वा सार्वजनिक सरोकारको विषयको सूचना माग्ने र पाउने हक उल्लेख छ।",
+      "en": "Article 27 of the Constitution specifies the right to demand and receive information on matters of one's own or of public concern."
+     }
+    },
+    {
+     "text": {
+      "ne": "गैर-सरकारी संस्थाको गोप्य प्रतिवेदन मात्र",
+      "en": "Only confidential reports of non-governmental organizations"
+     },
+     "why": {
+      "ne": "धारा २७ ले नागरिकलाई आफ्नो वा सार्वजनिक सरोकारको विषयको सूचना माग्ने र पाउने हक प्रदान गरेको छ, गैर-सरकारी संस्थाको गोप्य प्रतिवेदन मात्र होइन।",
+      "en": "Article 27 grants citizens the right to information of their own or public concern, not exclusively confidential reports of NGOs."
+     }
+    },
+    {
+     "text": {
+      "ne": "विदेशी निकायको आन्तरिक प्रशासनिक विवरण मात्र",
+      "en": "Only internal administrative details of foreign bodies"
+     },
+     "why": {
+      "ne": "संविधानको धारा २७ मा आफ्नो वा सार्वजनिक सरोकारको विषयको सूचना माग्ने र पाउने हकको व्यवस्था गरिएको छ।",
+      "en": "Article 27 provides for the right to information regarding matters of one's own or public concern."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा २७ अनुसार प्रत्येक नागरिकलाई आफ्नो वा सार्वजनिक सरोकारको कुनै पनि विषयको सूचना माग्ने र पाउने हक हुन्छ। तर कानून बमोजिम गोप्य राख्नु पर्ने सूचनाको जानकारी दिन कसैलाई बाध्य पारिने छैन।",
+    "en": "According to Article 27 of the Constitution of Nepal, every citizen has the right to demand and receive information on any subject of his or her own or of public concern. However, no person shall be compelled to provide information on any matter that is required by law to be kept confidential."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा २७",
+    "en": "Article 27"
+   },
+   "basis": {
+    "chunkId": "REF-04-016",
+    "claim": "नेपालको संविधानको धारा २७ अनुसार प्रत्येक नागरिकलाई आफ्नो वा सार्वजनिक सरोकारको कुनै पनि विषयको सूचना माग्ने र पाउने हक हुनेछ।",
+    "quote": "प्रत्य े क नागररकलाई आफ्नो िा सािवजमनक सरोकारको कुन ै पमन विर्यको सूचना माग्न े र पाउन े िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-9f7149d11a",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा २८ बमोजिम कुन विषयको गोपनीयता कानून बमोजिम बाहेक अनतिक्रम्य हुनेछ?",
+    "en": "According to Article 28 of the Constitution of Nepal, the privacy of which matters shall be inviolable except as provided by law?"
+   },
+   "correct": {
+    "ne": "व्यक्तिको जीउ, आवास, सम्पत्ति, लिखित, तथ्याङ्क, पत्राचार र चरित्र सम्बन्धी विषय",
+    "en": "Matters relating to a person's body, residence, property, document, data, correspondence, and character"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "केवल सरकारी कार्यालयको आय-व्यय सम्बन्धी विवरण",
+      "en": "Only the income and expenditure details of government offices"
+     },
+     "why": {
+      "ne": "धारा २८ ले व्यक्तिको जीउ, आवास, सम्पत्ति, लिखित, तथ्याङ्क, पत्राचार र चरित्र सम्बन्धी विषयको गोपनीयता अनतिक्रम्य हुने व्यवस्था गरेको छ।",
+      "en": "Article 28 provides that the privacy of a person's body, residence, property, document, data, correspondence, and character shall be inviolable."
+     }
+    },
+    {
+     "text": {
+      "ne": "व्यापारिक प्रतिष्ठानको नाफा-नोक्सानको हिसाब मात्र",
+      "en": "Only the profit and loss accounts of commercial establishments"
+     },
+     "why": {
+      "ne": "धारा २८ ले व्यक्तिको जीउ, आवास, सम्पत्ति, लिखित, तथ्याङ्क, पत्राचार र चरित्र सम्बन्धी विषयको गोपनीयता अनतिक्रम्य हुने उल्लेख गर्दछ।",
+      "en": "Article 28 states that the privacy of a person's body, residence, property, document, data, correspondence, and character is inviolable."
+     }
+    },
+    {
+     "text": {
+      "ne": "केवल सार्वजनिक यातायातको सवारी सञ्चालन तालिका",
+      "en": "Only the public transport vehicle operation schedules"
+     },
+     "why": {
+      "ne": "धारा २८ मा व्यक्तिको जीउ, आवास, सम्पत्ति, लिखित, तथ्याङ्क, पत्राचार र चरित्रको गोपनीयता कानून बमोजिम बाहेक अनतिक्रम्य हुने उल्लेख छ।",
+      "en": "Article 28 specifies that the privacy of a person's body, residence, property, document, data, correspondence, and character shall be inviolable except as provided by law."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा २८ (गोपनीयताको हक) अनुसार कुनै पनि व्यक्तिको जीउ, आवास, सम्पत्ति, लिखित, तथ्याङ्क, पत्राचार र चरित्र सम्बन्धी विषयको गोपनीयता कानून बमोजिम बाहेक अनतिक्रम्य हुनेछ।",
+    "en": "According to Article 28 (Right to privacy) of the Constitution of Nepal, the privacy of any person regarding their body, residence, property, document, data, correspondence, and character shall be inviolable, except as provided by law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा २८",
+    "en": "Article 28"
+   },
+   "basis": {
+    "chunkId": "REF-04-016",
+    "claim": "नेपालको संविधानको धारा २८ अनुसार व्यक्तिको जीउ, आवास, सम्पत्ति, लिखित, तथ्याङ्क, पत्राचार र चरित्र सम्बन्धी विषयको गोपनीयता कानून बमोजिम बाहेक अनतिक्रम्य हुनेछ।",
+    "quote": "कुन ै पमन व्यजक्तको जीउ, आिास, सम्पजत्त, मलखि, ि्याङ्क, पत्राचार र चररत्र सम्बन्धी विर्यको गोपनीयिा कानून बमोजजम बाि े क अनमिक्रम्य ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-a1c944c3cf",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधान अनुसार सार्क सदस्य राष्ट्र बाहेक अन्य विदेशी मुलुकमा बसोबास गरेका, साबिकमा वंशज वा जन्मको आधारमा नेपाली नागरिक रहेका व्यक्तिलाई सङ्घीय कानून बमोजिम कस्ता अधिकार उपभोग गर्न पाउने गरी गैरआवासीय नेपाली नागरिकता प्रदान गर्न सकिन्छ?",
+    "en": "According to the Constitution of Nepal, what rights may be enjoyed by a person residing in a country other than a SAARC member state who acquires Non-Resident Nepali citizenship in accordance with federal law?"
+   },
+   "correct": {
+    "ne": "आर्थिक, सामाजिक र सांस्कृतिक अधिकार",
+    "en": "Economic, social, and cultural rights"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "राजनीतिक, आर्थिक र नागरिक अधिकार",
+      "en": "Political, economic, and civil rights"
+     },
+     "why": {
+      "ne": "संविधानको धारा १४ मा गैरआवासीय नेपाली नागरिकता प्राप्त गर्दा राजनीतिक अधिकार नभई आर्थिक, सामाजिक र सांस्कृतिक अधिकार मात्र उपभोग गर्न पाउने व्यवस्था छ।",
+      "en": "Article 14 of the Constitution provides for the enjoyment of economic, social, and cultural rights, not political rights, when acquiring Non-Resident Nepali citizenship."
+     }
+    },
+    {
+     "text": {
+      "ne": "राजनीतिक र प्रशासनिक अधिकार",
+      "en": "Political and administrative rights"
+     },
+     "why": {
+      "ne": "संविधानको धारा १४ मा आर्थिक, सामाजिक र सांस्कृतिक अधिकार उपभोग गर्न पाउने उल्लेख छ, राजनीतिक वा प्रशासनिक अधिकार होइन।",
+      "en": "Article 14 specifies the enjoyment of economic, social, and cultural rights, not political or administrative rights."
+     }
+    },
+    {
+     "text": {
+      "ne": "केवल सांस्कृतिक र धार्मिक अधिकार",
+      "en": "Only cultural and religious rights"
+     },
+     "why": {
+      "ne": "संविधान अनुसार आर्थिक, सामाजिक र सांस्कृतिक गरी तीन प्रकारका अधिकार उपभोग गर्न पाउने व्यवस्था गरिएको छ।",
+      "en": "According to the Constitution, provisions are made to enjoy three types of rights: economic, social, and cultural."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा १४ अनुसार सार्क सदस्य राष्ट्र बाहेकका देशमा बसोबास गरेका र साबिकमा वंशज वा जन्मको आधारमा नेपाली नागरिक रहेका व्यक्ति वा निजको आमा, बाबु, बाजे, बज्यै नेपाली नागरिक रही पछि विदेशी नागरिकता प्राप्त गरेको व्यक्तिलाई सङ्घीय कानून बमोजिम गैरआवासीय नेपाली नागरिकता प्रदान गर्न सकिन्छ। यस्तो नागरिकता प्राप्त गर्ने व्यक्तिले आर्थिक, सामाजिक र सांस्कृतिक अधिकार उपभोग गर्न पाउँछन्।",
+    "en": "According to Article 14 of the Constitution of Nepal, a person residing in a country other than a SAARC member state who acquired foreign citizenship after being a citizen of Nepal by descent or birth, or whose father, mother, grandfather, or grandmother was a citizen, may be granted Non-Resident Nepali citizenship under federal law. A person acquiring such citizenship is entitled to enjoy economic, social, and cultural rights."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा १४",
+    "en": "Article 14"
+   },
+   "basis": {
+    "chunkId": "REF-04-006",
+    "claim": "नेपालको संविधानको धारा १४ अनुसार गैरआवासीय नेपाली नागरिकता प्राप्त गर्ने व्यक्तिले आर्थिक, सामाजिक र सांस्कृतिक अधिकार उपभोग गर्न पाउनेछन्।",
+    "quote": "१४. ग ै रआिासीय न े पाली नागररकिा प्रदान गनव सवकन े ः विद े शी मुलुकको नागररकिा प्राप् ि गर े को दजक्षण एजशयाली क्षेत्रीय सियोग सिठनको सदस्य राि बाि े कका द े शमा बसोबास गर े को सामबकमा ि ं शजको िा जन्मको आधारमा मनज िा मनजको बाबु िा आमा, बाज े िा बज्य ै न े पालको नागररक रिी पमछ विद े शी मुलुकको नागररकिा प्राप् ि गर े को व्यजक्तलाई स ं घीय कानून बमोजजम आमथवक, सामाजजक र सांस्कृ मिक अमधकार उपभोग गनव पाउन े गरी न े पालको ग ै रआिासीय नागररकिा प्रदान गनव सवकन े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-a605625adf",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा १० को उपधारा (२) बमोजिम नेपालमा कस्तो नागरिकताको व्यवस्था गरिएको छ?",
+    "en": "According to Article 10, Clause (2) of the Constitution of Nepal, what type of citizenship is provided in Nepal?"
+   },
+   "correct": {
+    "ne": "प्रादेशिक पहिचान सहितको एकल संघीय नागरिकता",
+    "en": "Single federal citizenship with provincial identity"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "प्रादेशिक पहिचान बिनाको दोहोरो नागरिकता",
+      "en": "Dual citizenship without provincial identity"
+     },
+     "why": {
+      "ne": "धारा १०(२) मा दोहोरो नागरिकता नभई प्रादेशिक पहिचान सहितको एकल संघीय नागरिकताको व्यवस्था गरिएको छ।",
+      "en": "Article 10(2) provides for single federal citizenship with provincial identity, not dual citizenship."
+     }
+    },
+    {
+     "text": {
+      "ne": "बहु-नागरकता प्रणाली",
+      "en": "Multiple citizenship system"
+     },
+     "why": {
+      "ne": "संविधानको धारा १०(२) मा बहु-नागरिकता नभई एकल संघीय नागरिकताको व्यवस्था छ।",
+      "en": "Article 10(2) of the constitution provides for single federal citizenship, not a multiple citizenship system."
+     }
+    },
+    {
+     "text": {
+      "ne": "प्रदेश अनुसार फरक-फरक प्रादेशिक नागरिकता",
+      "en": "Separate provincial citizenship according to each province"
+     },
+     "why": {
+      "ne": "धारा १०(२) ले प्रादेशिक पहिचान सहितको एकल संघीय नागरिकताको व्यवस्था गरेको छ, छुट्टाछुट्टै प्रादेशिक नागरिकताको होइन।",
+      "en": "Article 10(2) provides for single federal citizenship with provincial identity, not separate provincial citizenship."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा १० को उपधारा (२) मा नेपालमा प्रादेशिक पहिचान सहितको एकल संघीय नागरिकताको व्यवस्था गरिएको उल्लेख छ। त्यसैले यो विकल्प सही छ।",
+    "en": "Article 10, Clause (2) of the Constitution of Nepal states that provision has been made for single federal citizenship with provincial identity in Nepal. Therefore, this option is correct."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा १०(२)",
+    "en": "Article 10(2)"
+   },
+   "basis": {
+    "chunkId": "REF-04-004",
+    "claim": "नेपालमा प्रादेशिक पहिचान सहितको एकल संघीय नागरिकताको व्यवस्था गरिएको छ।",
+    "quote": "न े पालमा प्राद े जशक पविचान सवििको एकल स ं घीय नागररकिाको व्यिस्था गररएको छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-afd8aeafe9",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधान अनुसार, निवारक नजरबन्दमा रहेको व्यक्तिको स्थितिको बारेमा निजको परिवार वा नजिकको नातेदारलाई तत्काल जानकारी दिनुपर्ने व्यवस्था कसको हकमा लागू हुँदैन?",
+    "en": "According to the Constitution of Nepal, the provision requiring immediate information to be given to family members or close relatives about the status of a person under preventive detention does not apply in the case of whom?"
+   },
+   "correct": {
+    "ne": "शत्रु देशको नागरिक",
+    "en": "A citizen of an enemy state"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "विदेशी पर्यटक",
+      "en": "Foreign tourists"
+     },
+     "why": {
+      "ne": "स्रोत अनुसार यो उपधारा शत्रु देशको नागरिकका हकमा मात्र लागू हुँदैन, सामान्य विदेशी पर्यटकका हकमा होइन।",
+      "en": "According to the source, this clause does not apply specifically in the case of a citizen of an enemy state, not general foreign tourists."
+     }
+    },
+    {
+     "text": {
+      "ne": "गैरआवासीय नेपाली नागरिक",
+      "en": "Non-resident Nepali citizens"
+     },
+     "why": {
+      "ne": "संविधानको धारा २३(२) अनुसार यो छुट शत्रु देशको नागरिकका हकमा मात्र तोकिएको छ।",
+      "en": "According to Article 23(2) of the constitution, this exception is specified only for citizens of an enemy state."
+     }
+    },
+    {
+     "text": {
+      "ne": "निजामती कर्मचारी",
+      "en": "Civil servants"
+     },
+     "why": {
+      "ne": "स्रोतमा स्पष्ट रूपमा शत्रु देशको नागरिकका हकमा यो उपधारा लागू नहुने भनिएको छ।",
+      "en": "The source explicitly states that this sub-clause shall not apply to a citizen of an enemy state."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा २३(२) बमोजिम निवारक नजरबन्दमा रहेको व्यक्तिको परिवार वा नातेदारलाई जानकारी दिनुपर्ने व्यवस्था शत्रु देशको नागरिकको हकमा लागू हुँदैन।",
+    "en": "According to Article 23(2) of the Constitution of Nepal, the provision to inform family members or relatives of a person held in preventive detention does not apply to a citizen of an enemy state."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा २३ (२)",
+    "en": "Article 23 (2)"
+   },
+   "basis": {
+    "chunkId": "REF-04-013",
+    "claim": "निवारक नजरबन्दमा रहेको व्यक्तिको बारेमा परिवारलाई जानकारी दिनुपर्ने उपधारा शत्रु देशको नागरिकका हकमा लागू हुने छैन।",
+    "quote": "(२) उपधारा (१) बमोजजम मनिारक नजरबन्दमा रिे को व्यजक्तका जस्थमिको बारे मा मनजको पररिारका सदस्य िा नजजकको नाते दारलाई कानून बमोजजम ित्काल जानकारी ददनु पनेछ । िर शत्रु दे शको नागररकका िकमा यो उपधारा लागू िुने छै न ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-b1f85da8b3",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ३९ को उपधारा (९) अनुसार, असहाय, अनाथ, अपाङ्गता भएका, द्वन्द्वपीडित, विस्थापित एवं जोखिममा रहेका बालबालिकालाई राज्यबाट के पाउने हक हुनेछ?",
+    "en": "According to Article 39, Clause (9) of the Constitution of Nepal, what right shall helpless, orphan, disabled, conflict-victim, displaced and at-risk children have to receive from the State?"
+   },
+   "correct": {
+    "ne": "विशेष संरक्षण र सुविधा",
+    "en": "Special protection and facility"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "अनिवार्य वैदेशिक छात्रवृत्ति",
+      "en": "Mandatory foreign scholarship"
+     },
+     "why": {
+      "ne": "धारा ३९ (९) मा राज्यबाट विशेष संरक्षण र सुविधा पाउने हक हुने उल्लेख छ।",
+      "en": "Article 39 (9) states the right to receive special protection and facilities from the State."
+     }
+    },
+    {
+     "text": {
+      "ne": "आजीवन सामाजिक भत्ता मात्र",
+      "en": "Lifelong social allowance only"
+     },
+     "why": {
+      "ne": "धारा ३९ (९) ले विशेष संरक्षण र सुविधा पाउने हकको व्यवस्था गरेको छ।",
+      "en": "Article 39 (9) provides for the right to receive special protection and facility."
+     }
+    },
+    {
+     "text": {
+      "ne": "निःशुल्क आवासीय घर",
+      "en": "Free residential house"
+     },
+     "why": {
+      "ne": "धारा ३९ (९) मा विशेष संरक्षण र सुविधा पाउने हक तोकिएको छ।",
+      "en": "Article 39 (9) specifies the right to receive special protection and facility."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ३९ को उपधारा (९) अनुसार असहाय, अनाथ, अपाङ्गता भएका, द्वन्द्वपीडित, विस्थापित एवं जोखिममा रहेका बालबालिकालाई राज्यबाट विशेष संरक्षण र सुविधा पाउने हक हुन्छ। त्यसैले सही विकल्प विशेष संरक्षण र सुविधा हो।",
+    "en": "According to Article 39, Clause (9) of the Constitution of Nepal, helpless, orphan, disabled, conflict-victim, displaced and at-risk children have the right to receive special protection and facilities from the State. Therefore, special protection and facility is the correct option."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ३९ (९)",
+    "en": "Article 39 (9)"
+   },
+   "basis": {
+    "chunkId": "REF-04-021",
+    "claim": "असहाय, अनाथ, अपाङ्गता भएका, द्वन्द्वपीडित, विस्थापित एवं जोखिममा रहेका बालबालिकालाई राज्यबाट विशेष संरक्षण र सुविधा पाउने हक हुनेछ।",
+    "quote": "(९) असिाय, अनाथ, अपाििा भएका, द्वन्द्वपीमडि, विस्थावपि एि ं जोजखममा रि े का बालबामलकालाई राज्यबाट विश े र् स ं रक्षण र सुविधा पाउन े िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-b733d2f279",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा २० को उपधारा (१) अनुसार कुनै पनि व्यक्तिलाई के नगरी थुनामा राखिने छैन?",
+    "en": "According to Article 20, Clause (1) of the Constitution of Nepal, a person shall not be detained in custody without doing what?"
+   },
+   "correct": {
+    "ne": "पक्राउ भएको कारण सहितको सूचना नदिई",
+    "en": "Without giving information informing the reasons for such arrest"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "अदालतबाट पूर्व अनुमति नलिई",
+      "en": "Without obtaining prior permission from the court"
+     },
+     "why": {
+      "ne": "धारा २० (१) मा पक्राउ भएको कारण सहितको सूचना नदिई थुनामा नराखिने कुरा उल्लेख छ।",
+      "en": "Article 20(1) states that no person shall be detained in custody without being given information of the reasons for arrest."
+     }
+    },
+    {
+     "text": {
+      "ne": "सरकारी वकीलको स्वीकृति नलिई",
+      "en": "Without taking approval from the government attorney"
+     },
+     "why": {
+      "ne": "संविधानको धारा २० (१) ले पक्राउ भएको कारण सहितको सूचना नदिई थुनामा राख्न निषेध गरेको छ।",
+      "en": "Article 20(1) of the Constitution prohibits keeping a person in custody without giving information regarding the reasons for arrest."
+     }
+    },
+    {
+     "text": {
+      "ne": "परिवारको सदस्यलाई जानकारी नदिई",
+      "en": "Without informing a family member"
+     },
+     "why": {
+      "ne": "धारा २० (१) अनुसार पक्राउ परेको व्यक्ति स्वयंलाई पक्राउ भएको कारण सहितको सूचना नदिई थुनामा राखिने छैन।",
+      "en": "According to Article 20(1), no person shall be kept in custody without giving him/her information of the reasons for arrest."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा २० को उपधारा (१) मा न्याय सम्बन्धी हक अन्तर्गत कुनै पनि व्यक्तिलाई पक्राउ भएको कारण सहितको सूचना नदिई थुनामा नराखिने स्पष्ट संवैधानिक ग्यारेन्टी गरिएको छ।",
+    "en": "Under the right relating to justice in Article 20, Clause (1) of the Constitution of Nepal, it is explicitly guaranteed that no person shall be detained in custody without being informed of the reasons for such arrest."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा २० (१)",
+    "en": "Article 20 (1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-011",
+    "claim": "नेपालको संविधानको धारा २० को उपधारा (१) अनुसार पक्राउ भएको कारण सहितको सूचना नदिई कुनै पनि व्यक्तिलाई थुनामा राखिने छैन।",
+    "quote": "(१) कुन ै पमन व्यजक्तलाई पक्राउ भएको कारण सवििको सूचना नददई थुनामा राजखन े छ ै न ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-c0afc9b4e6",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा १८ को उपधारा (१) अनुसार कानूनको दृष्टिमा को समान हुनेछन्?",
+    "en": "According to Article 18, Clause (1) of the Constitution of Nepal, who shall be equal before the law?"
+   },
+   "correct": {
+    "ne": "सबै नागरिक",
+    "en": "All citizens"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "केवल विदेशी नागरिकहरू",
+      "en": "Only foreign citizens"
+     },
+     "why": {
+      "ne": "धारा १८ (१) अनुसार सबै नागरिक कानूनको दृष्टिमा समान हुनेछन्, केवल विदेशी नागरिक मात्र होइन।",
+      "en": "According to Article 18 (1), all citizens shall be equal before the law, not only foreign citizens."
+     }
+    },
+    {
+     "text": {
+      "ne": "केवल सरकारी कर्मचारीहरू",
+      "en": "Only government employees"
+     },
+     "why": {
+      "ne": "स्रोत अनुसार कानूनको दृष्टिमा सबै नागरिक समान हुन्छन्।",
+      "en": "According to the source, all citizens are equal before the law."
+     }
+    },
+    {
+     "text": {
+      "ne": "केवल आर्थिक रूपमा सम्पन्न व्यक्तिहरू",
+      "en": "Only economically affluent individuals"
+     },
+     "why": {
+      "ne": "स्रोतमा स्पष्ट रूपमा सबै नागरिक समान हुने कुरा उल्लेख गरिएको छ।",
+      "en": "The source explicitly states that all citizens shall be equal."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा १८ (१) मा सबै नागरिक कानूनको दृष्टिमा समान हुनेछन् र कसैलाई पनि कानूनको समान संरक्षणबाट वञ्चित गरिने छैन भन्ने व्यवस्था गरिएको छ।",
+    "en": "Article 18, Clause (1) of the Constitution of Nepal stipulates that all citizens shall be equal before the law and no person shall be denied the equal protection of law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा १८ (१)",
+    "en": "Article 18 (1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-009",
+    "claim": "नेपालको संविधानको धारा १८ को उपधारा (१) अनुसार सबै नागरिक कानूनको दृष्टिमा समान हुनेछन्।",
+    "quote": "१८. समानिाको िकः (१) सब ै नागररक कानूनको दृविमा समान ि ु ने छन् । कस ै लाई पमन कानूनको समान स ं रक्षणबाट िज‍ चि गररन े छ ै न ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-cdf492ee03",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ४७ अनुसार मौलिक हकहरूको कार्यान्वयनका लागि संविधान प्रारम्भ भएको कति समयभित्र राज्यले कानूनी व्यवस्था गर्नेछ?",
+    "en": "According to Article 47 of the Constitution of Nepal, within how many years from the commencement of this Constitution shall the State make legal provisions for the implementation of fundamental rights?"
+   },
+   "correct": {
+    "ne": "तीन वर्षभित्र",
+    "en": "Within three years"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "एक वर्षभित्र",
+      "en": "Within one year"
+     },
+     "why": {
+      "ne": "धारा ४७ मा तीन वर्षभित्र कानूनी व्यवस्था गर्ने उल्लेख छ, एक वर्षभित्र होइन।",
+      "en": "Article 47 mentions making legal provisions within three years, not one year."
+     }
+    },
+    {
+     "text": {
+      "ne": "पाँच वर्षभित्र",
+      "en": "Within five years"
+     },
+     "why": {
+      "ne": "धारा ४७ अनुसार तीन वर्षको सीमा तोकिएको छ, पाँच वर्ष होइन।",
+      "en": "Article 47 specifies a time limit of three years, not five years."
+     }
+    },
+    {
+     "text": {
+      "ne": "दश वर्षभित्र",
+      "en": "Within ten years"
+     },
+     "why": {
+      "ne": "धारा ४७ मा तीन वर्षभित्र कानूनी व्यवस्था गर्ने व्यवस्था छ, दश वर्ष होइन।",
+      "en": "Article 47 provides for making legal arrangements within three years, not ten years."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ४७ मा मौलिक हकहरूको कार्यान्वयनका लागि आवश्यकता अनुसार राज्यले संविधान प्रारम्भ भएको तीन वर्षभित्र कानूनी व्यवस्था गर्नेछ भनिएको छ। त्यसैले सही उत्तर 'तीन वर्षभित्र' हो।",
+    "en": "Article 47 of the Constitution of Nepal states that for the implementation of the rights conferred by this Part, the State shall make legal provisions within three years of the commencement of this Constitution. Therefore, 'Within three years' is the correct answer."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ४७",
+    "en": "Article 47"
+   },
+   "basis": {
+    "chunkId": "REF-04-024",
+    "claim": "नेपालको संविधानको धारा ४७ अनुसार यस भागद्वारा प्रदत्त हकहरूको कार्यान्वयनका लागि संविधान प्रारम्भ भएको तीन वर्षभित्र राज्यले कानूनी व्यवस्था गर्नेछ।",
+    "quote": "४७. मौमलक िकको कायावन्ियनः यस भागद्वारा प्रदत्त िकिरूको कायावन्ियनका लामग आि‍यकिा अनुसार राज्यल े यो स ं विधान प्रारम्भ भएको िीन िर्वमभत्र कानूनी व्यिस्था गनेछ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-d22cdf9a81",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधान (दोस्रो संशोधन), २०७७ को प्रमाणीकरण र प्रकाशन कुन मितिमा भएको हो?",
+    "en": "On what date was the Constitution of Nepal (Second Amendment), 2077 authenticated and published?"
+   },
+   "correct": {
+    "ne": "२०७७।०३।०४",
+    "en": "2077/03/04 (BS)"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "२०७२।०६।०३",
+      "en": "2072/06/03 (BS)"
+     },
+     "why": {
+      "ne": "२०७२।०६।०३ नेपालको संविधान नेपाल राजपत्रमा प्रकाशन भएको मिति हो।",
+      "en": "2072/06/03 is the date of publication of the Constitution of Nepal in the Nepal Gazette."
+     }
+    },
+    {
+     "text": {
+      "ne": "२०७२।११।१६",
+      "en": "2072/11/16 (BS)"
+     },
+     "why": {
+      "ne": "२०७२।११।१६ नेपालको संविधानको पहिलो संशोधन प्रमाणीकरण र प्रकाशन भएको मिति हो।",
+      "en": "2072/11/16 is the date of authentication and publication of the First Amendment of the Constitution of Nepal."
+     }
+    },
+    {
+     "text": {
+      "ne": "२०७५।०५।१५",
+      "en": "2075/05/15 (BS)"
+     },
+     "why": {
+      "ne": "दोस्रो संशोधनको प्रमाणीकरण र प्रकाशन मिति २०७७।०३।०४ हो।",
+      "en": "The authentication and publication date of the Second Amendment is 2077/03/04."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "स्रोत सामग्रीमा उल्लेख भए अनुसार नेपालको संविधान (दोस्रो संशोधन), २०७७ को संशोधन प्रमाणीकरण र प्रकाशन मिति २०७७।०३।०४ रहेको छ। पहिलो संशोधन २०७२।११।१६ मा भएको थियो।",
+    "en": "As stated in the source document, the date of authentication and publication of the Constitution of Nepal (Second Amendment), 2077 is 2077/03/04 (BS). The First Amendment was made on 2072/11/16."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "दस्तावेजको सम्बन्धित भाग",
+    "en": "The relevant part of the document"
+   },
+   "basis": {
+    "chunkId": "REF-04-000",
+    "claim": "नेपालको संविधान (दोस्रो संशोधन), २०७७ को प्रमाणीकरण र प्रकाशन मिति २०७७।०३।०४ हो।",
+    "quote": "२. न े पालको स ं विधान (दोस्रो स ं शोधन), २०७७ २०७७।०३।०४"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-d884e45217",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ३९ को उपधारा (८) अनुसार, प्रत्येक बालबालिकालाई कुन हक हुनेछ?",
+    "en": "According to Article 39, Clause (8) of the Constitution of Nepal, what right shall every child have?"
+   },
+   "correct": {
+    "ne": "बाल अनुकूल न्यायको हक",
+    "en": "Right to child-friendly justice"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "निःशुल्क कानुनी सल्लाहको हक मात्र",
+      "en": "Right to free legal advice only"
+     },
+     "why": {
+      "ne": "धारा ३९ (८) मा प्रत्येक बालबालिकालाई बाल अनुकूल न्यायको हक हुने व्यवस्था छ।",
+      "en": "Article 39 (8) states that every child shall have the right to child-friendly justice."
+     }
+    },
+    {
+     "text": {
+      "ne": "द्रुत अदालतबाट सजाय छुटको हक",
+      "en": "Right to sentence waiver from fast-track courts"
+     },
+     "why": {
+      "ne": "धारा ३९ (८) ले बाल अनुकूल न्यायको हक हुने तोकेको छ।",
+      "en": "Article 39 (8) specifies the right to child-friendly justice."
+     }
+    },
+    {
+     "text": {
+      "ne": "अभिभावकविहीनताको हक",
+      "en": "Right to guardianship waiver"
+     },
+     "why": {
+      "ne": "धारा ३९ (८) मा बाल अनुकूल न्यायको हक प्रदान गरिएको छ।",
+      "en": "Article 39 (8) guarantees the right to child-friendly justice."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ३९ को उपधारा (८) मा प्रत्येक बालबालिकालाई बाल अनुकूल न्यायको हक हुने उल्लेख छ। त्यसैले सही उत्तर बाल अनुकूल न्यायको हक हो।",
+    "en": "Article 39, Clause (8) of the Constitution of Nepal states that every child shall have the right to child-friendly justice. Therefore, the right to child-friendly justice is the correct answer."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ३९ (८)",
+    "en": "Article 39 (8)"
+   },
+   "basis": {
+    "chunkId": "REF-04-021",
+    "claim": "प्रत्येक बालबालिकालाई बाल अनुकूल न्यायको हक हुनेछ।",
+    "quote": "(८) प्रत्य े क बालबामलकालाई बाल अनुकू ल न्यायको िक ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-e332b62f52",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ६ अनुसार नेपालका राष्ट्रभाषा कुन हुन्?",
+    "en": "According to Article 6 of the Constitution of Nepal, which are the national languages of Nepal?"
+   },
+   "correct": {
+    "ne": "नेपालमा बोलिने सबै मातृभाषाहरू",
+    "en": "All mother tongues spoken in Nepal"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "देवनागरी लिपिमा लेखिने नेपाली भाषा मात्र",
+      "en": "Only the Nepali language written in Devanagari script"
+     },
+     "why": {
+      "ne": "धारा ६ अनुसार नेपालमा बोलिने सबै मातृभाषाहरू राष्ट्रभाषा हुन्, देवनागरी लिपिमा लेखिने नेपाली भाषा मात्र होइन।",
+      "en": "According to Article 6, all mother tongues spoken in Nepal are national languages, not only the Nepali language written in Devanagari script."
+     }
+    },
+    {
+     "text": {
+      "ne": "प्रदेश कानुनले निर्धारण गरेका भाषाहरू मात्र",
+      "en": "Only languages specified by provincial law"
+     },
+     "why": {
+      "ne": "धारा ६ अनुसार नेपालमा बोलिने सबै मातृभाषाहरू राष्ट्रभाषा हुन्, प्रदेश कानुनले निर्धारण गरेका भाषाहरू मात्र होइन।",
+      "en": "According to Article 6, all mother tongues spoken in Nepal are national languages, not only languages specified by provincial law."
+     }
+    },
+    {
+     "text": {
+      "ne": "भाषा आयोगले सिफारिस गरेका भाषाहरू मात्र",
+      "en": "Only languages recommended by the Language Commission"
+     },
+     "why": {
+      "ne": "धारा ६ अनुसार नेपालमा बोलिने सबै मातृभाषाहरू राष्ट्रभाषा हुन्, भाषा आयोगले सिफारिस गरेका भाषाहरू मात्र होइन।",
+      "en": "According to Article 6, all mother tongues spoken in Nepal are national languages, not only languages recommended by the Language Commission."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ६ मा नेपालमा बोलिने सबै मातृभाषाहरू राष्ट्रभाषा हुने व्यवस्था गरिएको छ। त्यसैले नेपालमा बोलिने सबै मातृभाषाहरू नेपालको राष्ट्रभाषा हुन्।",
+    "en": "Article 6 of the Constitution of Nepal provides that all mother tongues spoken in Nepal are national languages. Therefore, all mother tongues spoken in Nepal are national languages."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ६",
+    "en": "Article 6"
+   },
+   "basis": {
+    "chunkId": "REF-04-002",
+    "claim": "नेपालमा बोलिने सबै मातृभाषाहरू राष्ट्रभाषा हुन्।",
+    "quote": "६. रािभार्ाः न े पालमा बोमलन े सब ै मािृभार्ािरू रािभार्ा ि ु न् ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-e339139a69",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा १ को उपधारा (१) अनुसार नेपालको मूल कानून के हो र यससँग बाझिने कानूनको हैसियत के हुनेछ?",
+    "en": "According to Article 1, Clause (1) of the Constitution of Nepal, what is the fundamental law of Nepal and what is the status of any law inconsistent with it?"
+   },
+   "correct": {
+    "ne": "यो संविधान मूल कानून हो र यससँग बाझिने कानून बाझिएको हदसम्म अमान्य हुनेछ।",
+    "en": "This Constitution is the fundamental law, and any law inconsistent with it shall, to the extent of such inconsistency, be void."
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "ऐन मूल कानून हो र यससँग बाझिने संविधान अमान्य हुनेछ।",
+      "en": "An Act is the fundamental law and the Constitution inconsistent with it shall be void."
+     },
+     "why": {
+      "ne": "धारा १ (१) अनुसार संविधान नेपालको मूल कानून हो र संविधानसँग बाझिने कानून बाझिएको हदसम्म अमान्य हुन्छ।",
+      "en": "According to Article 1(1), the Constitution is the fundamental law of Nepal, and any law inconsistent with the Constitution shall be void to the extent of inconsistency."
+     }
+    },
+    {
+     "text": {
+      "ne": "यो संविधान सहायक कानून हो र बाझिएको हदमा अन्य कानून लागू हुनेछ।",
+      "en": "This Constitution is a secondary law and other laws shall prevail to the extent of inconsistency."
+     },
+     "why": {
+      "ne": "धारा १ (१) मा यो संविधान नेपालको मूल कानून हो भनिएको छ।",
+      "en": "Article 1(1) states that this Constitution is the fundamental law of Nepal."
+     }
+    },
+    {
+     "text": {
+      "ne": "नियमावली मूल कानून हो र संविधान स्वतः खारेज हुनेछ।",
+      "en": "Regulations are fundamental law and the Constitution shall be automatically repealed."
+     },
+     "why": {
+      "ne": "धारा १ (१) ले संविधानलाई नै नेपालको मूल कानून मानेको छ।",
+      "en": "Article 1(1) recognizes the Constitution itself as the fundamental law of Nepal."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा १ को उपधारा (१) मा यो संविधान नेपालको मूल कानून हुने र यस संविधानसँग बाझिने कानून बाझिएको हदसम्म अमान्य हुने स्पष्ट व्यवस्था गरिएको छ। त्यसैले यो संविधान नै सर्वोच्च र मूल कानून हो।",
+    "en": "Article 1, Clause (1) of the Constitution of Nepal explicitly provides that this Constitution is the fundamental law of Nepal and any law inconsistent with it shall be void to the extent of such inconsistency. Therefore, this Constitution is the supreme fundamental law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा १ (१)",
+    "en": "Article 1 (1)"
+   },
+   "basis": {
+    "chunkId": "REF-04-001",
+    "claim": "नेपालको संविधानको धारा १ को उपधारा (१) अनुसार यो संविधान नेपालको मूल कानून हो र यस संविधानसँग बाझिने कानून बाझिएको हदसम्म अमान्य हुनेछ।",
+    "quote": "१. स ं विधान मूल कानूनः (१) यो स ं विधान न े पालको मूल कानून िो । यस स ं विधानस ँ ग बाजिने कानून बाजिएको िदसम्म अमान्य ि ुन े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-e407068b6d",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा १७ को उपधारा (२) अनुसार प्रत्येक नागरिकलाई देहायका मध्ये कुन स्वतन्त्रताको हक प्रदान गरिएको छ?",
+    "en": "According to Article 17, Clause (2) of the Constitution of Nepal, which of the following freedoms is guaranteed to every citizen?"
+   },
+   "correct": {
+    "ne": "बिना हातहतियार शान्तिपूर्वक भेला हुने स्वतन्त्रता",
+    "en": "Freedom to assemble peaceably and without arms"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "हातहतियार सहित शान्तिपूर्वक भेला हुने स्वतन्त्रता",
+      "en": "Freedom to assemble peaceably with arms"
+     },
+     "why": {
+      "ne": "संविधानको धारा १७(२)(ख) मा 'विना हातहतियार' शान्तिपूर्वक भेला हुने स्वतन्त्रता उल्लेख छ।",
+      "en": "Article 17(2)(b) specifies the freedom to assemble peaceably 'without arms'."
+     }
+    },
+    {
+     "text": {
+      "ne": "विदेशी मुलुकमा निर्वाध रूपमा बसोबास गर्ने स्वतन्त्रता",
+      "en": "Freedom to reside freely in foreign countries"
+     },
+     "why": {
+      "ne": "धारा १७(२)(ङ) ले नेपालको कुनै पनि भागमा आवतजावत र बसोबास गर्ने स्वतन्त्रता दिएको छ, विदेशी मुलुकमा होइन।",
+      "en": "Article 17(2)(e) provides the freedom to move and reside in any part of Nepal, not in foreign countries."
+     }
+    },
+    {
+     "text": {
+      "ne": "बिना कानूनी प्रक्रिया कसैलाई पनि थुनामा राख्ने स्वतन्त्रता",
+      "en": "Freedom to detain anyone without legal process"
+     },
+     "why": {
+      "ne": "धारा १७ नागरिकका व्यक्तिगत अधिकार र स्वतन्त्रता सम्बन्धी हो, व्यक्ति थुन्ने अधिकार सम्बन्धी होइन।",
+      "en": "Article 17 guarantees individual rights and freedoms to citizens, not powers to detain individuals."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा १७ को उपधारा (२) को खण्ड (ख) बमोजिम प्रत्येक नागरिकलाई बिना हातहतियार शान्तिपूर्वक भेला हुने स्वतन्त्रताको हक सुनिश्चित गरिएको छ। यसका साथै विचार र अभिव्यक्ति, दल वा सङ्गठन खोल्ने तथा नेपालभित्र पेसा-व्यवसाय गर्ने स्वतन्त्रता पनि प्रदान गरिएको छ।",
+    "en": "According to Clause (2), sub-clause (b) of Article 17 of the Constitution of Nepal, every citizen is guaranteed the freedom to assemble peaceably and without arms. In addition, freedoms of opinion and expression, forming political parties/associations, and practicing occupations within Nepal are provided."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा १७ (२) (ख)",
+    "en": "Article 17 (2) (ख)"
+   },
+   "basis": {
+    "chunkId": "REF-04-007",
+    "claim": "नेपालको संविधानको धारा १७ को उपधारा (२) को खण्ड (ख) अनुसार प्रत्येक नागरिकलाई बिना हातहतियार शान्तिपूर्वक भेला हुने स्वतन्त्रता हुनेछ।",
+    "quote": "(ख) विना िाििमियार शाजन्िपूिवक भ े ला ि ु न े स्ििन्त्रिा,"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-ee07a2fdbe",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा २५ को उपधारा (४) अनुसार राज्यले कानून बमोजिम भूमि सुधार, व्यवस्थापन र नियमन गर्न बाधा नपर्ने प्रयोजनहरूमा कुन समावेश छ?",
+    "en": "According to Article 25, Clause (4) of the Constitution of Nepal, which of the following is included among the purposes for which the State shall not be prevented from carrying out land reform, management, and regulation in accordance with law?"
+   },
+   "correct": {
+    "ne": "कृषिको आधुनिकीकरण र व्यवसायीकरण",
+    "en": "Modernization and commercialization of agriculture"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "विदेशी बैंकिङ कारोबारको विस्तार",
+      "en": "Expansion of foreign banking transactions"
+     },
+     "why": {
+      "ne": "धारा २५(४) मा कृषिको आधुनिकीकरण र व्यवसायीकरण, भूमिको उत्पादन र उत्पादकत्व वृद्धि, वातावरण संरक्षण, व्यवस्थित आवास तथा सहरी विकासका लागि भूमि सुधार, व्यवस्थापन र नियमन गर्न बाधा नपर्ने उल्लेख छ।",
+      "en": "Article 25(4) mentions modernization and commercialization of agriculture, increasing production and productivity of land, environmental protection, organized housing, and urban development."
+     }
+    },
+    {
+     "text": {
+      "ne": "निजी उद्योगको पूर्ण निजीकरण",
+      "en": "Full privatization of private industries"
+     },
+     "why": {
+      "ne": "धारा २५(४) ले कृषि, वातावरण, भूमि उत्पादन, आवास र सहरी विकास सम्बन्धी प्रयोजन निर्दिष्ट गरेको छ।",
+      "en": "Article 25(4) specifies purposes related to agriculture, environment, land production, housing, and urban development."
+     }
+    },
+    {
+     "text": {
+      "ne": "अन्तर्राष्ट्रिय व्यापार सम्झौता कार्यान्वयन",
+      "en": "Implementation of international trade agreements"
+     },
+     "why": {
+      "ne": "धारा २५(४) मा अन्तर्राष्ट्रिय व्यापार सम्झौताको नभई कृषिको आधुनिकीकरण र व्यवसायीकरण लगायतका प्रयोजन उल्लेख छन्।",
+      "en": "Article 25(4) mentions modernization and commercialization of agriculture among other purposes, not international trade agreements."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा २५ को उपधारा (४) अनुसार भूमिको उत्पादन र उत्पादकत्व वृद्धि गर्न, कृषिको आधुनिकीकरण र व्यवसायीकरण, वातावरण संरक्षण, व्यवस्थित आवास तथा सहरी विकास गर्ने प्रयोजनका लागि राज्यले कानून बमोजिम भूमि सुधार, व्यवस्थापन र नियमन गर्न बाधा पर्ने छैन।",
+    "en": "According to Article 25, Clause (4) of the Constitution of Nepal, nothing shall prevent the State from carrying out land reform, management, and regulation in accordance with law for the purposes of increasing production and productivity of land, modernization and commercialization of agriculture, environmental protection, organized housing, and urban development."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा २५ (४)",
+    "en": "Article 25 (4)"
+   },
+   "basis": {
+    "chunkId": "REF-04-015",
+    "claim": "नेपालको संविधानको धारा २५ को उपधारा (४) अनुसार कृषिको आधुनिकीकरण र व्यवसायीकरण गर्न राज्यले भूमि सुधार, व्यवस्थापन र नियमन गर्न बाधा पर्ने छैन।",
+    "quote": "उपधारा (२) र (३) को व्यिस्थाल े भूममको उत्पादन र उत्पादकत्ि िृवद्ध गनव, कृ वर्को आधुमनकीकरण र व्यिसायीकरण, िािािरण स ंस रक्षण, व्यिजस्थि आिास िथा शिरी विकास गने प्रयोजनका लामग राज्यल े कानून बमोजजम भूमम सुधार, व्यिस्थापन र मनयमन गनव बाधा पने छ ै न ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-ef10692382",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ११ को उपधारा (९) बमोजिम नेपालको सम्मानार्थ नागरिकता कसले प्रदान गर्न सक्नेछ?",
+    "en": "According to Article 11, Clause (9) of the Constitution of Nepal, who may grant honorary citizenship of Nepal in accordance with federal law?"
+   },
+   "correct": {
+    "ne": "नेपाल सरकारले",
+    "en": "The Government of Nepal"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "प्रदेश सरकारले",
+      "en": "The Provincial Government"
+     },
+     "why": {
+      "ne": "धारा ११(९) अनुसार नेपाल सरकारले सम्मानार्थ नागरिकता प्रदान गर्न सक्नेछ, प्रदेश सरकारले होइन।",
+      "en": "According to Article 11(9), the Government of Nepal may grant honorary citizenship, not the provincial government."
+     }
+    },
+    {
+     "text": {
+      "ne": "सर्वोच्च अदालतले",
+      "en": "The Supreme Court"
+     },
+     "why": {
+      "ne": "धारा ११(९) मा सम्मानार्थ नागरिकता प्रदान गर्ने अधिकार नेपाल सरकारलाई दिइएको छ।",
+      "en": "Article 11(9) confers the authority to grant honorary citizenship on the Government of Nepal."
+     }
+    },
+    {
+     "text": {
+      "ne": "प्रतिनिधि सभाले",
+      "en": "The House of Representatives"
+     },
+     "why": {
+      "ne": "धारा ११(९) अनुसार सम्मानार्थ नागरिकता नेपाल सरकारले संघीय कानून बमोजिम प्रदान गर्न सक्नेछ।",
+      "en": "According to Article 11(9), honorary citizenship may be granted by the Government of Nepal in accordance with federal law."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "संविधानको धारा ११ को उपधारा (९) मा नेपाल सरकारले संघीय कानून बमोजिम नेपालको सम्मानार्थ नागरिकता प्रदान गर्न सक्ने व्यवस्था स्पष्ट रूपमा गरिएको छ।",
+    "en": "Article 11, Clause (9) of the Constitution clearly provides that the Government of Nepal may grant honorary citizenship of Nepal in accordance with federal law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ११(९)",
+    "en": "Article 11(9)"
+   },
+   "basis": {
+    "chunkId": "REF-04-005",
+    "claim": "नेपाल सरकारले संघीय कानून बमोजिम नेपालको सम्मानार्थ नागरिकता प्रदान गर्न सक्नेछ।",
+    "quote": "न े पाल सरकारल े स ं घीय कानून बमोजजम न े पालको सम्मानाथव नागररकिा प्रदान गनव सक्न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-f5711c6f6a",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा १६ को उपधारा (२) मा सजाय सम्बन्धी के स्पष्ट व्यवस्था गरिएको छ?",
+    "en": "What explicit provision regarding punishment is made in Article 16, Clause (2) of the Constitution of Nepal?"
+   },
+   "correct": {
+    "ne": "कसैलाई पनि मृत्युदण्डको सजाय दिने गरी कानून बनाइने छैन",
+    "en": "No law shall be made providing for capital punishment for any person"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "गम्भीर अपराधमा मात्र मृत्युदण्डको सजाय दिने गरी कानून बनाउन सकिनेछ",
+      "en": "Laws providing for capital punishment may be made only for serious crimes"
+     },
+     "why": {
+      "ne": "संविधानको धारा १६(२) ले कुनै पनि अपराध वा परिस्थितिमा मृत्युदण्ड दिने गरी कानून बनाउन पूर्ण रूपमा रोक लगाएको छ।",
+      "en": "Article 16(2) of the Constitution completely prohibits making any law that provides for capital punishment under any circumstances."
+     }
+    },
+    {
+     "text": {
+      "ne": "विशेष अदालतको सिफारिसमा मृत्युदण्ड दिन सकिनेछ",
+      "en": "Capital punishment may be awarded upon the recommendation of a special court"
+     },
+     "why": {
+      "ne": "संविधानले कसैलाई पनि मृत्युदण्डको सजाय दिने गरी कानून नै बनाउन नपाइने व्यवस्था गरेको छ।",
+      "en": "The Constitution states that no law shall be made providing for capital punishment for anyone."
+     }
+    },
+    {
+     "text": {
+      "ne": "देशद्रोहीको हकमा मृत्युदण्डको सजाय दिइनेछ",
+      "en": "Capital punishment shall be awarded in the case of treason"
+     },
+     "why": {
+      "ne": "धारा १६(२) ले स्पष्ट रूपमा कसैलाई पनि मृत्युदण्ड दिने कानून नबन्ने ग्यारेन्टी गरेको छ।",
+      "en": "Article 16(2) explicitly guarantees that no law providing for capital punishment shall be enacted for anyone."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको भाग ३ अन्तर्गत धारा १६ मा 'सम्मानपूर्वक बाँच्न पाउने हक' को व्यवस्था गरिएको छ। सोही धाराको उपधारा (२) मा 'कसैलाई पनि मृत्युदण्डको सजाय दिने गरी कानून बनाइने छैन' भनी स्पष्ट रूपमा उल्लेख गरिएको छ।",
+    "en": "Article 16 under Part 3 of the Constitution of Nepal provides for the 'Right to live with dignity'. Clause (2) of the same article explicitly states that 'No law shall be made providing for capital punishment for any person'."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा १६ (२)",
+    "en": "Article 16 (2)"
+   },
+   "basis": {
+    "chunkId": "REF-04-007",
+    "claim": "नेपालको संविधानको धारा १६ को उपधारा (२) अनुसार कसैलाई पनि मृत्युदण्डको सजाय दिने गरी कानून बनाइने छैन।",
+    "quote": "(२) कस ै लाई पमन मृत्युदण्डको सजाय ददन े गरी कानून बनाइन े छ ै न ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-f781cc9934",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ५० को उपधारा (३) अनुसार राज्यको आर्थिक उद्देश्य कस्तो अर्थतन्त्रको विकास गर्ने हुनेछ?",
+    "en": "According to Article 50, sub-article (3) of the Constitution of Nepal, the economic objective of the State shall be to develop what kind of economy?"
+   },
+   "correct": {
+    "ne": "समाजवाद उन्मुख स्वतन्त्र र समृद्ध अर्थतन्त्र",
+    "en": "A socialism-oriented independent and prosperous economy"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "पुँजीवाद उन्मुख खुला र बजारमुखी अर्थतन्त्र",
+      "en": "A capitalism-oriented open and market-driven economy"
+     },
+     "why": {
+      "ne": "धारा ५० को उपधारा (३) अनुसार राज्यको आर्थिक उद्देश्य समाजवाद उन्मुख स्वतन्त्र र समृद्ध अर्थतन्त्रको विकास गर्ने हो, पुँजीवाद उन्मुख अर्थतन्त्र होइन।",
+      "en": "According to sub-article (3) of Article 50, the economic objective of the State is to develop a socialism-oriented independent and prosperous economy, not a capitalism-oriented economy."
+     }
+    },
+    {
+     "text": {
+      "ne": "पूर्ण नियन्त्रित र केन्द्रीय योजनाबद्ध अर्थतन्त्र",
+      "en": "A fully controlled and centrally planned economy"
+     },
+     "why": {
+      "ne": "धारा ५० को उपधारा (३) मा सार्वजनिक, निजी र सहकारी क्षेत्रको सहभागितामा समाजवाद उन्मुख अर्थतन्त्रको विकास गर्ने भनिएको छ, पूर्ण नियन्त्रित अर्थतन्त्र होइन।",
+      "en": "Sub-article (3) of Article 50 states the development of a socialism-oriented economy through participation of public, private, and cooperative sectors, not a fully controlled economy."
+     }
+    },
+    {
+     "text": {
+      "ne": "वैदेशिक सहायतामा आधारित निर्भर अर्थतन्त्र",
+      "en": "A dependent economy based on foreign aid"
+     },
+     "why": {
+      "ne": "धारा ५० को उपधारा (३) मा राष्ट्रिय अर्थतन्त्रलाई आत्मनिर्भर, स्वतन्त्र तथा उन्नतिशील बनाउँदै लैजाने उल्लेख छ, वैदेशिक सहायतामा आधारित निर्भर अर्थतन्त्र होइन।",
+      "en": "Sub-article (3) of Article 50 mentions making the national economy self-reliant, independent, and progressive, not a dependent economy based on foreign aid."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ५० को उपधारा (३) अनुसार सार्वजनिक, निजी र सहकारी क्षेत्रको सहभागिता तथा विकास मार्फत तीव्र आर्थिक वृद्धि हासिल गर्दै दिगो आर्थिक विकास गर्ने राज्यको आर्थिक उद्देश्य हुनेछ। यस अन्तर्गत राष्ट्रिय अर्थतन्त्रलाई आत्मनिर्भर, स्वतन्त्र तथा उन्नतिशील बनाउँदै समाजवाद उन्मुख स्वतन्त्र र समृद्ध अर्थतन्त्रको विकास गर्ने उल्लेख छ।",
+    "en": "According to Article 50, sub-article (3) of the Constitution of Nepal, the economic objective of the State shall be to achieve sustainable economic development through rapid economic growth via the participation and development of public, private, and cooperative sectors. Under this, it is stated to develop a socialism-oriented independent and prosperous economy while making the national economy self-reliant, independent, and progressive."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ५० (३)",
+    "en": "Article 50 (3)"
+   },
+   "basis": {
+    "chunkId": "REF-04-025",
+    "claim": "नेपालको संविधानको धारा ५० को उपधारा (३) अनुसार राज्यको आर्थिक उद्देश्य समाजवाद उन्मुख स्वतन्त्र र समृद्ध अर्थतन्त्रको विकास गर्ने हुनेछ।",
+    "quote": "सािवजमनक, मनजी र सिकारी क्षेत्रको सिभामगिा िथा विकास माफव ि उपलब्ध साधन र स्रोिको अमधकिम पररचालनद्वारा िीव्र आमथवक िृवद्ध िामसल गदै ददगो आमथवक विकास गने िथा प्राप् ि उपलजब्धिरूको न्यायोजचि वििरण गरी आमथवक असमानिाको अन्त्य गदै शोर्णरविि समाजको मनमावण गनव राविय अथविन्त्रलाई आत्ममनभवर, स्ििन्त्र िथा उन् नमिशील बनाउ ँ द ै समाजिाद उन्मुख स्ििन्त्र र समृद्ध अथविन्त्रको विकास गने राज्यको आमथवक उद्दे‍य ि ु न े छ ।"
+   }
+  },
+  {
+   "id": "gen-gk-1.6-ff2c06bf84",
+   "syllabusId": "lumbini-level-4-agriculture",
+   "subjectId": "gk",
+   "topicId": "gk-1.6",
+   "stem": {
+    "ne": "नेपालको संविधानको धारा ४० को उपधारा (५) अनुसार राज्यले भूमिहीन दलितलाई कानून बमोजिम कति पटक जमीन उपलब्ध गराउनु पर्नेछ?",
+    "en": "According to Article 40, Clause (5) of the Constitution of Nepal, how many times shall the State provide land to landless Dalits in accordance with law?"
+   },
+   "correct": {
+    "ne": "एक पटक",
+    "en": "Once"
+   },
+   "wrong": [
+    {
+     "text": {
+      "ne": "दुई पटक",
+      "en": "Twice"
+     },
+     "why": {
+      "ne": "संविधानको धारा ४० (५) मा राज्यले भूमिहीन दलितलाई एक पटक जमीन उपलब्ध गराउनु पर्ने उल्लेख छ, दुई पटक होइन।",
+      "en": "Article 40(5) of the Constitution states that the State shall provide land to landless Dalits once, not twice."
+     }
+    },
+    {
+     "text": {
+      "ne": "तीन पटक",
+      "en": "Three times"
+     },
+     "why": {
+      "ne": "धारा ४० (५) मा दुई वा तीन पटक नभई स्पष्ट रूपमा 'एक पटक' जमीन उपलब्ध गराउनु पर्ने व्यवस्था छ।",
+      "en": "Article 40(5) explicitly provides for providing land 'once', not two or three times."
+     }
+    },
+    {
+     "text": {
+      "ne": "प्रत्येक पाँच वर्षमा एक पटक",
+      "en": "Once every five years"
+     },
+     "why": {
+      "ne": "संविधानमा 'प्रत्येक पाँच वर्षमा' भन्ने कुनै अवधि तोकिएको छैन, केवल एक पटक जमीन उपलब्ध गराउने व्यवस्था छ।",
+      "en": "The Constitution does not specify any time frame like 'once every five years'; it simply states providing land once."
+     }
+    }
+   ],
+   "explanation": {
+    "ne": "नेपालको संविधानको धारा ४० को उपधारा (५) मा राज्यले भूमिहीन दलितलाई कानून बमोजिम एक पटक जमीन उपलब्ध गराउनु पर्ने स्पष्ट संवैधानिक व्यवस्था रहेको छ।",
+    "en": "Article 40, Clause (5) of the Constitution of Nepal explicitly provides that the State shall provide land to landless Dalits once in accordance with law."
+   },
+   "documentId": "REF-04",
+   "locator": {
+    "ne": "धारा ४० (५)",
+    "en": "Article 40 (5)"
+   },
+   "basis": {
+    "chunkId": "REF-04-022",
+    "claim": "नेपालको संविधानको धारा ४० को उपधारा (५) अनुसार राज्यले भूमिहीन दलितलाई कानून बमोजिम एक पटक जमीन उपलब्ध गराउनु पर्नेछ।",
+    "quote": "(५) राज्यल े भूममिीन दमलिलाई कानून बमोजजम एक पटक जमीन उपलब्ध गराउनु पनेछ ।"
+   }
+  }
+ ]
+}

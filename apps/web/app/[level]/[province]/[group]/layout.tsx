@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { Suspense } from "react";
 
 import { ChevronRight } from "@/components/Icons";
@@ -10,14 +11,22 @@ import { ConnectivityBanner } from "@/components/shell/ConnectivityBanner";
 import { ExamBar } from "@/components/shell/ExamBar";
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch";
 import { ShellToasts } from "@/components/shell/ShellToasts";
+import { ProgressSync } from "@/components/study/ProgressSync";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { BottomNav, TopTabs, type NavItem } from "@/components/shell/StudyNav";
-import { SHOW_DEMO_BANNER, SITE_URL } from "@/lib/config";
+import { SITE_URL } from "@/lib/config";
+import { showDemoBanner } from "@/lib/demo-banner";
 import { sameContext } from "@/lib/context";
 import { DATA_MODE, topicsInOrder } from "@/lib/data";
 import { fmt, localDigits, tr } from "@/lib/format";
+import { slugFromLevel } from "@/lib/levels";
 import { getProfile } from "@/lib/preferences";
 import { contextLabel, loadStudyContext, type ContextParams } from "@/lib/study-context";
+
+// Ask is a server action on every page under this layout, and waits up to 180
+// seconds for a new answer (lib/api.ts). Said here so a host does not cut it
+// off sooner.
+export const maxDuration = 200;
 
 // The study shell. From the top: the masthead with the four destinations, then
 // the exam bar, in the exam's own colour and in words, so Level 4 and Level 7
@@ -36,6 +45,8 @@ export default async function StudyLayout({
   params: ContextParams;
 }) {
   const { ctx, syllabus, base, lang, t } = await loadStudyContext(params);
+  // A public address shows the demo band by itself (lib/demo-banner.ts).
+  const demoBanner = showDemoBanner(process.env.AGRILOK_DEMO_BANNER, (await headers()).get("host"));
   const profile = await getProfile();
   const mine = profile && !sameContext(profile, ctx) ? profile : null;
   const nav: NavItem[] = [
@@ -55,6 +66,9 @@ export default async function StudyLayout({
   return (
     <div className="flex min-h-dvh flex-col" data-level={ctx.level}>
       <AdaptiveChrome />
+      {syllabus ? (
+        <ProgressSync levelSlug={slugFromLevel(ctx.level)} syllabusId={syllabus.id} />
+      ) : null}
       <noscript>
         <style>{`.study-header, .study-exam { position: static; }`}</style>
       </noscript>
@@ -79,7 +93,7 @@ export default async function StudyLayout({
 
       <ExamBar ctx={ctx} t={t} lang={lang} mine={mine} />
 
-      {DATA_MODE === "demo" && SHOW_DEMO_BANNER ? (
+      {DATA_MODE === "demo" && demoBanner ? (
         <div className="bg-warning-tint text-warning">
           <details className="reveal wrap" data-testid="demo-notice">
             <summary className="flex min-h-11 items-center justify-between gap-3 py-1.5 text-caption font-semibold">

@@ -19,5 +19,19 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 5"] } },
+    // A current installed browser as a phone, when asked for. The bundled
+    // Chromium once laid out a percentage height differently and hid a clipped
+    // button from these tests (tests/e2e/lead-action.spec.ts).
+    ...(process.env.E2E_BROWSER_PATH
+      ? [
+          {
+            name: "installed-phone",
+            use: {
+              ...devices["Pixel 5"],
+              launchOptions: { executablePath: process.env.E2E_BROWSER_PATH },
+            },
+          },
+        ]
+      : []),
   ],
 });

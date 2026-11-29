@@ -19,13 +19,14 @@ import {
   topicsInOrder,
 } from "@/lib/data";
 import { fmt, formatDate, localDigits, tr } from "@/lib/format";
+import { decodeSegment } from "@/lib/route-params";
 import { loadStudyContext } from "@/lib/study-context";
 
 type Params = Promise<{ level: string; province: string; group: string; topic: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { syllabus, lang } = await loadStudyContext(params);
-  const place = syllabus ? findTopic(syllabus, decodeURIComponent((await params).topic)) : null;
+  const place = syllabus ? findTopic(syllabus, decodeSegment((await params).topic) ?? "") : null;
   return place
     ? { title: `${localDigits(place.topic.code, lang)} ${tr(place.topic.title, lang)}` }
     : {};
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function TopicPage({ params }: { params: Params }) {
   const { ctx, syllabus, base, lang, t } = await loadStudyContext(params);
   if (!syllabus) return <Unavailable page="syllabus" ctx={ctx} t={t} lang={lang} />;
-  const topicId = decodeURIComponent((await params).topic);
+  const topicId = decodeSegment((await params).topic) ?? "";
   const place = findTopic(syllabus, topicId);
   if (!place) notFound();
   const { subject, topic } = place;

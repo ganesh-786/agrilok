@@ -131,7 +131,12 @@ Configuration is read from the environment on the server:
 | `AGRILOK_API_URL`      | `http://127.0.0.1:8000` | Where the API listens                                                                                              |
 | `API_INTERNAL_TOKEN`   | empty                   | Shared with the API. With it set, the API rate-limits per student instead of treating the web server as one client |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Public address, used in share links, the sitemap and the manifest                                                  |
-| `AGRILOK_DEMO_BANNER`  | off                     | Set to `1` to show the "demo content" band on every study page. Turn it on before a build with demo content is shared |
+| `SUPABASE_URL`         | empty                   | Supabase project address. With `SUPABASE_ANON_KEY`, offers "Keep my progress" (ADR-0017); without, the option is not shown |
+| `SUPABASE_ANON_KEY`    | empty                   | The project's publishable key. Used by the web server only; the browser never calls Supabase |
+| `SIGNUP_LIMIT_PER_HOUR` | `3`                    | New anonymous accounts one client address may make in an hour. Raise it for a school lab behind one shared address |
+| `SIGNUP_LIMIT_PER_DAY` | `10`                    | The same, per day. Both are counted per server process (lib/signup-limit.ts) |
+| `AGRILOK_DEMO_ANSWERS` | by build                | Unset: the prototype's notes answer when the service is down in development only. In production the student is told to try again. `1` allows them, `0` never |
+| `AGRILOK_DEMO_BANNER`  | by address              | Unset: the "demo content" band shows to visitors on a public address and stays off on localhost and the local network. `1` always shows it, `0` never does |
 
 ## Scripts
 

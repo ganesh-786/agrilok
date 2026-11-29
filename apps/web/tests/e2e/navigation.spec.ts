@@ -39,6 +39,9 @@ for (const [label, exam] of [
   ["an exam without a syllabus", unsupported],
 ] as const) {
   test(`every destination opens its own page in ${label}`, async ({ page }) => {
+    // Walks through every destination; on a busy machine the page loads alone
+    // can use most of the default budget.
+    test.slow();
     await page.goto(exam);
     const examLabel = await page.getByTestId("exam-label").innerText();
     const bodies = new Set<string>();
@@ -98,10 +101,15 @@ test("an exam without a syllabus explains each destination and keeps Updates wor
   await expect(page.locator('[data-testid^="unavailable-"]')).toHaveCount(0);
   await page.getByRole("link", { name: "All commissions", exact: true }).click();
   await expect(page).toHaveURL(/scope=all/);
-  await expect(page.locator("main ul[aria-label='Updates'] li").first()).toBeVisible();
+  // Without a read board the list holds labelled examples, under their own heading.
+  await expect(
+    page.getByRole("list", { name: "Example notices" }).getByRole("listitem").first(),
+  ).toBeVisible();
 });
 
 test("a nearby exam opens the same destination the student was on", async ({ page }) => {
+  // Opens several destinations in two exams, one after another.
+  test.slow();
   await page.goto(`${unsupported}/practice`);
   await page
     .getByTestId("unavailable-practice")

@@ -646,10 +646,15 @@
   /* The one filled block on a screen: it holds the next study action. Filled
      with the exam's colour, with a photograph of Nepali fields along one edge
      that fades into the fill, so the words always sit on flat colour. */
+  /* A column, so the text takes what the photograph leaves. A body sized to
+     100% of the block was the block's full height plus the photograph, and
+     the main action fell below the clipped edge on a phone. */
   .lead-block {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
     border: 1px solid color-mix(in srgb, var(--color-on-hero) 14%, transparent);
     border-radius: var(--radius-2xl);
     background: var(--color-hero);
@@ -683,6 +688,7 @@
   }
   .lead-body {
     position: relative;
+    flex: 1 1 auto;
   }
   @media (min-width: 48rem) {
     .lead-photo {
@@ -1131,7 +1137,11 @@
     border: 0;
     background: var(--color-surface);
     color: var(--color-ink);
+    /* clip, not just hidden: a hidden box can still be scrolled by script and
+       by the browser bringing a focused element into view, which pushed the
+       header and its close button off the top after a few answers. */
     overflow: hidden;
+    overflow: clip;
   }
   .ask-panel[open] {
     display: flex;

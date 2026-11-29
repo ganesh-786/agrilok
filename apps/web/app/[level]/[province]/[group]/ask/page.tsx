@@ -44,9 +44,7 @@ export default async function AskPage({
   // A topic in the address aims the tools at it. It does not narrow a written
   // question: the answer service has no such setting, and a control that
   // claimed to would be untrue.
-  const selectedTopicId = query.topic
-    ? (findTopic(syllabus, decodeURIComponent(query.topic))?.topic.id ?? "")
-    : "";
+  const selectedTopicId = query.topic ? (findTopic(syllabus, query.topic)?.topic.id ?? "") : "";
   const topics = topicsInOrder(syllabus).map(({ topic }) => ({
     id: topic.id,
     label: `${localDigits(topic.code, lang)} ${tr(topic.title, lang)}`,

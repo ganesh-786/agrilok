@@ -78,7 +78,11 @@ export default async function SessionPage({
         ]}
         current={t.session.modes[mode]}
       />
+      {/* Keyed by what is practised: moving from one session to another on
+          this same route (a mock test's "practise this subject") must start
+          the new one, not show the finished one under a new title. */}
       <PracticeSession
+        key={`${mode}:${scope}`}
         mode={mode}
         scope={scope}
         syllabusId={syllabus.id}

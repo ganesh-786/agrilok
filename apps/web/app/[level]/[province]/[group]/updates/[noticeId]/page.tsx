@@ -10,6 +10,7 @@ import { DemoTag, Tag } from "@/components/ui/Tag";
 import { getSimulation, noticeFor } from "@/lib/data";
 import { fmt, formatDate, tr } from "@/lib/format";
 import { checkOfficialLink } from "@/lib/official-links";
+import { decodeSegment } from "@/lib/route-params";
 import { loadStudyContext } from "@/lib/study-context";
 import { nepalToday } from "@/lib/dates";
 
@@ -17,13 +18,13 @@ type Params = Promise<{ level: string; province: string; group: string; noticeId
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { ctx, lang } = await loadStudyContext(params);
-  const view = noticeFor(ctx, decodeURIComponent((await params).noticeId), nepalToday());
+  const view = noticeFor(ctx, decodeSegment((await params).noticeId) ?? "", nepalToday());
   return view ? { title: tr(view.notice.title, lang) } : {};
 }
 
 export default async function NoticePage({ params }: { params: Params }) {
   const { ctx, base, lang, t } = await loadStudyContext(params);
-  const view = noticeFor(ctx, decodeURIComponent((await params).noticeId), nepalToday());
+  const view = noticeFor(ctx, decodeSegment((await params).noticeId) ?? "", nepalToday());
   if (!view) notFound();
 
   const { notice, deadline } = view;

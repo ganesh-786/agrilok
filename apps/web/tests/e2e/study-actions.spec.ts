@@ -53,7 +53,7 @@ test("offers tools before writing and explains a bank question without prior mis
 test("empty mistake review offers a working first practice action", async ({ page }) => {
   await page.goto(`${exam}/practice/review`);
   await page.getByRole("link", { name: "Start practice", exact: true }).click();
-  await expect(page.locator('input[type="radio"]').first()).toBeVisible();
+  await expect(page.getByTestId("answer-option").first()).toBeVisible();
 });
 
 test("mock overview jumps by keyboard and preserves answers without showing feedback", async ({

@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { cache } from "react";
 
 import { ApiUnavailableError, readApiJson } from "@/lib/api-read";
+import { clientAddress } from "@/lib/client-address";
 import { API_URL, INTERNAL_TOKEN } from "@/lib/config";
 import type {
   AskResponse,
@@ -24,9 +25,7 @@ export { ApiUnavailableError } from "@/lib/api-read";
  * daily salt means ids cannot be linked across days (docs/privacy.md).
  */
 async function clientId(): Promise<string> {
-  const h = await headers();
-  const forwarded = h.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const ip = forwarded || h.get("x-real-ip") || "unknown";
+  const ip = clientAddress(await headers());
   const day = new Date().toISOString().slice(0, 10);
   return createHash("sha256").update(`${INTERNAL_TOKEN}|${day}|${ip}`).digest("hex").slice(0, 32);
 }
@@ -74,6 +73,11 @@ export const api = {
 
   commonQuestions: cache((level: LevelCode) =>
     request<CommonQuestion[]>(`/v1/levels/${level}/common-questions`, { revalidate: 120 }),
+  ),
+
+  // Notices read from commission boards. Reads files, never the model.
+  notices: cache((level: LevelCode, province: string) =>
+    request<unknown>(`/v1/levels/${level}/notices${query({ province })}`, { revalidate: 300 }),
   ),
 
   answer: cache((id: string) =>

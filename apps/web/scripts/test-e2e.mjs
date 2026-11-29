@@ -20,10 +20,26 @@ const port = process.env.E2E_PORT ?? "3000";
 const mode = process.env.E2E_SERVER === "start" ? "start" : "dev";
 const baseUrl = `http://127.0.0.1:${port}`;
 
+const signupLimit = "20";
 const stub = await startApiStub();
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", mode, "--port", port], {
   cwd: process.cwd(),
-  env: { ...process.env, AGRILOK_API_URL: stub.url, NEXT_TELEMETRY_DISABLED: "1" },
+  // The stub also stands in for Supabase Auth, so accounts are on in the
+  // tests and never reach a real project.
+  env: {
+    ...process.env,
+    AGRILOK_API_URL: stub.url,
+    SUPABASE_URL: stub.url,
+    SUPABASE_ANON_KEY: "stub-anon-key",
+    // The suite asks questions the stand-in does not know and reads the demo
+    // notes. Run with E2E_DEMO_ANSWERS=0 to test what a deployed site does.
+    AGRILOK_DEMO_ANSWERS: process.env.E2E_DEMO_ANSWERS ?? "1",
+    // Every test signs up from the same local address. Raised from the
+    // shipped 3 and 10 so the suite fits; the limit spec reads the same figure.
+    SIGNUP_LIMIT_PER_HOUR: signupLimit,
+    SIGNUP_LIMIT_PER_DAY: String(Number(signupLimit) * 3),
+    NEXT_TELEMETRY_DISABLED: "1",
+  },
   stdio: "inherit",
 });
 
@@ -76,7 +92,12 @@ function runPlaywright() {
     ["node_modules/@playwright/test/cli.js", "test", ...process.argv.slice(2)],
     {
       cwd: process.cwd(),
-      env: { ...process.env, E2E_PORT: port, E2E_API_STUB_URL: stub.url },
+      env: {
+        ...process.env,
+        E2E_PORT: port,
+        E2E_API_STUB_URL: stub.url,
+        E2E_SIGNUP_LIMIT_PER_HOUR: signupLimit,
+      },
       stdio: "inherit",
     },
   );

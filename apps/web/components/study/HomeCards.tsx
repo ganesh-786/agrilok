@@ -13,7 +13,16 @@ import { useProgress, useStorageAvailable } from "@/lib/client/progress";
 import { nepalToday } from "@/lib/dates";
 import { fmt, formatDateTime, localDigits } from "@/lib/format";
 import type { Dictionary, Lang } from "@/lib/i18n";
-import { dueQuestionIds, topicStats, weakTopics } from "@/lib/practice";
+import {
+  answeredToday,
+  DAILY_GOAL,
+  dueQuestionIds,
+  masteryCounts,
+  streak,
+  topicMastery,
+  topicStats,
+  weakTopics,
+} from "@/lib/practice";
 import type { StudyIndex } from "@/lib/study-index";
 
 // Home's panels that depend on progress kept on this device. They render a
@@ -46,7 +55,7 @@ function NextStepCard({
   return (
     <section aria-labelledby="next-step" className="lead-block">
       <LeadPhoto photo="paddyTerraces" credit={photoBy} />
-      <div className="lead-body flex h-full flex-col items-start px-5 pb-6 pt-4 sm:p-8">
+      <div className="lead-body flex flex-col items-start px-5 pb-6 pt-4 sm:p-8">
         <p className="flex items-center gap-2.5 text-small font-bold">
           <span className="icon-chip" aria-hidden="true">
             <Book className="h-5 w-5" />
@@ -169,7 +178,10 @@ export function TodayPractice({
   lang: Lang;
 }) {
   const progress = useProgress(index.syllabusId);
-  const due = progress ? dueQuestionIds(progress, nepalToday()).length : 0;
+  const today = nepalToday();
+  const due = progress ? dueQuestionIds(progress, today).length : 0;
+  const done = progress ? answeredToday(progress, today) : 0;
+  const days = progress ? streak(progress.days, today) : 0;
   return (
     <Panel
       id="today-practice"
@@ -185,6 +197,28 @@ export function TodayPractice({
           <Clock className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
           {fmt(labels.home.practiceDue, { n: Math.min(due, size) }, lang)}
         </p>
+      ) : null}
+      {/* The day's goal and the run of days, counted from this device only. */}
+      {progress ? (
+        <div className="mt-4 space-y-2" data-testid="daily-goal">
+          <p className="num text-small text-ink-2">
+            {done >= DAILY_GOAL
+              ? fmt(labels.home.goalDone, { n: done }, lang)
+              : fmt(labels.home.goal, { n: done, goal: DAILY_GOAL }, lang)}
+          </p>
+          <Meter
+            value={Math.min(done, DAILY_GOAL)}
+            max={DAILY_GOAL}
+            label={fmt(labels.home.goal, { n: done, goal: DAILY_GOAL }, lang)}
+          />
+          <p className="num text-caption text-ink-3" data-testid="streak">
+            {days === 1
+              ? labels.home.streakOne
+              : days > 1
+                ? fmt(labels.home.streak, { n: days }, lang)
+                : labels.home.streakStart}
+          </p>
+        </div>
       ) : null}
       <Link
         href={`${index.base}/practice/session?mode=quick`}
@@ -207,8 +241,18 @@ export function WeakTopics({
 }) {
   const progress = useProgress(index.syllabusId);
   const weak = progress ? weakTopics(topicStats(progress, index.questionTopic)).slice(0, 3) : [];
+  const mastery = progress ? masteryCounts(topicMastery(progress, index.questionTopic)) : null;
   return (
     <Panel id="weak-topics" icon={<Chart className="h-5 w-5" />} title={labels.home.weakTitle}>
+      {mastery && mastery.strong + mastery.practising > 0 ? (
+        <p className="num mb-3 text-small text-ink-2" data-testid="mastery">
+          {fmt(
+            labels.home.mastery,
+            { strong: mastery.strong, practising: mastery.practising, none: mastery.not_started },
+            lang,
+          )}
+        </p>
+      ) : null}
       {progress === null ? (
         <div className="home-device-loading">
           <Skeleton lines={2} />
