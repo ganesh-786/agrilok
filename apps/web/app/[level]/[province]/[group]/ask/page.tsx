@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
 
 import { Book, Calendar, ChevronRight, Document, Search, Target } from "@/components/Icons";
 import { AskChat } from "@/components/ask/AskChat";
 import { QuestionPicker } from "@/components/ask/QuestionPicker";
+import { ReadyAnswers } from "@/components/ask/ReadyAnswers";
 import { Unavailable } from "@/components/study/Unavailable";
 import { PageHeader } from "@/components/ui/Blocks";
 import { SITE_URL } from "@/lib/config";
@@ -145,6 +147,18 @@ export default async function AskPage({
         <AskChat
           key={base}
           variant="page"
+          ready={
+            <Suspense fallback={null}>
+              <ReadyAnswers
+                ctx={ctx}
+                labels={{
+                  title: t.chat.readyTitle,
+                  verified: t.reviewState.verified,
+                  pending: t.reviewState.pending,
+                }}
+              />
+            </Suspense>
+          }
           ctx={ctx}
           base={base}
           lang={lang}

@@ -6,6 +6,7 @@ import { ChevronRight } from "@/components/Icons";
 import { Wordmark } from "@/components/Logo";
 import { AskChat } from "@/components/ask/AskChat";
 import { AskLauncher } from "@/components/ask/AskLauncher";
+import { ReadyAnswers } from "@/components/ask/ReadyAnswers";
 import { AdaptiveChrome } from "@/components/shell/AdaptiveChrome";
 import { ConnectivityBanner } from "@/components/shell/ConnectivityBanner";
 import { ExamBar } from "@/components/shell/ExamBar";
@@ -155,6 +156,18 @@ export default async function StudyLayout({
         <AskChat
           key={base}
           variant="panel"
+          ready={
+            <Suspense fallback={null}>
+              <ReadyAnswers
+                ctx={ctx}
+                labels={{
+                  title: t.chat.readyTitle,
+                  verified: t.reviewState.verified,
+                  pending: t.reviewState.pending,
+                }}
+              />
+            </Suspense>
+          }
           ctx={ctx}
           base={base}
           lang={lang}

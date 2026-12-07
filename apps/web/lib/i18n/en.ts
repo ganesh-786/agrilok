@@ -625,6 +625,7 @@ export const en: Dictionary = {
     sendsTo:
       "Your question is sent to the search service and, for a new answer, to the AI service.",
     fromLibrary: "From the library",
+    readyTitle: "Answered already, opens at once",
     thinking: "Searching the library and the web…",
     demoMode:
       "The answer service cannot be reached just now, so this is a demo answer from the prototype's own notes. The web is not searched in this mode.",
