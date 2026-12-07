@@ -206,7 +206,9 @@ export async function askAction(_previous: AskState, formData: FormData): Promis
     } catch (error) {
       if (!(error instanceof ApiUnavailableError)) throw error;
       // The question is not logged, here or anywhere on this server.
-      console.warn("ask: the answer service could not be reached");
+      // The reason ("ECONNREFUSED", "answered 403") is what tells a missing
+      // address from a crashed API or a token that does not match.
+      console.warn(`ask: the answer service could not be reached: ${error.message}`);
       if (!demo) return problem("try_later");
     }
   }

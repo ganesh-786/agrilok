@@ -117,6 +117,9 @@ self.addEventListener("fetch", (event) => {
   }
   if (
     url.pathname.startsWith("/_next/image") ||
+    // Vercel's image service, which resizes the photographs there
+    // (lib/vercel-image-loader.ts).
+    url.pathname.startsWith("/_vercel/image") ||
     url.pathname.startsWith("/icons/") ||
     url.pathname.startsWith("/photos/")
   ) {

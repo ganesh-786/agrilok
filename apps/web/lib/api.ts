@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { cache } from "react";
 
-import { ApiUnavailableError, readApiJson } from "@/lib/api-read";
+import { ApiUnavailableError, failureReason, readApiJson } from "@/lib/api-read";
 import { clientAddress } from "@/lib/client-address";
 import { API_URL, INTERNAL_TOKEN } from "@/lib/config";
 import type {
@@ -109,7 +109,7 @@ export const api = {
         signal: AbortSignal.timeout(180_000),
       });
     } catch (error) {
-      throw new ApiUnavailableError(`the API did not respond: ${(error as Error).message}`);
+      throw new ApiUnavailableError(`the API did not respond (${failureReason(error)})`);
     }
     if (response.status === 429) return { error: "rate_limited", message: "" };
     if (response.status === 422) return { error: "invalid", message: "" };
