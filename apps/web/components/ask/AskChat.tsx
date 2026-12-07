@@ -232,6 +232,7 @@ export function AskChat({
   topics,
   siteUrl,
   variant,
+  ready,
 }: {
   ctx: ExamContext;
   base: string;
@@ -241,6 +242,8 @@ export function AskChat({
   siteUrl: string;
   /** "panel" fills the floating panel and scrolls inside it. "page" is the Ask page. */
   variant: "panel" | "page";
+  /** Questions answered ahead of time (ReadyAnswers), offered before the first question. */
+  ready?: React.ReactNode;
 }) {
   const [state, action, pending] = useActionState<AskState, FormData>(askAction, IDLE);
   const history = useConversation(base);
@@ -368,6 +371,7 @@ export function AskChat({
         {showIntro ? (
           <div className={panel ? "" : "card p-5 sm:p-6"}>
             <Intro labels={labels} disclose={panel} />
+            {ready ? <div className="mt-5">{ready}</div> : null}
           </div>
         ) : null}
 
