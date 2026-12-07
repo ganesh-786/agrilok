@@ -1,6 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["bom1"],
+  "images": {
+    "sizes": [96, 160, 256, 360, 384, 480, 640, 828, 1080, 1280],
+    "qualities": [75],
+    "formats": ["image/avif", "image/webp"],
+    "minimumCacheTTL": 2592000,
+    "localPatterns": [{ "pathname": "^/_next/static/media/.*$", "search": "" }]
+  },
   "services": {
     "web": {
       "root": "apps/web/",

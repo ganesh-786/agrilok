@@ -71,6 +71,19 @@ describe("bounded API reads", () => {
     ).rejects.toBeInstanceOf(ApiUnavailableError);
   });
 
+  it("names the reason when nothing is listening at the API address", async () => {
+    // A port that was free a moment ago: what a missing AGRILOK_API_URL looks
+    // like on a deployment, where the fallback 127.0.0.1:8000 has no API.
+    const closed = createServer();
+    await new Promise<void>((resolve) => closed.listen(0, "127.0.0.1", resolve));
+    const address = closed.address();
+    if (!address || typeof address === "string") throw new Error("No test server address");
+    await new Promise<void>((resolve) => closed.close(() => resolve()));
+    await expect(readApiJson(`http://127.0.0.1:${address.port}/v1/meta`, {})).rejects.toThrow(
+      "the API read could not be completed (ECONNREFUSED)",
+    );
+  });
+
   it("distinguishes upstream errors from missing records and handles malformed JSON", async () => {
     await expect(readApiJson(`${origin}/failure`, {})).rejects.toThrow("the API answered 503");
     await expect(readApiJson(`${origin}/malformed`, {})).rejects.toThrow(

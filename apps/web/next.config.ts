@@ -23,7 +23,8 @@ const securityHeaders = [
 
 // Vercel packages the app itself and resizes the images with its own service,
 // so the two settings below are for the Dockerfile only. Left on there, the
-// second would add 20 MB of image libraries to the functions.
+// second would add 20 MB of image libraries to the functions. The resizing is
+// set up in vercel.json and asked for by lib/vercel-image-loader.ts.
 const onVercel = process.env.VERCEL === "1";
 
 const nextConfig: NextConfig = {
@@ -51,6 +52,10 @@ const nextConfig: NextConfig = {
     deviceSizes: [360, 480, 640, 828, 1080, 1280],
     imageSizes: [96, 160, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    // On Vercel the /_next/image route does not exist for a Services project;
+    // see lib/vercel-image-loader.ts. The widths above must match `sizes` in
+    // vercel.json.
+    ...(onVercel ? { loader: "custom" as const, loaderFile: "./lib/vercel-image-loader.ts" } : {}),
   },
   async headers() {
     return [
