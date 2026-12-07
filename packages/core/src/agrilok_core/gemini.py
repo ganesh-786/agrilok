@@ -513,7 +513,7 @@ class GeminiClient:
         response_schema: dict[str, Any],
         models: Sequence[str],
         temperature: float = 0.1,
-        max_output_tokens: int = 4096,
+        max_output_tokens: int = 16384,
         deadline: Deadline | None = None,
         stats: CallStats | None = None,
     ) -> Generation:
@@ -526,7 +526,11 @@ class GeminiClient:
             "generationConfig": {
                 "temperature": temperature,
                 # Each claim carries a verbatim quote and Devanagari quotes are
-                # token-heavy; 2048 cut JSON off mid-object on a real run.
+                # token-heavy; 2048 cut JSON off mid-object on a real run. A
+                # thinking model also spends this same allowance on thinking
+                # first: gemini-3.5-flash thought ~3,400 tokens per answer, and
+                # at 4096 8 of 12 pre-generated answers were cut off mid-JSON
+                # (2026-12-07). The ceiling costs nothing unless it is used.
                 "maxOutputTokens": max_output_tokens,
                 "responseMimeType": "application/json",
                 "responseSchema": response_schema,

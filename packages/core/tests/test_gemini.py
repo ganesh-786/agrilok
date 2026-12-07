@@ -120,6 +120,22 @@ async def test_every_attempt_is_metered_including_retries() -> None:
     assert metered == ["embed", "embed"]
 
 
+async def test_an_answer_leaves_room_for_a_thinking_model_to_think() -> None:
+    # gemini-3.5-flash spent ~3,400 thinking tokens per answer out of the same
+    # allowance as the answer itself. At 4096, 8 of 12 pre-generated answers
+    # were cut off mid-JSON and refused as malformed (2026-12-07).
+    sent: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return _ok_generation('{"sufficient": false, "answer": "", "claims": []}')
+
+    await _client(handler).generate(
+        system_instruction="s", user_text="u", response_schema={}, models=["m"]
+    )
+    assert sent[0]["generationConfig"]["maxOutputTokens"] >= 16384
+
+
 async def test_the_key_goes_in_a_header_never_the_url() -> None:
     seen: list[httpx.Request] = []
 
